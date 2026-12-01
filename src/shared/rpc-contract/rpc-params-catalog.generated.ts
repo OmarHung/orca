@@ -534,6 +534,8 @@ import {
   TerminalArtifactFileChunk,
   TerminalArtifactFileWrite
 } from './filesystem/files-terminal-artifact-params'
+import { GitBranchActionParams } from './git-branch-action-params'
+import { GitRevisionCompareParams } from './git-revision-compare-params'
 import { BindableAccounts, ValidateAccountBinding } from './github/github-account-binding-params'
 import { UploadGitHubAttachment } from './github/github-attachment-params'
 import { CreateIssue, Issue, IssueComment, UpdateIssue } from './github/github-issue-params'
@@ -1890,6 +1892,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'git.abortRebase': GitAbortOperation,
   'git.atRiskLocalFiles': WorktreeSelectorOfGitCoreParams,
   'git.blame': GitBlame,
+  'git.branchAction': GitBranchActionParams,
   'git.branchCompare': GitBranchCompare,
   'git.branchDiff': GitBranchDiff,
   'git.bulkDiscard': GitBulkDiscard,
@@ -1928,6 +1931,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'git.remoteFileUrl': GitRemoteFileUrl,
   'git.resolveConflict': GitResolveConflict,
   'git.revert': GitCommitAction,
+  'git.revisionCompare': GitRevisionCompareParams,
   'git.sequencerAbort': GitSequencer,
   'git.sequencerContinue': GitSequencer,
   'git.stage': GitFilePath,

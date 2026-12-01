@@ -1,5 +1,6 @@
 import React from 'react'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
+import { cn } from '@/lib/class-names'
 import type { ProviderRateLimits } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
 import type { UsagePercentageDisplay } from '../../../../../shared/agent-usage/display/usage-percentage-display'
 import { formatPrepaidBalanceSummary } from '../../../../../shared/agent-usage/display/prepaid-balance-format'
@@ -16,7 +17,9 @@ import {
 } from './usage-reset-caption'
 import { formatBareUsagePercentage, formatScopedUsageTitle } from './usage-percentage-label'
 import { getUsageHealthTone } from './usage-health-tone'
-import { UsageBar, UsageValue } from './usage-meter'
+import { UsageValue } from './usage-meter'
+import { getUsageWindowSeverity } from '../usage-pace'
+import { UsagePaceBar, usageSeverityTextClass } from '../UsagePaceBar'
 import { formatSummaryPoolGroupLabel } from './usage-pool-label'
 
 function ScopedUsageFlag({
@@ -138,15 +141,19 @@ export function UsageRosterRowSummary({
           {poolLabel}
         </span>
       ) : null}
-      <UsageBar
-        usedPercent={headline.window.usedPercent}
+      <UsagePaceBar
+        window={headline.window}
         display={display}
+        now={now}
         className="h-[5px] w-[30px]"
       />
       <UsageValue
         usedPercent={headline.window.usedPercent}
         display={display}
-        className="w-9 text-right text-[12px] font-medium"
+        className={cn(
+          'w-9 text-right text-[12px] font-medium',
+          usageSeverityTextClass(getUsageWindowSeverity(headline.window, now))
+        )}
       />
     </span>
   )

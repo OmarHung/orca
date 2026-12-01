@@ -47,8 +47,9 @@ import { useTranslate } from '@/i18n/use-translate'
 import { JsonSchemaProblems } from './JsonSchemaProblems'
 import { VimStatusBar } from './VimStatusBar'
 import { appStoreActions } from '@/store/actions'
+import { MonacoForkLayer, type MonacoForkProps } from './MonacoForkLayer'
 
-type MonacoEditorProps = {
+type MonacoEditorProps = MonacoForkProps & {
   fileId: string
   filePath: string
   viewStateKey: string
@@ -96,7 +97,8 @@ export default function MonacoEditor({
   readOnly = false,
   passiveMirror = false,
   liveTail = false,
-  autoHeight = false
+  autoHeight = false,
+  git
 }: MonacoEditorProps): React.JSX.Element {
   const t = useTranslate()
   const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null)
@@ -421,6 +423,7 @@ export default function MonacoEditor({
         relativePath={relativePath}
         worktreeId={worktreeId}
       />
+      <MonacoForkLayer editor={mountedEditor} filePath={filePath} language={language} git={git} />
     </div>
   )
 }

@@ -22,6 +22,7 @@ import { recordTerminalUserInputForLeaf } from '../terminal-input-activity'
 import { recordRecentTerminalImage } from '../recent-terminal-images'
 import { requestNativePasteForUnreadWindowsClipboard } from './terminal-unread-clipboard-native-paste'
 import { translate } from '@/i18n/i18n'
+import { recordTerminalImagePastesForLeaf } from '../../terminal-image-paste-history'
 
 export type TerminalPaneMenuPasteContext = {
   managerRef: React.RefObject<PaneManager | null>
@@ -146,7 +147,14 @@ export const pasteTerminalPaneMenuClipboard = async (
           { detail }
         )
       )
-    }
+    },
+    onImagePasted: (filePath) =>
+      recordTerminalImagePastesForLeaf({
+        tabId,
+        leafId: pane.leafId,
+        paths: [filePath],
+        connectionId
+      })
   })
   if (result.status !== 'pasted') {
     requestNativePasteForUnreadWindowsClipboard(result, pane)

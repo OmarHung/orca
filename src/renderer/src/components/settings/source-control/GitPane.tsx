@@ -24,6 +24,14 @@ import {
 import { getAutoRenameBranchSearchEntries } from './auto-rename-branch-search'
 import { getKeepLocalMainUpToDateTitle } from './keep-local-main-up-to-date-setting'
 import {
+  GitBranchStatusSettings,
+  gitBranchStatusSettingsMatchSearch
+} from './GitBranchStatusSettings'
+import {
+  GitCherryPickRecordOriginSetting,
+  gitCherryPickRecordOriginSettingMatchesSearch
+} from './GitCherryPickRecordOriginSetting'
+import {
   KEEP_LOCAL_MAIN_UP_TO_DATE_DESCRIPTION,
   KEEP_LOCAL_MAIN_UP_TO_DATE_KEYWORDS,
   KeepLocalMainUpToDateSetting
@@ -187,6 +195,20 @@ export function GitPane({
     }) ? (
       <SourceControlGroupOrderSetting
         key="source-control-group-order"
+        settings={settings}
+        updateSettings={updateSettings}
+      />
+    ) : null,
+    gitCherryPickRecordOriginSettingMatchesSearch(searchQuery) ? (
+      <GitCherryPickRecordOriginSetting
+        key="git-cherry-pick-record-origin"
+        settings={settings}
+        updateSettings={updateSettings}
+      />
+    ) : null,
+    gitBranchStatusSettingsMatchSearch(searchQuery) ? (
+      <GitBranchStatusSettings
+        key="git-branch-status"
         settings={settings}
         updateSettings={updateSettings}
       />

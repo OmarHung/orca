@@ -47,6 +47,9 @@ type EditorPanelRenderModelParams = {
   /** Enabled plugins' editors for this file, in priority order. */
   customEditors?: readonly ActivePluginCustomEditor[]
   customEditorChoice?: CustomEditorViewChoice
+  // Why: HEAD change markers ride on the normal editor, so they are a toggle, not a view mode.
+  changeMarkersEnabled?: boolean
+  isChangeMarkersEligible?: boolean
 }
 
 export function getEditorPanelRenderModel({
@@ -61,7 +64,9 @@ export function getEditorPanelRenderModel({
   isChangesMode,
   canOpenWorkspaceFileBrowser,
   customEditors = [],
-  customEditorChoice
+  customEditorChoice,
+  changeMarkersEnabled = false,
+  isChangeMarkersEligible = false
 }: EditorPanelRenderModelParams) {
   const isSingleDiff =
     activeFile.mode === 'diff' &&
@@ -236,9 +241,16 @@ export function getEditorPanelRenderModel({
         fileContents[activeFile.id]?.isBinary !== true &&
         !fileContents[activeFile.id]?.loadError &&
         activeFile.conflict?.conflictStatus !== 'unresolved'))
+  const canToggleChangeMarkers =
+    isChangeMarkersEligible &&
+    !isChangesMode &&
+    activeCustomEditor === null &&
+    (!hasViewModeToggle || mdViewMode === 'source')
   return {
     isSingleDiff,
     isDiffSurface: isSingleDiff || isChangesMode,
+    canToggleChangeMarkers,
+    showChangeMarkers: canToggleChangeMarkers && changeMarkersEnabled,
     isCombinedDiff,
     worktreeEntries,
     resolvedLanguage,
@@ -252,7 +264,8 @@ export function getEditorPanelRenderModel({
     canOpenPreview:
       canOpenWorkspaceFileBrowser &&
       canPreviewLanguage(viewerLanguage) &&
-      (activeFile.mode === 'edit' || (isSingleDiff && openFileState.canOpen)),
+      (activeFile.mode === 'edit' ||
+        (isSingleDiff && openFileState.canOpen && activeFile.diffSource !== 'commit')),
     mdViewMode,
     hasViewModeToggle,
     availableEditorToggleModes: toggleModes,

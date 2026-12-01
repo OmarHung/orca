@@ -29,6 +29,10 @@ import type {
   GitHistoryResult
 } from '../../../shared/git/history/git-history-types'
 import type { PreloadApi } from '../../api-types'
+import type {
+  GitBranchAction,
+  GitBranchActionResult
+} from '../../../shared/git-branch-action/git-branch-action-types'
 
 type AbortArgs = { worktreePath: string; connectionId?: string } & GitAbortOperationRequest
 
@@ -148,6 +152,11 @@ export const gitApi = {
     baseRef: string
     connectionId?: string
   }): Promise<RebaseFromBaseResult> => ipcRenderer.invoke('git:rebaseFromBase', args),
+  branchAction: (args: {
+    worktreePath: string
+    action: GitBranchAction
+    connectionId?: string
+  }): Promise<GitBranchActionResult> => ipcRenderer.invoke('git:branchAction', args),
   branchDiff: (args: Parameters<GitInspectionApi['branchDiff']>[0]) =>
     ipcRenderer.invoke('git:branchDiff', args),
   commitDiff: (args: Parameters<GitInspectionApi['commitDiff']>[0]) =>

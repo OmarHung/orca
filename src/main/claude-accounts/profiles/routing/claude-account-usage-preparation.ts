@@ -7,6 +7,7 @@ import {
   CLAUDE_PROFILE_POINTER_ENV
 } from '../../../../shared/agent-accounts/claude/claude-profile-routing'
 import type { ClaudeProfileDescriptor } from '../claude-profile-paths'
+import type { LaunchProject } from './claude-project-pointers'
 
 /** Usage reads use the same login route as account launches. */
 export function claudeAccountUsagePreparation(
@@ -50,15 +51,16 @@ export function claudeHostLaunchEnv(
 
 export function claudeHostLaunchPreparation(
   router: Pick<ClaudeProfileRouter, 'routedHome' | 'systemDefaultHome' | 'launchEnv'>,
-  profile: ClaudeProfileDescriptor | null
+  profile: ClaudeProfileDescriptor | null,
+  project?: LaunchProject
 ): ClaudeRuntimeAuthPreparation {
-  const home = router.routedHome()
+  const home = router.routedHome('checked', project)
   return {
     configDir: home ?? router.systemDefaultHome(),
     runtime: 'host',
     wslDistro: null,
     wslLinuxConfigDir: null,
-    envPatch: router.launchEnv(),
+    envPatch: router.launchEnv(project),
     provenance: home ? `profile:${profile?.accountId}` : 'system',
     readingAccount: {
       accountId: home && profile ? profile.accountId : null,

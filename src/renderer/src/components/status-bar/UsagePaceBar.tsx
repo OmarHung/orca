@@ -6,7 +6,16 @@ import {
   getDisplayedUsagePercentage,
   type UsagePercentageDisplay
 } from '../../../../shared/agent-usage/display/usage-percentage-display'
-import { getUsagePacePercent, getUsageSeverity } from './usage-pace'
+import { getUsagePacePercent, getUsageSeverity, type UsageSeverity } from './usage-pace'
+
+/** Roster percentages share the pace bar's severity color. */
+export function usageSeverityTextClass(severity: UsageSeverity): string {
+  return cn(
+    severity === 'normal' && 'text-status-success',
+    severity === 'warning' && 'text-status-warning',
+    severity === 'critical' && 'text-destructive'
+  )
+}
 
 /**
  * Usage bar with a tick at the even-pace position (share of the window elapsed)

@@ -3,6 +3,7 @@ import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { canRevealRightSidebar } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
 import { getSelectedTextForFileSearch } from '../../lib/files/search/file-search-selection'
+import { codeEditorShortcutAction } from '../../lib/code-navigation/code-editor-shortcut-claim'
 import { registerAppCommandDispatcher } from '@/lib/app-commands/app-command-dispatch'
 import { executePluginCommand } from '@/lib/plugins/commands/plugin-command-execution'
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
@@ -241,10 +242,11 @@ export function useGlobalKeybindings(args: {
 
       const deferredActions =
         input.key !== 'Dead' ? DEFERRED_APP_ACTIONS_WITH_PLUGINS : DEFERRED_APP_ACTIONS_NO_PLUGINS
+      const buildHandlers = () => createAppCommandHandlers(state, input, context)
       if (
-        dispatchLazyAppActions(deferredActions, matchAppShortcut, () =>
-          createAppCommandHandlers(state, input, context)
-        )
+        dispatchLazyAppActions(deferredActions, matchAppShortcut, buildHandlers) ||
+        // Fork: the database page toggle is not a deferred upstream action.
+        dispatchLazyAppActions(['databasePage.toggle'], matchShortcut, buildHandlers)
       ) {
         return
       }
@@ -292,6 +294,10 @@ export function useGlobalKeybindings(args: {
           defaultPrevented: e.defaultPrevented,
           preventDefault: () => e.preventDefault()
         })
+        return
+      }
+      // Why: a focused editor tab owns its JetBrains-style chords (Cmd/Ctrl+B …) over app shortcuts.
+      if (codeEditorShortcutAction(e)) {
         return
       }
       dispatchShortcutInput({

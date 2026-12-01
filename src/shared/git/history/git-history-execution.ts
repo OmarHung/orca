@@ -1,14 +1,10 @@
 import { loadGitHistoryRefs, validateHistoryRefs } from './git-history-revisions'
 import { gitHistoryTokens } from './git-history-token-store'
-import {
-  GIT_HISTORY_COMMIT_FORMAT,
-  gitHistoryRefFromFullName,
-  parseGitHistoryLog,
-  shortGitHash
-} from './git-history-log-parser'
+import { gitHistoryRefFromFullName, shortGitHash } from './git-history-log-parser'
 import {
   GIT_HISTORY_DEFAULT_LIMIT,
   GIT_HISTORY_MAX_LIMIT,
+  type GitHistoryBranchList,
   type GitHistoryExecutor,
   type GitHistoryItemRef,
   type GitHistoryOptions,
@@ -16,6 +12,10 @@ import {
 } from './git-history-types'
 import { getGitCurrentBranchName } from '../refs/git-current-branch'
 import { isBaseOfItself, resolveBranchRange } from './git-history-branch-range'
+import { loadGitHistoryBranches } from './git-history-branches'
+import { resolveLogTarget, runHistoryLog } from './git-history-log-target'
+import { loadUnpushedIds } from './git-history-unpushed'
+import { loadCurrentBranchComparison } from './git-history-current-branch-comparison'
 
 function clampHistoryLimit(limit: number | undefined): number {
   if (!Number.isFinite(limit)) {
@@ -150,8 +150,14 @@ export async function loadGitHistoryFromExecutor(
   options: GitHistoryOptions = {}
 ): Promise<GitHistoryResult> {
   const limit = clampHistoryLimit(options.limit)
-  const refs = options.branchOnly ? 'head' : (options.refs ?? 'head')
+  const [branchList, logTarget] = await Promise.all([
+    options.includeRefs ? loadGitHistoryBranches(git, cwd) : Promise.resolve(undefined),
+    resolveLogTarget(git, cwd, options, resolveCommit)
+  ])
+  const scoped = logTarget.scope !== 'head'
+  const refs = options.branchOnly || scoped ? 'head' : (options.refs ?? 'head')
   validateHistoryRefs(refs)
+  const scope = { revisionScope: logTarget.scope, ...withBranchList(branchList) }
   const empty = {
     items: [],
     hasIncomingChanges: false,
@@ -159,9 +165,10 @@ export async function loadGitHistoryFromExecutor(
     hasMore: false,
     limit,
     refs,
-    ...(Array.isArray(refs) ? { resolvedRefs: [] } : {})
+    ...(Array.isArray(refs) ? { resolvedRefs: [] } : {}),
+    ...scope
   }
-  const requestedToken = options.branchOnly ? undefined : options.historyToken
+  const requestedToken = options.branchOnly || scoped ? undefined : options.historyToken
   const pinned =
     requestedToken !== undefined ? gitHistoryTokens.get(requestedToken, cwd, refs) : undefined
   if (requestedToken !== undefined && !pinned) {
@@ -186,6 +193,7 @@ export async function loadGitHistoryFromExecutor(
     headOid &&
     currentRef &&
     options.branchOnly &&
+    !scoped &&
     rawBaseRef?.revision &&
     !(await isBaseOfItself(git, cwd, rawBaseRef, currentRef))
       ? options.branchListOnly
@@ -201,7 +209,12 @@ export async function loadGitHistoryFromExecutor(
       ? [headOid]
       : []
   let resolvedRefs: string[] | undefined
-  if (pinned) {
+  if (scoped) {
+    // Why drop HEAD: `git log HEAD` fails outright on an unborn branch.
+    historyRevisions = headOid
+      ? logTarget.revisions
+      : logTarget.revisions.filter((revision) => revision !== 'HEAD')
+  } else if (pinned) {
     historyRevisions = pinned.revisions
     resolvedRefs = pinned.resolvedRefs
   } else if (refs !== 'head') {
@@ -218,10 +231,10 @@ export async function loadGitHistoryFromExecutor(
   }
   const historyToken =
     requestedToken ??
-    (options.refs !== undefined && !options.branchOnly
+    (options.refs !== undefined && !options.branchOnly && !scoped
       ? gitHistoryTokens.put(cwd, refs, historyRevisions, resolvedRefs)
       : undefined)
-  const echo = { refs, ...(resolvedRefs ? { resolvedRefs } : {}), historyToken }
+  const echo = { refs, ...(resolvedRefs ? { resolvedRefs } : {}), historyToken, ...scope }
   if (!historyRevisions.length) {
     return { ...empty, ...echo }
   }
@@ -237,34 +250,31 @@ export async function loadGitHistoryFromExecutor(
     }
   }
 
-  let stdout: string
-  try {
-    const result = await git(
-      [
-        'log',
-        '--no-show-signature',
-        '--no-color',
-        '--encoding=UTF-8',
-        `--format=${GIT_HISTORY_COMMIT_FORMAT}`,
-        '-z',
-        '--topo-order',
-        '--decorate=full',
-        ...(branchBase && !options.branchListOnly ? ['--shortstat'] : []),
-        ...(skip > 0 ? [`--skip=${skip}`] : []),
-        `-n${limit + 1}`,
-        ...(refs === 'head' && !pinned ? historyRevisions : ['--stdin'])
-      ],
-      cwd,
-      refs === 'head' && !pinned ? undefined : `${historyRevisions.join('\n')}\n`
-    )
-    stdout = result.stdout
-  } catch (error) {
-    if (pinned && /bad object|unknown revision|invalid object|bad revision/i.test(String(error))) {
-      return { ...empty, ...echo, historyChanged: true }
-    }
-    throw error
+  const path = options.path?.trim() || undefined
+  const [parsed, currentBranchComparison, unpushedIds] = await Promise.all([
+    runHistoryLog(git, cwd, limit, historyRevisions, {
+      skip,
+      shortstat: Boolean(branchBase) && !options.branchListOnly,
+      // Why: scoped revisions are oids or fixed pseudo-refs, but chosen ref catalogs can be long.
+      stdin: !scoped && (refs !== 'head' || Boolean(pinned)),
+      path
+    }).catch((error: unknown) => {
+      if (
+        pinned &&
+        /bad object|unknown revision|invalid object|bad revision/i.test(String(error))
+      ) {
+        return null
+      }
+      throw error
+    }),
+    logTarget.scope === 'ref' && headOid
+      ? loadCurrentBranchComparison(git, cwd, headOid, logTarget.revisions, options)
+      : {},
+    options.markUnpushed === true ? loadUnpushedIds(git, cwd, historyRevisions) : undefined
+  ])
+  if (!parsed) {
+    return { ...empty, ...echo, historyChanged: true }
   }
-  const parsed = parseGitHistoryLog(stdout)
   const items = parsed.slice(0, limit)
   if (branchBase && !options.branchListOnly) {
     for (const item of items) {
@@ -289,10 +299,19 @@ export async function loadGitHistoryFromExecutor(
     hasMore: parsed.length > limit,
     limit,
     ...(branchBase ? { branch: branchBase.range } : {}),
-    ...(options.skip !== undefined ? { skip } : {})
+    ...(options.skip !== undefined ? { skip } : {}),
+    ...currentBranchComparison,
+    ...(unpushedIds ? { unpushedIds } : {}),
+    ...(path ? { path } : {})
   }
 }
 
 function clampHistorySkip(skip: number | undefined): number {
   return Number.isFinite(skip) ? Math.max(0, Math.trunc(skip ?? 0)) : 0
+}
+
+function withBranchList(branchList: GitHistoryBranchList | undefined): {
+  branchList?: GitHistoryBranchList
+} {
+  return branchList ? { branchList } : {}
 }

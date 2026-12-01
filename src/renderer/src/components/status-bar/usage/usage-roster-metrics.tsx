@@ -1,19 +1,25 @@
 import React from 'react'
+import { cn } from '@/lib/class-names'
 import type { UsagePercentageDisplay } from '../../../../../shared/agent-usage/display/usage-percentage-display'
 import type { UsageSection } from './usage-headline-sections'
-import { UsageBar, UsageValue } from './usage-meter'
+import { UsageValue } from './usage-meter'
+import { getUsageWindowSeverity } from '../usage-pace'
+import { UsagePaceBar, usageSeverityTextClass } from '../UsagePaceBar'
 
 export function DetailMetric({
   section,
   label,
   display,
+  now,
   title
 }: {
   section: UsageSection
   label: string
   display: UsagePercentageDisplay
+  now: number
   title?: string
 }): React.JSX.Element {
+  const severity = getUsageWindowSeverity(section.window, now)
   return (
     <span
       data-usage-window={section.label}
@@ -21,15 +27,11 @@ export function DetailMetric({
       className="flex shrink-0 items-center gap-1.5"
     >
       <span className="text-[10px] text-muted-foreground">{label}</span>
-      <UsageBar
-        usedPercent={section.window.usedPercent}
-        display={display}
-        className="h-[5px] w-7"
-      />
+      <UsagePaceBar window={section.window} display={display} now={now} className="h-[5px] w-7" />
       <UsageValue
         usedPercent={section.window.usedPercent}
         display={display}
-        className="text-[11px]"
+        className={cn('text-[11px]', usageSeverityTextClass(severity))}
       />
     </span>
   )

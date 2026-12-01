@@ -17,8 +17,11 @@ import {
   type SourceControlCommitScopeFiles
 } from './change-scope'
 
+// Fork: the committed-on-branch section starts collapsed.
+const DEFAULT_COLLAPSED_SECTIONS = ['branch'] as const
+
 function createDefaultCollapsedSections(): Set<string> {
-  return new Set()
+  return new Set(DEFAULT_COLLAPSED_SECTIONS)
 }
 
 // Preserve per-worktree disclosure across sidebar-tab unmounts for this renderer session.

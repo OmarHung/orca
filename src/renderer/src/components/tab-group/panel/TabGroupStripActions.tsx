@@ -1,10 +1,10 @@
-import { useCallback, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useAppStore } from '@/store/index'
 import { getIndexedReposById } from '@/store/repos/repository-catalog-index'
 import { getRepoIdFromWorktreeId } from '../../../../../shared/worktree/id'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { cn } from '@/lib/class-names'
-import { TabBarQuickCommandsButton } from '../../tab-bar/quick-commands/TabBarQuickCommandsButton'
+import { RunToolbar } from '../../run/RunToolbar'
 import { TabGroupPaneActionsMenu } from './TabGroupPaneActionsMenu'
 
 const QUICK_COMMANDS_SLOT_CLASS =
@@ -29,12 +29,7 @@ export function TabGroupStripActions({
   onCloseGroup
 }: TabGroupStripActionsProps): React.JSX.Element {
   const quickCommandsSlotRef = useRef<HTMLDivElement>(null)
-  const paneActionsSlotRef = useRef<HTMLDivElement>(null)
   const [paneActionsOpen, setPaneActionsOpen] = useState(false)
-  const canOpenPaneActions = useCallback((): boolean => {
-    const trigger = paneActionsSlotRef.current?.querySelector('[data-pane-actions-menu-trigger]')
-    return trigger != null && trigger.checkVisibility?.() !== false
-  }, [])
   const repoCandidate =
     worktreeId === FLOATING_TERMINAL_WORKTREE_ID ? null : getRepoIdFromWorktreeId(worktreeId)
   const hasQuickCommandsTarget = useAppStore((state) =>
@@ -54,21 +49,13 @@ export function TabGroupStripActions({
       {/* Why: drop an action whole once it cannot fit beside the tab floor. */}
       {repoCandidate !== null ? (
         <div ref={quickCommandsSlotRef} className={QUICK_COMMANDS_SLOT_CLASS}>
-          <TabBarQuickCommandsButton
-            worktreeId={worktreeId}
-            groupId={groupId}
-            isFocused={isFocused}
-            overflowMenuOpen={paneActionsOpen}
-            onOverflowMenuOpenChange={setPaneActionsOpen}
-            canOpenOverflowMenu={canOpenPaneActions}
-          />
+          {/* Fork: the Run widget also lists quick commands, replacing TabBarQuickCommandsButton. */}
+          {isFocused ? <RunToolbar worktreeId={worktreeId} groupId={groupId} /> : null}
         </div>
       ) : null}
-      {hasSplitGroups || hasQuickCommandsTarget ? (
-        <div
-          ref={paneActionsSlotRef}
-          className="contents @max-[114px]/tab-strip:hidden group-has-[[data-pinned-home-with-strip]]/tab-strip-row:@max-[154px]/tab-strip:hidden"
-        >
+      {/* Fork: one pane gets no Pane Actions menu; its Run widget covers quick commands. */}
+      {hasSplitGroups ? (
+        <div className="contents @max-[114px]/tab-strip:hidden group-has-[[data-pinned-home-with-strip]]/tab-strip-row:@max-[154px]/tab-strip:hidden">
           <div className={hasSplitGroups ? 'contents' : PANE_ACTIONS_SINGLE_SLOT_CLASS}>
             <TabGroupPaneActionsMenu
               isFocused={isFocused}

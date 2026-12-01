@@ -1,6 +1,7 @@
 import type { IDisposable } from '@xterm/xterm'
 import type { PtyTransport } from '../../pty-transport/pty-transport-types'
 import { noteTerminalWebglAtlasTyping } from '@/lib/pane-manager/terminal-rendering/terminal-webgl-atlas-rebuild-interaction'
+import { reportTerminalShortcutInput } from '../../terminal-pane-manager-registry'
 
 type CapturedTerminalInputDispatch = {
   targetPaneMounted: boolean
@@ -36,6 +37,7 @@ export function sendCapturedTerminalInput({
   const sent = capturedTransport.sendInput(data, 'driving')
   if (sent) {
     noteTerminalWebglAtlasTyping()
+    reportTerminalShortcutInput(capturedPtyId, data)
     onAccepted?.()
   }
   return sent

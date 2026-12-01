@@ -25,6 +25,7 @@ import {
   recordSearchKeywordImport,
   reportSearchKeywordTranslatorAliases
 } from './verify-localization-catalog-search-keywords.mjs'
+import { withForkOverlay } from '../../fork-maintenance/fork-locale-overlay-files.mjs'
 
 const SOURCE_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mts', '.cts'])
 const SKIP_PATH_PARTS = new Set(['.git', 'dist', 'node_modules', 'out', '__snapshots__', 'assets'])
@@ -406,7 +407,7 @@ async function readCatalogFile(catalogPath) {
     console.error(duplicates.map((duplicate) => `- ${duplicate}`).join('\n'))
     return undefined
   }
-  return JSON.parse(text)
+  return withForkOverlay(catalogPath, JSON.parse(text))
 }
 
 function verifyLocaleCatalog(enCatalog, localeName, localeCatalog) {
