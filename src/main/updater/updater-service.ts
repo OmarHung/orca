@@ -11,12 +11,14 @@ import type {
 } from '../../shared/remote-runtime/host-catalog/remote-server-update'
 import type { ReleaseBuild, ReleaseChannel } from '../../shared/updater/release-channel'
 import type { ReleaseBuildListOptions } from './releases/updater-release-build-cache'
-import { UpdaterSetup, type UpdaterSetupOptions } from './lifecycle/updater-setup'
+import type { UpdaterSetup, UpdaterSetupOptions } from './lifecycle/updater-setup'
 import type { UpdateInstallMode } from './lifecycle/updater-state'
 import { setDesktopReportUpdateStatus } from '../orca-profiles/cloud-auth/desktop-client-report'
 import { registerUpdaterService } from './updater-service-slot'
+import { getForkSourceUpdater } from '../fork-source-update/fork-source-update-controller'
+import { ForkUpdaterSetup } from '../fork-source-update/fork-updater-setup'
 
-const updater = new UpdaterSetup()
+const updater: UpdaterSetup = new ForkUpdaterSetup()
 setDesktopReportUpdateStatus(() => updater.getUpdateStatus())
 registerUpdaterService({
   getUpdateStatus: () => updater.getUpdateStatus(),
@@ -35,7 +37,7 @@ export function resolveUpdateInstallMode(isServeMode: boolean): UpdateInstallMod
 }
 
 export function getUpdateStatus(): UpdateStatus {
-  return updater.getUpdateStatus()
+  return getForkSourceUpdater()?.getStatus() ?? updater.getUpdateStatus()
 }
 
 export function getRemoteServerUpdateSupport(): RemoteServerUpdateSupport {
@@ -61,11 +63,28 @@ export function installRemoteServerUpdate(runtimeId: string): RemoteServerUpdate
   return updater.installRemoteServerUpdate(runtimeId)
 }
 
+// Fork builds (see fork-source-update/) route checks, "update", and "install" to the fork updater.
 export function checkForUpdates(): void {
+  const fork = getForkSourceUpdater()
+  if (fork) {
+    void fork.check(false)
+    return
+  }
   updater.checkForUpdates()
 }
 
 export function checkForUpdatesFromMenu(options?: UpdateCheckOptions): void {
+  const fork = getForkSourceUpdater()
+  // Why: a picked local build installs as built, never through an upstream sync.
+  if (fork && options?.localBuild) {
+    void fork.installChosenLocalBuild()
+    return
+  }
+  // Why pinned options still pass through: those are deliberate manual installs.
+  if (fork && !options?.targetTag) {
+    void fork.check(true)
+    return
+  }
   updater.checkForUpdatesFromMenu(options)
 }
 
@@ -76,10 +95,16 @@ export function applyAutomaticUpdatesSetting(enabled: boolean | undefined): void
 }
 
 export function downloadUpdate(): void {
+  if (getForkSourceUpdater()?.startSync()) {
+    return
+  }
   updater.downloadUpdate()
 }
 
 export function quitAndInstall(): void {
+  if (getForkSourceUpdater()?.install()) {
+    return
+  }
   updater.quitAndInstall('manual')
 }
 
@@ -119,6 +144,11 @@ export function dismissNudge(): void {
 }
 
 export function dismissAvailableUpdate(): void {
+  const fork = getForkSourceUpdater()
+  if (fork?.ownsActions()) {
+    fork.dismiss()
+    return
+  }
   updater.dismissAvailableUpdate()
 }
 

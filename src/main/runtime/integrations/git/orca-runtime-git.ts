@@ -3,6 +3,8 @@ import type { RuntimeGitGenerationCommands } from './runtime-git-generation-comm
 import type { RuntimeGitStagingCommands } from './runtime-git-staging-commands'
 import type { RuntimeGitStatusCommands } from './runtime-git-status-commands'
 import type { RuntimeGitSyncCommands } from './runtime-git-sync-commands'
+import { RuntimeGitBranchActionCommands } from '../../runtime-git-branch-action-commands'
+import { RuntimeGitRevisionCompareCommands } from '../../runtime-git-revision-compare-commands'
 import type { RuntimeGitCommandHost } from './runtime-git-command-target'
 
 function lazyInstance<T>(factory: () => Promise<T>): () => Promise<T> {
@@ -56,6 +58,8 @@ export class RuntimeGitCommands {
   readonly sequencerAbortRuntimeGit: RuntimeGitSyncCommands['sequencerAbortRuntimeGit']
   readonly sequencerContinueRuntimeGit: RuntimeGitSyncCommands['sequencerContinueRuntimeGit']
   readonly completeRuntimeGitMerge: RuntimeGitSyncCommands['completeRuntimeGitMerge']
+  readonly runRuntimeGitBranchAction: RuntimeGitBranchActionCommands['runRuntimeGitBranchAction']
+  readonly getRuntimeGitRevisionCompare: RuntimeGitRevisionCompareCommands['getRuntimeGitRevisionCompare']
   readonly generateRuntimeCommitMessage: RuntimeGitGenerationCommands['generateRuntimeCommitMessage']
   readonly cancelRuntimeGenerateCommitMessage: RuntimeGitGenerationCommands['cancelRuntimeGenerateCommitMessage']
   readonly generateRuntimePullRequestFields: RuntimeGitGenerationCommands['generateRuntimePullRequestFields']
@@ -169,6 +173,12 @@ export class RuntimeGitCommands {
       (await getGeneration()).cancelRuntimeGeneratePullRequestFields(...args)
     this.discoverRuntimeCommitMessageModels = async (...args) =>
       (await getGeneration()).discoverRuntimeCommitMessageModels(...args)
+
+    // Eager: constructing the branch actions registers the cherry-pick -x setting source.
+    const branchActions = new RuntimeGitBranchActionCommands(host)
+    this.runRuntimeGitBranchAction = branchActions.runRuntimeGitBranchAction.bind(branchActions)
+    const compare = new RuntimeGitRevisionCompareCommands(host)
+    this.getRuntimeGitRevisionCompare = compare.getRuntimeGitRevisionCompare.bind(compare)
 
     this.stageRuntimeGitPath = async (...args) => (await getStaging()).stageRuntimeGitPath(...args)
     this.resolveRuntimeGitConflict = async (...args) =>

@@ -18,11 +18,13 @@ import { useFileExplorerScopeTransition } from '../navigation/use-file-explorer-
 import { basename } from '@/lib/path'
 import { cn } from '@/lib/class-names'
 import { isGitRepoKind } from '../../../../../../shared/repository/repo-kind'
+import { getFileExplorerLocateTarget } from '../navigation/file-explorer-locate-target'
 import { getVisibleFileExplorerWorktreePath } from '../navigation/file-explorer-reset'
 import { FileExplorerBackgroundMenu } from './FileExplorerBackgroundMenu'
 import { FileExplorerFilesTreePane } from '../tree/FileExplorerFilesTreePane'
 import { FileExplorerNameFilter } from './FileExplorerNameFilter'
 import { FileExplorerQueryStrip } from './FileExplorerQueryStrip'
+import { CodeOutlineSection } from '../../code-outline/CodeOutlineSection'
 import { FileExplorerToolbar } from './FileExplorerToolbar'
 import { SearchFilters } from '../content-search/SearchFilters'
 import { SearchQueryRow } from '../content-search/SearchQueryRow'
@@ -94,6 +96,13 @@ function FileExplorerFiles(): React.JSX.Element {
     rightSidebarOpen,
     worktreePath
   })
+  const locateTargetPath = useAppStore((s) => getFileExplorerLocateTarget(s, worktreePath))
+  const revealInExplorer = useAppStore((s) => s.revealInExplorer)
+  const handleLocateActiveFile = useCallback(() => {
+    if (activeWorktreeId && locateTargetPath) {
+      revealInExplorer(activeWorktreeId, locateTargetPath)
+    }
+  }, [activeWorktreeId, locateTargetPath, revealInExplorer])
   const repoName = activeRepo?.displayName ?? (worktreePath ? basename(worktreePath) : '')
   const activeRepoSupportsGit = activeRepo ? isGitRepoKind(activeRepo) : false
 
@@ -257,6 +266,8 @@ function FileExplorerFiles(): React.JSX.Element {
           workspaceId={activeWorktreeId}
           refresh={manualRefresh}
           canRefresh={isFilesViewActive}
+          canLocateActiveFile={locateTargetPath !== null}
+          onLocateActiveFile={handleLocateActiveFile}
           canCollapseAll={canCollapseAll}
           onCollapseAll={handleCollapseAll}
           showGitIgnoredFilesToggle={activeRepoSupportsGit}
@@ -350,6 +361,7 @@ function FileExplorerFiles(): React.JSX.Element {
             )}
           </div>
         </div>
+        <CodeOutlineSection />
       </div>
 
       <FileExplorerBackgroundMenu

@@ -121,7 +121,7 @@ export const UiUpdateFields = lazyZodSchema(() =>
       lastActiveRepoId: NullableString.optional(),
       lastActiveWorktreeId: NullableString.optional(),
       // Why: sync hydration ignores this persisted startup view, so paired windows stay put.
-      activeView: TopLevelViewSchema.optional(),
+      activeView: TopLevelViewSchema.or(z.enum(['database', 'ssh', 'monday'])).optional(),
       sidebarWidth: z.number().finite().optional(),
       sidebarOpen: z.boolean().optional(),
       rightSidebarOpen: z.boolean().optional(),

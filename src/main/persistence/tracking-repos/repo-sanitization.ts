@@ -8,6 +8,7 @@ import {
   normalizeGhAccountBinding,
   type GhAccountBinding
 } from '../../../shared/github/accounts/account-binding'
+import { isRepoInitialTab } from '../../../shared/repo-initial-tab'
 import { normalizeJiraProjectReference } from '../../../shared/jira/jira-project-reference'
 
 import { sanitizeAgentWorkspaceTrustDecision } from '../../../shared/agent-launch/permissions/agent-workspace-trust-decision'
@@ -83,12 +84,14 @@ export function sanitizeRepoUpdatesForPersistence<
       | 'forkSyncMode'
       | 'agentWorkspaceTrust'
       | 'defaultJiraProject'
+      | 'initialTab'
       | 'customWorktreeVisibilitySources'
       | 'worktreeVisibilitySourcePreferences'
     >
   > & {
     ghAccount?: GhAccountBinding | null
     browserProfileId?: string | null
+    claudeAccountId?: string | null
   }
 >(updates: T): T {
   const sanitized = { ...updates }
@@ -173,6 +176,16 @@ export function sanitizeRepoUpdatesForPersistence<
     (typeof sanitized.browserProfileId !== 'string' || !sanitized.browserProfileId.trim())
   ) {
     delete sanitized.browserProfileId
+  }
+  if (
+    'claudeAccountId' in sanitized &&
+    sanitized.claudeAccountId != null &&
+    (typeof sanitized.claudeAccountId !== 'string' || !sanitized.claudeAccountId.trim())
+  ) {
+    delete sanitized.claudeAccountId
+  }
+  if ('initialTab' in sanitized && !isRepoInitialTab(sanitized.initialTab)) {
+    delete sanitized.initialTab
   }
   // Null explicitly clears ghAccount; only malformed shapes are discarded.
   if ('ghAccount' in sanitized && sanitized.ghAccount != null) {

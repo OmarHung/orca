@@ -76,7 +76,8 @@ const FILESYSTEM_GIT_REMOTE_CHANNELS = [
   'git:push',
   'git:pull',
   'git:fastForward',
-  'git:rebaseFromBase'
+  'git:rebaseFromBase',
+  'git:branchAction'
 ] as const
 const FILESYSTEM_GIT_DIFF_CHANNELS = ['git:branchDiff', 'git:commitDiff'] as const
 const FILESYSTEM_GIT_INDEX_CHANNELS = [

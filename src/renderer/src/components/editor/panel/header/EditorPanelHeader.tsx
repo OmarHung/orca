@@ -29,6 +29,7 @@ import { ArtifactPublishButton } from '@/components/artifacts/ArtifactPublishBut
 import { editorArtifactSourceKey } from '../editor-artifact-upload'
 import { useEditorHeaderReloadControls } from '../../external-changes/reload-from-disk/EditorHeaderReloadControls'
 import type { EditorReloadUi } from '../../external-changes/reload-from-disk/editor-reload-from-disk-feedback'
+import { ChangeMarkersToggleButton } from '../../change-markers/ChangeMarkersToggleButton'
 
 const NO_CUSTOM_EDITOR_TITLES: Readonly<Record<CustomEditorToggleValue, string>> = {}
 
@@ -39,6 +40,8 @@ type EditorPanelHeaderProps = {
   copiedPathVisible: boolean
   isSingleDiff: boolean
   isDiffSurface: boolean
+  hasChangeMarkers?: boolean
+  canToggleChangeMarkers?: boolean
   isMarkdown: boolean
   isCsv: boolean
   isNotebook: boolean
@@ -79,6 +82,8 @@ export function EditorPanelHeader({
   copiedPathVisible,
   isSingleDiff,
   isDiffSurface,
+  hasChangeMarkers = false,
+  canToggleChangeMarkers = false,
   isMarkdown,
   isCsv,
   isNotebook,
@@ -234,27 +239,32 @@ export function EditorPanelHeader({
           </Tooltip>
         </TooltipProvider>
       )}
-      {isDiffSurface && (
+      {(isDiffSurface || (hasChangeMarkers && changeCount > 0)) && (
         <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                type="button"
-                className="p-1 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
-                onClick={onToggleSideBySide}
-              >
-                {sideBySide ? <Rows2 size={14} /> : <Columns2 size={14} />}
-              </button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={4}>
-              {sideBySide
-                ? t('auto.components.editor.EditorPanelHeader.94756f08ba', 'Switch to inline diff')
-                : t(
-                    'auto.components.editor.EditorPanelHeader.e836faacfa',
-                    'Switch to side-by-side diff'
-                  )}
-            </TooltipContent>
-          </Tooltip>
+          {isDiffSurface && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  className="p-1 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
+                  onClick={onToggleSideBySide}
+                >
+                  {sideBySide ? <Rows2 size={14} /> : <Columns2 size={14} />}
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom" sideOffset={4}>
+                {sideBySide
+                  ? t(
+                      'auto.components.editor.EditorPanelHeader.94756f08ba',
+                      'Switch to inline diff'
+                    )
+                  : t(
+                      'auto.components.editor.EditorPanelHeader.e836faacfa',
+                      'Switch to side-by-side diff'
+                    )}
+              </TooltipContent>
+            </Tooltip>
+          )}
           <Tooltip>
             <TooltipTrigger asChild>
               <button
@@ -306,6 +316,7 @@ export function EditorPanelHeader({
           </Tooltip>
         </TooltipProvider>
       )}
+      {canToggleChangeMarkers && <ChangeMarkersToggleButton />}
       {hasEditorToggle &&
         !activeFile.csvPreviewOnly &&
         (canSetMarkdownDefaultView ? (

@@ -30,6 +30,8 @@ import { matchesSettingsSearch } from '../search/settings-search'
 import { useAppStore } from '@/store/index'
 import { getRepositoryIconSectionId } from './repository-settings-targets'
 import { RepositoryIconPicker } from './identity/RepositoryIconPicker'
+import { RepositoryInitialTabSetting } from './RepositoryInitialTabSetting'
+import { RepositoryFolderLocationSetting } from './RepositoryFolderLocationSetting'
 import { getRepositoryPaneSearchMetadata } from './repository-search'
 import { RepositoryHostSetupsSection } from './hosts/RepositoryHostSetupsSection'
 import { RepoSettingsDraftInput } from './RepositorySettingsDraftInput'
@@ -263,6 +265,8 @@ export function RepositoryPane({
           />
         </SearchableSetting>
 
+        <RepositoryFolderLocationSetting repo={repo} forceVisible={forceFullPaneForRepoMatch} />
+
         <SearchableSetting
           title={t('auto.components.settings.RepositoryPane.e856e61455', 'Project icon')}
           description={t(
@@ -300,6 +304,12 @@ export function RepositoryPane({
         />
 
         <RepositoryBrowserProfileSection
+          repo={repo}
+          updateRepo={updateSelectedRepo}
+          forceVisible={forceFullPaneForRepoMatch}
+        />
+
+        <RepositoryInitialTabSetting
           repo={repo}
           updateRepo={updateSelectedRepo}
           forceVisible={forceFullPaneForRepoMatch}

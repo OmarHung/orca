@@ -14,6 +14,7 @@ import { KEYBINDING_DEFINITION_CORE_1 } from './definitions-core-1'
 import { KEYBINDING_DEFINITION_CORE_2 } from './definitions-core-2'
 import { KEYBINDING_DEFINITION_CORE_3 } from './definitions-core-3'
 import { KEYBINDING_DEFINITION_CORE_4 } from './definitions-core-4'
+import { KEYBINDING_DEFINITION_FORK, withForkCore1KeybindingDefinitions } from './definitions-fork'
 
 export function agentTabActionId(agent: TuiAgent): AgentTabActionId {
   return `tab.newAgent.${agent}`
@@ -39,10 +40,11 @@ function buildAgentTabKeybindingDefinitions(): KeybindingDefinition[] {
 }
 
 export const KEYBINDING_DEFINITIONS: readonly KeybindingDefinition[] = [
-  ...KEYBINDING_DEFINITION_CORE_1,
+  ...withForkCore1KeybindingDefinitions(KEYBINDING_DEFINITION_CORE_1),
   ...KEYBINDING_DEFINITION_CORE_2,
   ...KEYBINDING_DEFINITION_CORE_3,
   ...KEYBINDING_DEFINITION_CORE_4,
+  ...KEYBINDING_DEFINITION_FORK,
   ...buildAgentTabKeybindingDefinitions()
 ]
 

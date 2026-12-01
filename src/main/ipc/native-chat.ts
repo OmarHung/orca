@@ -5,6 +5,7 @@ import type {
   NativeChatMessage,
   NativeChatTurnLifecycle
 } from '../../shared/native-chat/native-chat-types'
+import { registerClaudePastedImageHandler } from '../native-chat/claude-pasted-image-ipc'
 
 import { subscribeNativeChatTranscript } from '../native-chat/transcript-watch'
 import { readNativeChatTranscriptTail } from '../native-chat/transcript-tail-reader'
@@ -317,6 +318,7 @@ export function registerNativeChatHandleChannels(ipc: IpcHandleRegistrar = ipcMa
     const naming = getStructuredAgentSessionHost()?.deps.conversationNaming
     return typeof sessionId === 'string' ? (naming?.failureOutput(sessionId) ?? null) : null
   })
+  registerClaudePastedImageHandler()
 }
 
 export function handleNativeChatSubscribeEvent(

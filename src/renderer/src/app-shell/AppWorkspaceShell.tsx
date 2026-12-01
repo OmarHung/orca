@@ -14,6 +14,8 @@ import RightSidebar from '../components/right-sidebar/RightSidebar'
 import { RecoverableRenderErrorBoundary } from '../components/error-boundaries/RecoverableRenderErrorBoundary'
 import { FloatingTerminalToggleButton } from '../components/floating-terminal/trigger/FloatingTerminalToggleButton'
 import { TerminalWorkbenchContainer } from '../components/terminal/workbench/TerminalWorkbenchContainer'
+import { SshPageHost } from '../components/ssh-page/SshPageHost'
+import { ForkBottomPanelMount } from '../components/bottom-panel/ForkBottomPanelMount'
 import type { VirtualizedScrollAnchor } from '../lib/list-interaction/virtualized-scrolling/useVirtualizedScrollAnchor'
 import { TitlebarLeftControls } from './chrome/TitlebarLeftControls'
 import { AppShellLeftColumn } from './chrome/AppShellLeftColumn'
@@ -59,6 +61,8 @@ const GitHubInstallMount = lazy(() =>
   }))
 )
 const Terminal = lazy(() => import('../components/terminal/workbench/Terminal'))
+const DatabasePage = lazy(() => import('../components/database/DatabasePage'))
+const MondayPage = lazy(() => import('../components/monday/MondayPage'))
 
 type WorktreeSidebarScrollRefs = {
   scrollOffsetRef: React.MutableRefObject<number>
@@ -151,6 +155,8 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'space' ? <WorkspaceSpacePage /> : null}
       {activeView === 'mobile' ? <MobilePage /> : null}
       {activeView === 'plugins' ? <PluginsPage /> : null}
+      {activeView === 'database' ? <DatabasePage /> : null}
+      {activeView === 'monday' ? <MondayPage /> : null}
       <BotShareReceiveMount />
       <BotTemplatesMount />
       <HandToBotMount />
@@ -248,8 +254,8 @@ export function AppWorkspaceShell(props: {
               className="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden"
               data-workspace-shell-content=""
             >
-              {/* Every page sits under the top bar; window controls and board sheets rely on it. */}
-              {layout.stackedSidebarOpen ? (
+              {/* Every page sits under the top bar; window controls and board sheets rely on it. Fork: the SSH page's tab strip is its titlebar. */}
+              {layout.stackedSidebarOpen && layout.activeView !== 'ssh' ? (
                 <div className="titlebar">{titlebarMainStrip}</div>
               ) : null}
               <div className="relative flex flex-1 min-w-0 min-h-0 overflow-hidden">
@@ -305,6 +311,7 @@ export function AppWorkspaceShell(props: {
                       <ActivePage layout={layout} />
                     </RecoverableRenderErrorBoundary>
                   </Suspense>
+                  <SshPageHost />
                 </div>
                 {floatingWorkspace.showToggleButton && !capturingPluginShot ? (
                   <MemoFloatingTerminalToggleButton
@@ -336,6 +343,8 @@ export function AppWorkspaceShell(props: {
           </RecoverableRenderErrorBoundary>
         ) : null}
       </div>
+      {/* Why here: a sibling of the sidebar row, so the panel spans the full window width like a JetBrains tool window. */}
+      {layout.workspaceChromeActive ? <ForkBottomPanelMount /> : null}
     </RecoverableRenderErrorBoundary>
   )
 }

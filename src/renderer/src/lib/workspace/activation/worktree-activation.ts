@@ -232,7 +232,8 @@ export function activateAndRevealWorktreeWithOutcome(
       callerProvidesSurface: opts?.providesInitialSurface === true,
       seedUserDefaultSurface,
       ...(opts?.initialCwd ? { initialCwd: opts.initialCwd } : {}),
-      ...(opts?.executionHostId ? { executionHostId: opts.executionHostId } : {})
+      ...(opts?.executionHostId ? { executionHostId: opts.executionHostId } : {}),
+      blankTerminalSelected: opts?.agent === null
     })
   }
 
@@ -253,6 +254,7 @@ export function activateAndRevealWorktreeWithOutcome(
             ...(providesInitialSurface ? { callerProvidesSurface: true } : {}),
             ...(seedUserDefaultSurface ? { seedUserDefaultSurface: true } : {}),
             ...(opts?.initialCwd ? { initialCwd: opts.initialCwd } : {}),
+            ...(opts?.agent === null ? { blankTerminalSelected: true } : {}),
             reseedEmptiedWorkspace: !providesInitialSurface
           }
         )

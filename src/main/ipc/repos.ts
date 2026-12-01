@@ -5,6 +5,7 @@ import { registerLazyIpcHandleGroup } from './lazy-ipc-handle-group'
 import { registerRepoCatalogHandlers } from './repos/repo-catalog-handlers'
 import { registerProjectGroupHandlers } from './repos/project-group-handlers'
 import { registerFolderWorkspaceHandlers } from './repos/folder-workspace-handlers'
+import { registerRepoRelocateHandler } from './repos/repo-relocate-handler'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 
 const PROJECT_HOST_SETUP_CHANNELS = [
@@ -52,6 +53,7 @@ export function registerRepoHandlers(
   ipcMain.removeHandler('repos:reorder')
   ipcMain.removeHandler('repos:reorderForHost')
   ipcMain.removeHandler('repos:update')
+  ipcMain.removeHandler('repos:relocate')
   ipcMain.removeHandler('projects:list')
   ipcMain.removeHandler('projects:update')
   ipcMain.removeHandler('projectHostSetups:list')
@@ -102,6 +104,7 @@ export function registerRepoHandlers(
   }
   registerProjectGroupHandlers(mainWindow, store, runtime)
   registerFolderWorkspaceHandlers(mainWindow, store, runtime)
+  registerRepoRelocateHandler(mainWindow, store, runtime)
   registerLazyIpcHandleGroup(PROJECT_HOST_SETUP_CHANNELS, async (ipc) => {
     const { registerProjectHostSetupHandlers } = await import('./repos/project-host-setup-handlers')
     registerProjectHostSetupHandlers(mainWindow, store, metadata, ipc)

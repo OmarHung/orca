@@ -15,7 +15,7 @@ import {
 } from '../../links/placement/link-open-intent'
 import type { LinkOpenIntent, LinkSourceState } from '../../links/placement/link-open-intent'
 import { showBrowserOpenFailure } from '../workspace/workspace-browser-open-failure-toast'
-import { isFloatingWorkspaceId } from '../../../../../shared/workspace/identity/floating-workspace-worktree'
+import { isLocalSyntheticWorkspaceId } from '../../../../../shared/local-synthetic-workspace'
 import { reselectWorkspaceKeepingHost } from '../../workspace/ownership/active-workspace-host'
 import { captureBrowserLinkReveal } from './browser-link-reveal'
 import type { BrowserLinkSelectionSubscriber } from './browser-link-reveal'
@@ -275,7 +275,7 @@ function executeHttpLink(
       }
       const activate = !isHttpLinkBackgroundOpen(state) && reveal.canReveal()
       reveal.dispose()
-      if (activate && !isFloatingWorkspaceId(worktreeId)) {
+      if (activate && !isLocalSyntheticWorkspaceId(worktreeId)) {
         reselectWorkspaceKeepingHost(state, worktreeId)
       }
       openLocalHttpLinkTab(getState(), worktreeId, chosenUrl, undefined, activate)
