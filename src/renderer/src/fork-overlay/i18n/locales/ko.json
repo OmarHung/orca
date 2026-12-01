@@ -1,0 +1,16 @@
+{
+  "auto": {
+    "components": {
+      "right": {
+        "sidebar": {
+          "FileExplorer": {
+            "revealHiddenFile": "이 파일은 탐색기에서 숨겨져 있습니다. 보려면 ⋯ 메뉴에서 \"도트 파일 표시\" 또는 \"Git이 무시한 파일 표시\"을(를) 켜세요."
+          },
+          "FileExplorerToolbar": {
+            "locateActiveFile": "활성 파일 찾기"
+          }
+        }
+      }
+    }
+  }
+}

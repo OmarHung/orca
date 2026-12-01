@@ -1,0 +1,51 @@
+{
+  "auto": {
+    "components": {
+      "tab": {
+        "bar": {
+          "TabBarQuickCommandsButton": {
+            "a2c7a33831": "Command"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "RepositoryClaudeAccountSection": {
+      "keywordAccount": "claude account",
+      "keywordSubscription": "subscription"
+    }
+  },
+  "debug": {
+    "localOnlyShort": "Debugging needs a local workspace"
+  },
+  "gitBranchStatus": {
+    "aheadCount_one": "{{count}} commit to push",
+    "aheadCount_other": "{{count}} commits to push",
+    "behindCount_one": "{{count}} commit to pull",
+    "behindCount_other": "{{count}} commits to pull",
+    "changedFiles_one": "{{count}} file with uncommitted changes",
+    "changedFiles_other": "{{count}} files with uncommitted changes",
+    "conflicts_one": "{{count}} file with conflicts",
+    "conflicts_other": "{{count}} files with conflicts"
+  },
+  "ngrok": {
+    "shareMenu": "Share Publicly with ngrok"
+  },
+  "python": {
+    "action": {
+      "runFile": "Run '{{value0}}'"
+    }
+  },
+  "run": {
+    "compound": {
+      "detected": "Detected in workspace"
+    },
+    "configurations": {
+      "add": {
+        "compound": "Add compound (start several together or in order)"
+      }
+    },
+    "unsafeShellPath": "This file’s path contains characters that cannot be passed safely to a shell, such as \" $ ` % or !."
+  }
+}
