@@ -1,0 +1,16 @@
+{
+  "auto": {
+    "components": {
+      "right": {
+        "sidebar": {
+          "FileExplorer": {
+            "revealHiddenFile": "このファイルはエクスプローラーで非表示になっています。表示するには ⋯ メニューで「ドットファイルを表示」または「Git で無視されたファイルを表示」をオンにしてください。"
+          },
+          "FileExplorerToolbar": {
+            "locateActiveFile": "アクティブなファイルを表示"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "auto": {
+    "components": {
+      "right": {
+        "sidebar": {
+          "FileExplorer": {
+            "revealHiddenFile": "Ce fichier est masqué dans l’explorateur. Activez « Afficher les dotfiles » ou « Afficher les fichiers ignorés par Git » dans le menu ⋯ pour le voir."
+          },
+          "FileExplorerToolbar": {
+            "locateActiveFile": "Localiser le fichier actif"
+          }
+        }
+      }
+    }
+  }
+}

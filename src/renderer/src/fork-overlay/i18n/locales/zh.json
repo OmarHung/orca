@@ -1,0 +1,1899 @@
+{
+  "auto": {
+    "components": {
+      "sidebar": {
+        "OrcaYamlTrustDialog": {
+          "runConfigurationsChangedTitle": "{{repo}} 的共享运行配置已更改 — 运行新版本？",
+          "runConfigurationsRunTitle": "运行来自 {{repo}} 的共享运行配置？",
+          "runConfigurationsChangedBody": "<code>orca.yaml</code> 自你上次批准后已更改。请在启动其中某个运行配置并执行之前重新审查。",
+          "runConfigurationsRunBody": "此仓库的 <code>orca.yaml</code> 会在你启动其中某个运行配置时在你的机器上运行。仅在你信任 <repo/> 时才运行。",
+          "newRunConfigurations": "新的共享运行配置",
+          "runConfigurations": "共享运行配置"
+        }
+      },
+      "settings": {
+        "RepositoryPane": {
+          "initialTab": "初始选项卡",
+          "initialTabDescription": "此项目的工作区没有任何选项卡时要打开的内容。",
+          "initialTabHelp": "此项目的工作区没有任何选项卡时打开。若选择的智能体已停用，则改为打开终端。",
+          "initialTabTerminal": "终端"
+        },
+        "repository": {
+          "search": {
+            "initialTab": "初始选项卡",
+            "initialTabDescription": "此项目的工作区没有任何选项卡时要打开的内容。",
+            "initialTabDefaultTab": "默认选项卡",
+            "initialTabAgent": "智能体",
+            "initialTabClaude": "claude"
+          }
+        }
+      },
+      "right": {
+        "sidebar": {
+          "FileExplorer": {
+            "revealHiddenFile": "此文件在文件管理器中已隐藏。如需查看，请在 ⋯ 菜单中开启“显示点文件”或“显示 Git 忽略的文件”。"
+          },
+          "FileExplorerToolbar": {
+            "locateActiveFile": "定位当前文件"
+          }
+        }
+      },
+      "rightSidebar": {
+        "CodeOutlinePanel": {
+          "title": "结构",
+          "noFile": "在编辑器中打开文件以查看其结构。",
+          "notLoaded": "文件在编辑器中显示后即可查看结构。",
+          "unsupported": "此文件类型不支持结构视图。",
+          "error": "无法读取此文件的结构。",
+          "empty": "此文件中没有符号。",
+          "collapseAll": "全部折叠",
+          "filter": "筛选符号",
+          "clearFilter": "清除筛选",
+          "toggle": "展开或折叠结构区块",
+          "resize": "调整结构区块高度"
+        }
+      }
+    }
+  },
+  "components": {
+    "native-chat": {
+      "composerWorkspace": {
+        "claudeAccount": "Claude 账户：{{account}}",
+        "claudeAccountHint": "此项目的 Claude 账户。新聊天和终端会立即使用；正在运行的聊天会在下次启动时切换。"
+      }
+    },
+    "terminalPane": {
+      "imagePreview": {
+        "title": "[Image #{{pasteId}}]",
+        "loading": "正在加载图片…",
+        "notFound": "找不到这张图片。请从这个终端粘贴过的图片中选择。",
+        "unsubmittedHint": "尚未发送，按粘贴顺序匹配。如果不是这张，请从下方改选。",
+        "linkHintWithActions": "单击显示操作，或按 {{shortcut}} 预览",
+        "linkHint": "按 {{shortcut}} 预览",
+        "previewAction": "预览图片"
+      }
+    },
+    "settings": {
+      "nativeChat": {
+        "sendWithShortcutOnlyTitle": "使用 {{value0}} 发送",
+        "sendWithShortcutOnlyCopy": "Enter 会换行，并在 / 和 @ 菜单中只选取项目而不发送。只有 {{value0}} 才会发送。关闭后改用 Enter 发送。",
+        "sendWithShortcutOnlyToggleLabel": "切换仅以快捷键发送",
+        "sendSearchEnter": "Enter",
+        "sendSearchShortcut": "快捷键",
+        "sendSearchNewLine": "换行"
+      }
+    },
+    "RepositoryClaudeAccountSection": {
+      "title": "Claude 账户",
+      "description": "此项目中的 Claude（聊天和终端）会使用此账户登录。已打开的终端在下次启动 claude 时切换；正在运行的聊天会在下次启动时切换。",
+      "keywordAccount": "Claude 账户",
+      "keywordSubscription": "订阅",
+      "selectLabel": "此项目使用的账户",
+      "inherit": "跟随账户设置（{{account}}）",
+      "removedOption": "已移除的账户",
+      "noAccounts": "请先在 设置 → 账户 中添加 Claude 账户，再为此项目选择。",
+      "removed": "为此项目选择的账户已被移除，Claude 将跟随账户设置。",
+      "saveFailed": "无法保存此项目的 Claude 账户。"
+    }
+  },
+  "settings.agents.environmentName": "环境变量名称",
+  "settings.agents.environmentValue": "{{name}} 的值",
+  "settings.agents.savedEnvironment": "已保存的值 · 输入以替换",
+  "settings.agents.newEnvironment": "值",
+  "settings.agents.removeEnvironment": "删除",
+  "settings.agents.loadingHost": "正在加载代理设置…",
+  "settings.agents.updateHost": "请更新此服务器以编辑其代理启动设置。",
+  "settings.agents.readFailed": "无法读取代理设置。请检查主机连接并重试。",
+  "settings.agents.saveFailed": "无法保存代理设置。请检查主机连接并重试。",
+  "settings.agents.hostDefaults": "所选主机上新代理的默认设置。",
+  "settings.agents.save": "保存",
+  "bottomPanel": {
+    "error": {
+      "title": "底部面板出错了。",
+      "description": "重试面板，或将其隐藏以继续工作。"
+    },
+    "resize": "调整底部面板大小",
+    "hide": "隐藏底部面板",
+    "gitLog": {
+      "range": {
+        "summary": "{{commits}} 个 commit · {{files}} 个文件更改",
+        "pending": "{{commits}} 个 commit",
+        "span": "从 {{base}} 到 {{target}} 的更改"
+      },
+      "compare": {
+        "tabLabel": "比较 {{base}} → {{target}}",
+        "identical": "两边是同一个 commit。",
+        "hostTooOld": "请更新这台主机上的 Orca 才能比较两个版本。",
+        "failed": "无法比较这两个版本。",
+        "select": "选择以进行比较",
+        "withSelected": "与「{{name}}」比较",
+        "versions": "比较两个版本",
+        "withCurrent": "与当前分支比较",
+        "withBranch": "与分支比较"
+      },
+      "toggleLabel": "Git 日志",
+      "userFilter": "用户",
+      "allUsers": "所有用户",
+      "noWorkspace": "打开一个工作区以查看其 Git 日志",
+      "folderWorkspace": "此文件夹不是 Git 仓库",
+      "loading": "正在加载提交…",
+      "noMatches": "没有符合筛选条件的提交",
+      "noCommits": "尚无提交",
+      "commitList": "提交",
+      "truncated": "显示最近 {{value0}} 个提交",
+      "searchPlaceholder": "文本或哈希",
+      "clearSearch": "清除搜索",
+      "refresh": "刷新日志",
+      "columnSubject": "主题",
+      "columnAuthor": "作者",
+      "columnDate": "日期",
+      "columnHash": "哈希",
+      "filesLoadFailed": "无法加载提交文件",
+      "selectCommit": "选择一个提交以查看其变更",
+      "loadFailed": "无法加载提交",
+      "localBranches": "本地",
+      "remoteBranches": "远程",
+      "branchesLoading": "正在加载分支…",
+      "branchesUnsupported": "请更新此主机上的 Orca 以浏览分支。",
+      "noBranches": "没有匹配的分支",
+      "currentBranch": "当前分支",
+      "branchSearch": "分支",
+      "clearBranchSearch": "清除分支搜索",
+      "headScope": "HEAD（当前分支）",
+      "allScope": "所有分支",
+      "branchesTruncated": "仅列出前 {{value0}} 个分支。",
+      "scopeUnsupported": "此主机运行的是较旧版本的 Orca，只能显示当前分支。",
+      "showFilesAsList": "以列表显示文件",
+      "showFilesAsTree": "以树状显示文件",
+      "changedFiles": "{{value0}} 个已更改的文件",
+      "changedFilesPending": "已更改的文件",
+      "resizeBranches": "调整分支树宽度",
+      "resizeDetails": "调整提交详情宽度",
+      "resizeMessage": "调整提交信息高度",
+      "resizeColumn": "调整 {{value0}} 列宽度",
+      "markCherryPicks": "高亮已 cherry-pick 的提交",
+      "markCherryPicksUnavailable": "选择一个分支以与当前分支比较",
+      "cherryPicked": "已 cherry-pick 到当前分支",
+      "actions": {
+        "abort": "中止",
+        "cancel": "取消",
+        "checkedOutElsewhere": "「{{branch}}」已在另一个工作树中 checkout",
+        "checkout": "Checkout",
+        "checkoutAndRebase": "Checkout 并 rebase 到「{{current}}」",
+        "checkoutNewBranch": "创建后 checkout 此分支",
+        "checkoutRevision": "Checkout 此版本「{{hash}}」",
+        "cherryPick": "Cherry-pick",
+        "cherryPickMany": "Cherry-pick {{count}} 个 commit",
+        "conflicts": {
+          "cherryPick": "Cherry-pick 已停止",
+          "description": "请在源代码控制中解决冲突后继续，或中止。",
+          "merge": "合并遇到冲突，已停止",
+          "rebase": "Rebase 遇到冲突，已停止",
+          "revert": "还原遇到冲突，已停止",
+          "stash": "已 checkout，但本机变更有冲突",
+          "stashDescription": "请在源代码控制中解决有冲突的文件。你的变更也保留在 stash 中。"
+        },
+        "create": "创建",
+        "delete": "删除",
+        "deleteRemoteDescription": "将从远程删除「{{name}}」，所有使用它的人都会受影响。",
+        "deleteRemoteTitle": "删除远程分支？",
+        "done": {
+          "abort": "已中止",
+          "checkout": "已 checkout {{name}}",
+          "checkoutAndRebase": "已将 {{name}} rebase 到 {{current}}",
+          "checkoutRevision": "已 checkout {{hash}}（分离的 HEAD）",
+          "cherryPick": "已 cherry-pick {{count}} 个 commit",
+          "createAndCheckout": "已创建并 checkout {{name}}",
+          "createBranch": "已创建分支 {{name}}",
+          "createTag": "已创建标签 {{name}}",
+          "delete": "已删除 {{name}}",
+          "fetch": "已 fetch 所有远程",
+          "merge": "已将 {{name}} 合并到 {{current}}",
+          "pull": "已将 {{name}} 拉取到 {{current}}",
+          "push": "已推送 {{name}}",
+          "rebase": "已将 {{current}} rebase 到 {{name}}",
+          "rename": "已将 {{from}} 重命名为 {{to}}",
+          "reset": "已将 {{current}} 重置到 {{hash}}",
+          "revert": "已还原 {{count}} 个 commit"
+        },
+        "fetchAll": "Fetch 所有远程",
+        "forceCheckout": "强制 Checkout",
+        "forceDelete": "强制删除",
+        "forceDeleteDescription": "「{{branch}}」有尚未合并到当前分支的 commit，删除后可能会遗失。",
+        "forceDeleteTitle": "删除未合并的分支？",
+        "hostTooOld": "请更新这台主机上的 Orca 才能使用 Git 日志的操作。",
+        "localChangesDescription": "Checkout「{{name}}」会覆盖你对下列文件的变更。Smart Checkout 会先把变更 stash 起来、checkout，再重新套用。",
+        "localChangesTitle": "本机变更会被覆盖",
+        "mergeInto": "将「{{name}}」合并到「{{current}}」",
+        "moreFiles": "还有 {{count}} 个",
+        "nameLabel": "名称",
+        "nameNoDash": "名称不能以「-」开头。",
+        "nameNoSpaces": "名称不能包含空格。",
+        "newBranch": "新建分支…",
+        "newBranchFrom": "从「{{name}}」新建分支…",
+        "newBranchTitle": "从「{{name}}」新建分支",
+        "newTag": "新建标签…",
+        "newTagTitle": "在「{{hash}}」新建标签",
+        "openSourceControl": "源代码控制",
+        "openWorkspace": "打开",
+        "progress": {
+          "delete": "正在删除 {{name}}…",
+          "fetch": "正在 fetch…",
+          "generic": "正在执行 git…",
+          "merge": "正在合并…",
+          "pull": "正在拉取 {{name}}…",
+          "push": "正在推送 {{name}}…",
+          "rebase": "正在 rebase…"
+        },
+        "pull": "拉取",
+        "pullFrom": "从 {{upstream}} 拉取",
+        "pullMerge": "以合并方式拉取到「{{current}}」",
+        "pullNoUpstream": "当前分支没有可拉取的上游分支",
+        "pullRebase": "以 rebase 方式拉取到「{{current}}」",
+        "push": "推送",
+        "rebaseOnto": "将「{{current}}」rebase 到「{{name}}」",
+        "rename": "重命名…",
+        "renameConfirm": "重命名",
+        "renameTitle": "重命名「{{name}}」",
+        "reset": "重置",
+        "resetHard": "Hard",
+        "resetHardDescription": "文件会还原成该 commit 的内容；未提交的变更，以及之后那些 commit 的变更都会遗失。",
+        "resetKeep": "Keep",
+        "resetKeepDescription": "文件会还原成该 commit 的内容，但保留未提交的变更；若这些变更会遗失则停止。",
+        "resetMixed": "Mixed",
+        "resetMixedDescription": "文件保持不变；之后那些 commit 的变更会变成未暂存。",
+        "resetSoft": "Soft",
+        "resetSoftDescription": "文件保持不变；之后那些 commit 的变更会变成已暂存。",
+        "resetTitle": "将「{{current}}」重置到「{{hash}}」",
+        "resetToHere": "将「{{current}}」重置到这里…",
+        "revert": "还原 commit",
+        "revertMany": "还原 {{count}} 个 commit",
+        "smartCheckout": "Smart Checkout",
+        "tagMessage": "标签说明（选填，填写后建立附注标签）"
+      },
+      "sync": {
+        "ahead": "{{count}} 个 commit 待推送",
+        "behind": "{{count}} 个 commit 待拉取",
+        "notPublished": "尚未推送到远程（没有上游分支）",
+        "upstreamGone": "上游分支已在远程删除"
+      },
+      "push": {
+        "remoteAlsoHere": "{{name}} 也在这个 commit 上",
+        "unpushed": "尚未推送到远程"
+      }
+    }
+  },
+  "forkSync": {
+    "stage": {
+      "fetch": "正在获取上游",
+      "rebase": "正在重新套用你的修改",
+      "install": "正在安装依赖",
+      "verify": "正在进行类型检查和测试",
+      "push": "正在推送到你的 fork",
+      "build": "正在构建应用"
+    },
+    "minimize": "最小化",
+    "close": "关闭",
+    "conflictTitle": "你的修改与 {{value0}} 冲突",
+    "conflictCommit": "“{{value0}}”无法干净地套用。分支保持不变。",
+    "conflictNoCommit": "有一个 fork 提交无法干净地套用。分支保持不变。",
+    "moreFiles": "还有 {{value0}} 个",
+    "resolveWithAgent": "交给 AI 处理",
+    "retry": "重试",
+    "conflictHint": "在 {{value0}} 解决冲突（手动或交给 AI），然后按“重试”来验证、推送并重新构建。",
+    "availableTitle": "上游发布了 {{value0}}",
+    "availableBody": "这是基于 {{value0}} 的 fork 构建。更新会把你的修改重新套用到 {{value1}} 上，验证、推送并重新构建，大约需要 10 分钟，期间可以继续工作。",
+    "syncAndUpdate": "同步并更新",
+    "syncingTitle": "正在更新到 {{value0}}",
+    "stepOf": "第 {{value0}}/{{value1}} 步：{{value2}}…",
+    "builtTitle": "{{value0}} 已构建完成",
+    "installRestart": "安装并重启",
+    "failedTitle": "更新到 {{value0}} 失败",
+    "failedAt": "停在：{{value0}}",
+    "failedStart": "同步无法开始。",
+    "agentFallback": "已复制冲突处理提示词。请粘贴到在 {{value0}} 中运行的 AI 代理。",
+    "releaseNotesTitle": "上游更新内容",
+    "conflictCommitCount": "你的 {{value0}} 个提交与 {{value1}} 冲突。分支保持不变。"
+  },
+  "debug": {
+    "toolWindow": "调试",
+    "noSession": "没有正在运行的调试会话",
+    "workspaceNotFound": "找不到此文件所属的工作区",
+    "localOnly": "目前仅支持调试本地工作区（不支持 SSH、WSL 或远程运行时）",
+    "frames": "帧",
+    "framesEmpty": "程序暂停时会显示调用帧",
+    "variables": "变量",
+    "variablesEmpty": "程序暂停时会显示变量",
+    "console": "控制台",
+    "action": {
+      "debugFile": "调试 '{{value0}}'",
+      "resume": "恢复程序",
+      "pause": "暂停程序",
+      "stepOver": "单步跳过",
+      "stepInto": "单步进入",
+      "stepOut": "单步跳出",
+      "stop": "停止"
+    },
+    "status": {
+      "idle": "没有调试会话",
+      "installing": "正在下载 debugpy…",
+      "starting": "正在启动 {{value0}}…",
+      "running": "正在运行 {{value0}}",
+      "paused": "已暂停于 {{value0}}（{{value1}}）",
+      "ended": "{{value0}} 已结束"
+    },
+    "localOnlyShort": "调试需要本地工作区",
+    "breakpoint": {
+      "title": "{{value0}}:{{value1}}",
+      "enabled": "启用",
+      "condition": "条件",
+      "conditionHint": "条件为真时暂停，例如 i > 10",
+      "hitCount": "命中次数",
+      "hitCountHint": "在第几次命中时暂停，例如 3",
+      "logMessage": "日志消息",
+      "logMessageHint": "只记录不暂停；{表达式} 会被求值",
+      "remove": "移除",
+      "done": "完成"
+    },
+    "breakpoints": {
+      "title": "断点",
+      "logs": "记录 {{value0}}",
+      "exceptions": "在异常时暂停",
+      "empty": "点击行号左侧添加断点；右键点击可设置条件"
+    },
+    "watch": {
+      "title": "监视",
+      "remove": "移除监视 {{value0}}",
+      "notPaused": "不可用",
+      "add": "添加监视表达式"
+    },
+    "hover": {
+      "addToWatches": "添加到监视"
+    },
+    "tab": {
+      "ended": "{{value0}}（已结束）",
+      "paused": "{{value0}}（已暂停）",
+      "sessions": "调试会话",
+      "close": "关闭 '{{value0}}'"
+    },
+    "consoleInput": {
+      "input": "求值表达式",
+      "inputHint": "在所选帧中对表达式求值",
+      "inputIdle": "开始调试后即可对表达式求值"
+    },
+    "resize": {
+      "frames": "调整栈帧宽度",
+      "watches": "调整监视区高度",
+      "sidePane": "调整控制台和断点宽度"
+    }
+  },
+  "run": {
+    "action": {
+      "rerun": "重新运行 '{{value0}}'",
+      "stop": "停止 '{{value0}}'",
+      "runNamed": "运行 '{{value0}}'",
+      "stopDebugAndRun": "停止调试并运行 '{{value0}}'",
+      "stopAndDebug": "停止并调试 '{{value0}}'",
+      "forceStop": "强制停止 '{{value0}}'",
+      "closeTerminal": "关闭终端 '{{value0}}'",
+      "closeTerminals": "关闭 '{{value0}}' 的终端"
+    },
+    "status": {
+      "queued": "正在启动…",
+      "running": "运行中",
+      "unverifiable": "终端不可用",
+      "stopping": "正在停止…",
+      "succeeded": "已完成",
+      "failed": "失败（退出码 {{value0}}）",
+      "stopped": "已停止"
+    },
+    "addConfiguration": "添加配置…",
+    "menu": {
+      "build": "构建 '{{value0}}'",
+      "test": "测试 '{{value0}}'",
+      "publish": "发布 '{{value0}}'…",
+      "run": "运行 '{{value0}}'",
+      "more": "更多运行/调试",
+      "debugNamed": "调试 '{{value0}}'",
+      "exportToFolder": "导出 '{{value0}}' 到文件夹…"
+    },
+    "publishConfirm": {
+      "title": "发布 '{{value0}}'？",
+      "description": "将执行：{{value0}}",
+      "confirm": "发布"
+    },
+    "publishDialog": {
+      "title": "发布到文件夹",
+      "description": "会保存为此仓库的运行配置，之后可在运行工具栏用相同设置再次发布。"
+    },
+    "configurations": {
+      "cancel": "取消",
+      "debugNamed": "调试 '{{value0}}'",
+      "delete": "删除",
+      "dialogDescription": "“本机”下的配置只保存在这台电脑上，按仓库区分。共享配置来自 orca.yaml。",
+      "dialogTitle": "运行/调试配置",
+      "duplicate": "复制",
+      "edit": "编辑配置…",
+      "empty": "还没有配置。点 + 添加。",
+      "error": {
+        "cycle": "'{{value0}}' 通过“启动前”或组合配置依赖了自己",
+        "missing": "找不到名为 '{{value0}}' 的运行配置",
+        "stepFailed": "启动前步骤 '{{value0}}' 没有以 0 退出（{{value1}}）",
+        "stepNotCommand": "“启动前”只能运行命令配置；'{{value0}}' 不是命令配置",
+        "stepStopped": "启动前步骤 '{{value0}}' 已被停止",
+        "variable": "'{{value0}}' 使用了 {{value1}}，Orca 在这里无法解析",
+        "memberFailed": "「{{value0}}」没有以 0 退出，compound 中后面的项目没有启动"
+      },
+      "form": {
+        "add": "添加…",
+        "args": "程序参数",
+        "argsHint": "每行一个参数。",
+        "beforeLaunch": "启动前",
+        "beforeLaunchHint": "按顺序执行；每一步都要以 0 退出才会继续。",
+        "command": "命令",
+        "commandHint": "在自己的终端标签页中运行。${file} 和 ${workspaceFolder} 会被展开。",
+        "cwd": "工作目录",
+        "cwdHint": "相对于工作区根目录；留空表示根目录。",
+        "debugTarget": "调试目标",
+        "env": "环境变量",
+        "envHint": "每行一个 NAME=value。",
+        "file": "文件",
+        "launchProfile": "启动配置文件",
+        "members": "要启动的配置",
+        "membersHint": "先执行所有成员的“启动前”步骤。最多只能包含一个调试配置。",
+        "missingReference": "{{value0}}（不存在）",
+        "module": "模块",
+        "moveUp": "上移",
+        "name": "名称",
+        "nothingToAdd": "没有其他可添加的配置",
+        "packageManager": "包管理器",
+        "pathHint": "相对于工作区根目录；也可以使用 ${workspaceFolder} 和 ${file}。",
+        "program": "程序集",
+        "projectFile": "项目文件",
+        "pythonPath": "解释器",
+        "pythonPathAuto": "自动检测（优先 .venv）",
+        "remove": "移除",
+        "script": "脚本",
+        "ngrok": "运行时用 ngrok 公开分享",
+        "ngrokPort": "端口（可选）",
+        "ngrokHint": "程序开始监听后，它的端口会获得公开网址并自动复制；停止运行时一并关闭。端口留空表示分享它打开的最小端口号。",
+        "ngrokLabel": "ngrok"
+      },
+      "import": {
+        "done": "已导入 {{value0}} 个新配置，更新 {{value1}} 个",
+        "invalid": "无法读取 .vscode/launch.json",
+        "notFound": "这个工作区没有 .vscode/launch.json",
+        "preLaunchTasks": "不会导入 VS Code 任务。请为以下配置添加“启动前”命令：{{value0}}",
+        "skipped": "不支持（attach、浏览器、其他运行时）：{{value0}}"
+      },
+      "importLaunchJson": "导入 .vscode/launch.json",
+      "localHeading": "本机",
+      "menu": "运行配置",
+      "nothingSelected": "请选择或添加一个配置。",
+      "save": "保存",
+      "sharedHeading": "共享（orca.yaml）",
+      "sharedProblem": "orca.yaml 第 {{value0}} 项：{{value1}}",
+      "sharedReadOnly": "定义在 orca.yaml 中。要修改请编辑该文件，或复制一份成为本机配置。运行前 Orca 会先询问你。",
+      "target": {
+        "dotnetProgram": ".NET 程序集（已编译的 .dll）",
+        "dotnetProject": ".NET 项目（先编译）",
+        "nodeFile": "Node.js 文件",
+        "nodeScript": "package.json 脚本",
+        "pythonFile": "Python 文件",
+        "pythonModule": "Python 模块"
+      },
+      "add": {
+        "command": "添加命令配置",
+        "debug": "添加调试配置",
+        "compound": "添加组合（同时或依序启动多个）",
+        "dotnetPublish": "添加 .NET 发布到文件夹",
+        "dockerExport": "添加 Docker 导出到文件夹"
+      },
+      "publish": {
+        "targetLocation": "目标位置",
+        "targetLocationHint": "相对于工作区根目录，也可以是绝对路径。留空则使用 bin/<configuration>/<framework>/publish。",
+        "browse": "浏览…",
+        "runtime": "目标运行时",
+        "portable": "可移植",
+        "deploymentMode": "部署模式",
+        "frameworkDependent": "依赖框架",
+        "selfContained": "独立部署",
+        "projectFileHint": "相对于工作区根目录，也可以是绝对路径。",
+        "configuration": "编译配置",
+        "framework": "目标框架",
+        "projectDefault": "项目默认值",
+        "fileOptions": "文件发布选项",
+        "fileOptionsHint": "这些选项需要目标运行时；裁剪还需要独立部署。",
+        "singleFile": "产生单一文件",
+        "readyToRun": "启用 ReadyToRun 编译",
+        "trimmed": "裁剪未使用的代码",
+        "extraArgs": "附加参数",
+        "extraArgsHint": "按原样附加到命令末尾，例如 -p:Version=1.2.3",
+        "command": "在工作区根目录执行",
+        "unsafePath": "项目文件或输出文件夹包含无法安全传给 shell 的字符，例如 \" $ ` % 或 !。"
+      },
+      "dockerExport": {
+        "stage": "阶段",
+        "cleanSection": "导出前",
+        "cleanHint": "Docker 只会新增和覆盖文件，之前导出的文件会留下。导出前会先用 rm -rf 删除这个文件夹；在 Windows 上则由 Orca 移到回收站。",
+        "clean": "清空输出文件夹",
+        "dockerfile": "Dockerfile",
+        "context": "构建上下文",
+        "contextHint": "留空则使用 Dockerfile 所在的文件夹。",
+        "outputDir": "输出文件夹",
+        "extraArgsHint": "按原样附加到命令末尾，例如 --build-arg VERSION=1.2.3",
+        "unsafe": "请选择阶段，并且路径不能包含 \" $ ` % ! 或逗号。",
+        "folderProblem": "这个文件夹不能清空，所以不会导出：{{value0}}"
+      }
+    },
+    "widget": {
+      "recent": "最近执行",
+      "quickCommands": "快速命令",
+      "addQuickCommand": "添加快速命令…",
+      "manageQuickCommands": "管理快速命令…",
+      "manageMenu": "管理",
+      "dotnetContainer": "在 Docker 中运行 .NET 5 及更早的项目",
+      "dotnetContainerMenu": ".NET 容器",
+      "dotnetContainerChecking": "检查中…",
+      "dotnetContainerDockerMissing": "尚未安装 Docker",
+      "dotnetContainerDockerStopped": "Docker 未运行",
+      "dotnetContainerNone": "下次运行时创建容器",
+      "dotnetContainerStopped": "容器已停止",
+      "dotnetContainerRunning": "容器运行中",
+      "dotnetContainerShell": "在容器中打开终端",
+      "dotnetContainerStop": "停止容器",
+      "dotnetContainerReset": "移除容器与镜像",
+      "dotnetContainerShellUnavailable": ".NET 容器只支持 macOS 与 Linux 上的本地工作区",
+      "stopAll": "全部停止",
+      "stopRunning": "停止（{{value0}} 个正在运行）",
+      "forceStopAll": "全部强制停止",
+      "closeAllTerminals": "关闭全部终端",
+      "detected": "侦测到的",
+      "detecting": "正在侦测…",
+      "hideRun": "隐藏 '{{value0}}'",
+      "hideProject": "隐藏此项目",
+      "hidden": "已隐藏（{{value0}}）",
+      "hiddenHint": "点击即可重新显示",
+      "editConfiguration": "编辑 '{{value0}}'…",
+      "newPublishToFolder": "新增 .NET 发布到文件夹…",
+      "rootFolder": "工作区根目录",
+      "showAll": "全部显示",
+      "kind": {
+        "run": "执行",
+        "build": "建置",
+        "test": "测试",
+        "publish": "发布",
+        "other": "其他"
+      },
+      "newExportToFolder": "新增导出到文件夹…"
+    },
+    "exclusive": {
+      "debugging": {
+        "title": "'{{value0}}' 正在调试",
+        "description": "同一时间只能运行一个实例。要停止调试并改为运行吗？",
+        "confirm": "停止并运行"
+      },
+      "running": {
+        "title": "'{{value0}}' 正在运行",
+        "description": "同一时间只能运行一个实例。要停止运行并改为调试吗？",
+        "confirm": "停止并调试"
+      }
+    },
+    "debug": {
+      "status": "调试中",
+      "restart": "重新调试 '{{value0}}'",
+      "stop": "停止调试 '{{value0}}'"
+    },
+    "compound": {
+      "wait": {
+        "label": "然後",
+        "none": "立即启动下一个",
+        "delay": "等待秒数",
+        "exit": "等它结束（exit 0）",
+        "seconds": "等待秒数"
+      },
+      "sequential": "依序逐一启动",
+      "together": "全部同时启动",
+      "scanning": "正在查找此工作区的 run…",
+      "nothingToAdd": "此工作区没有找到可执行的 run，也没有已保存的配置",
+      "add": "添加 run…",
+      "detected": "工作区中检测到的",
+      "saved": "已保存的配置",
+      "sequentialHint": "每个 run 都有自己的终端。「等它结束（exit 0）」适合 build、migrate 这类步骤，失败时后面的不会启动；一直运行的服务请改用等待秒数。",
+      "savedToast": "已将「{{value0}}」保存到 Run 配置",
+      "actionLabel": "Compound：一次启动多个 run",
+      "actionShort": "Compound",
+      "addedEverything": "找到的 run 都已加入",
+      "search": "筛选 run",
+      "noMatch": "没有符合的 run"
+    },
+    "unsafeShellPath": "此文件的路径包含无法安全传给 shell 的字符，例如 \" $ ` % 或 !。",
+    "toolWindow": "运行",
+    "panel": {
+      "empty": "这里还没有运行过任何内容。请从右上角的运行按钮启动一个配置。",
+      "runs": "运行",
+      "close": "关闭 '{{value0}}'"
+    },
+    "currentFile": {
+      "named": "当前文件：{{value0}}"
+    },
+    "dockerExportDialog": {
+      "title": "导出到文件夹",
+      "description": "构建 Dockerfile 的一个阶段，并把其中的文件复制到文件夹。会保存为此仓库的运行配置，之后可在运行工具栏用相同设置再次导出。",
+      "export": "导出"
+    },
+    "emptyOutput": {
+      "failed": "'{{value0}}' 未运行：无法清空 {{value1}}",
+      "notAbsolute": "无法解析它的路径",
+      "systemFolder": "它是根目录、主目录或系统文件夹",
+      "containsSources": "它包含工作区或构建上下文"
+    },
+    "port": {
+      "open": "在浏览器中打开 {{value0}}",
+      "orcaBrowserHint": "{{value0}}+点击改用 Orca 内置浏览器打开",
+      "openFailed": "无法打开浏览器",
+      "listening": "正在监听的端口"
+    }
+  },
+  "python": {
+    "interpreter": {
+      "remote": "python3（主机）",
+      "detecting": "正在检测 Python…",
+      "none": "找不到 Python",
+      "menuTitle": "此项目的 Python 解释器",
+      "auto": "自动",
+      "autoWith": "自动：{{value0}}",
+      "choose": "选择解释器…",
+      "refresh": "重新检测"
+    },
+    "action": {
+      "runFile": "运行 '{{value0}}'"
+    }
+  },
+  "database": {
+    "connection": {
+      "missing": "已删除的连接"
+    },
+    "connectionDialog": {
+      "cancel": "取消",
+      "description": "连接从这台电脑发起。保存后不会再显示密码。",
+      "editTitle": "编辑连接",
+      "newTitle": "新建连接",
+      "save": "保存",
+      "sqliteDescription": "打开这台电脑上的数据库文件。",
+      "test": "测试连接",
+      "testOk": "已连接到 {{value0}}",
+      "testing": "正在连接…"
+    },
+    "connectionForm": {
+      "allDatabases": "全部数据库",
+      "authDatabase": "认证数据库",
+      "browse": "浏览…",
+      "color": "颜色",
+      "colorHint": "为这个连接的标签页和工具栏着色，例如用红色标示生产环境。",
+      "database": "数据库",
+      "databaseIndex": "数据库编号",
+      "driver": "种类",
+      "file": "数据库文件",
+      "fileHint": "这台电脑上已存在的文件。Orca 不会创建新的数据库文件。",
+      "filePlaceholder": "/path/to/app.db",
+      "group": "群组",
+      "groupHint": "在连接列表中把这个连接归入此群组。",
+      "host": "主机",
+      "name": "名称",
+      "noColor": "无颜色",
+      "noGroup": "无",
+      "noKeychain": "这个系统没有安全的密码存储，所以密码只会保留到 Orca 退出为止。",
+      "optional": "选填",
+      "password": "密码",
+      "passwordSaved": "已保存，输入新密码即可替换",
+      "pickGroup": "现有群组",
+      "port": "端口",
+      "savePassword": "保存密码",
+      "sshAdd": "添加 SSH 主机…",
+      "sshEmpty": "还没有保存的 SSH 主机。从上方菜单选择“添加 SSH 主机…”。",
+      "sshHint": "主机和端口以 SSH 主机的角度填写，例如 localhost 或内网地址。",
+      "sshNone": "不使用（直接连接）",
+      "sshRemoved": "已删除的 SSH 主机",
+      "sshTunnel": "SSH 隧道",
+      "ssl": "SSL 模式",
+      "storeForever": "加密保存",
+      "storeNever": "不保存",
+      "storeSession": "保存到 Orca 退出",
+      "useColor": "使用颜色 {{value0}}",
+      "user": "用户",
+      "vpn": "VPN",
+      "vpnEmpty": "还没有 VPN 配置文件，请到设置 → SSH 新增。",
+      "vpnHint": "主机和端口以 VPN 内部看到的为准。这台电脑的其他连接不会走 VPN。",
+      "vpnRemoved": "已删除的 VPN 配置文件",
+      "vpnViaSsh": "使用 SSH 隧道时，这里设置的是该 SSH 主机自己的 VPN，Orca 连接该主机时都会使用。"
+    },
+    "console": {
+      "cancel": "取消正在执行的语句",
+      "chooseDatabase": "选择数据库",
+      "chooseSchema": "选择 schema",
+      "database": "数据库",
+      "editorLabel": "SQL 控制台",
+      "editorLabelFor": "{{value0}} 控制台",
+      "errorMarker": "服务器在这里报告了错误",
+      "formatFailed": "部分 SQL 未能格式化",
+      "reformat": "重新格式化 SQL",
+      "resizeResults": "调整结果区大小",
+      "run": "执行",
+      "runAll": "执行所有语句",
+      "runStatement": "执行语句",
+      "runStatementHint": "执行光标所在的语句",
+      "schema": "Schema",
+      "title": "控制台"
+    },
+    "ddl": {
+      "close": "关闭",
+      "copied": "已复制 DDL",
+      "copy": "复制",
+      "description": "创建这个对象的语句。",
+      "editorLabel": "DDL",
+      "loading": "正在读取定义…",
+      "title": "{{value0}} 的 DDL"
+    },
+    "deleteDialog": {
+      "cancel": "取消",
+      "confirm": "删除",
+      "description": "这会从 Orca 移除这个连接、它保存的密码和控制台。数据库本身不受影响。",
+      "title": "删除 {{value0}}？"
+    },
+    "dump": {
+      "builtin": "Orca（内置）",
+      "cancel": "取消",
+      "chooseFolder": "选择文件夹…",
+      "contents": "内容",
+      "dataOnly": "仅数据",
+      "description": "读取 {{value0}}，写出可重建它的 SQL 语句。",
+      "disableForeignKeys": "停用外键检查",
+      "disableForeignKeysHint": "让文件可按任意表顺序导入，不会出现外键错误。",
+      "dropExisting": "先删除已有对象",
+      "dropExistingHint": "在每个 CREATE 前加上 DROP … IF EXISTS，用于覆盖先前导入的副本。",
+      "exportDescription": "读取 {{value0}}，把其中的行写成 SQL INSERT 语句。",
+      "exportTitle": "导出数据",
+      "filePerTable": "每个表一个文件",
+      "filter": "按名称筛选",
+      "layout": "文件",
+      "loading": "正在加载对象…",
+      "mysqldumpForeignKeys": "mysqldump 一定会在文件里关闭外键检查。",
+      "mysqldumpRows": "mysqldump 按大小把数据分批写成 INSERT；设为 1 则每条数据各写一个 INSERT。",
+      "noMatch": "没有符合的对象。",
+      "notConnected": "连接后才能列出对象。",
+      "objects": "对象",
+      "pgDumpDisableTriggers": "会加上 pg_dump 的 --disable-triggers；导入这个文件需要超级用户。",
+      "pgDumpForeignKeys": "pg_dump 一定会在数据之后才加上外键。",
+      "rowsPerInsert": "每个 INSERT 的行数",
+      "saveAs": "另存为…",
+      "selectAll": "全选",
+      "selectNone": "全不选",
+      "selectedCount": "已选：{{value0}} / {{value1}}",
+      "singleFile": "单个文件",
+      "structureAndData": "结构和数据",
+      "structureOnly": "仅结构",
+      "title": "转储为 SQL",
+      "tool": "工具",
+      "toolMissing": "{{value0}}（未找到）",
+      "toolMissingHint": "安装 {{value0}} 后才能使用。Orca 会在 PATH 和常见的安装文件夹中寻找它。"
+    },
+    "explorer": {
+      "connect": "连接",
+      "connections": "连接",
+      "copyName": "复制名称",
+      "copyQualifiedName": "复制完整名称",
+      "deleteConnection": "删除连接…",
+      "disconnect": "断开连接",
+      "dumpToSql": "转储为 SQL…",
+      "editConnection": "编辑连接…",
+      "empty": "没有对象",
+      "exportData": "导出数据…",
+      "foreignKey": "外键",
+      "indexes": "索引",
+      "keys": "键",
+      "label": "数据库对象",
+      "loading": "正在加载…",
+      "newConnection": "新建连接…",
+      "newConsole": "新建控制台",
+      "noConnections": "还没有连接。",
+      "notNull": "not null",
+      "openData": "打开数据",
+      "primaryKey": "主键",
+      "properties": "属性…",
+      "refresh": "刷新",
+      "routines": "例程",
+      "showDdl": "查看 DDL",
+      "unique": "唯一",
+      "uniqueKey": "唯一键",
+      "viaSsh": "经由 {{value0}}",
+      "viaVpn": "经由 VPN {{value0}}"
+    },
+    "grid": {
+      "copy": "复制",
+      "copyAs": "复制为",
+      "copyFailed": "复制失败",
+      "copyWithHeaders": "连同表头复制",
+      "exportAs": "{{value0}}…",
+      "exportFailed": "导出失败",
+      "exportLoaded": "导出已加载的行",
+      "exported": "已导出 {{value0}} 行",
+      "formatCsv": "CSV",
+      "formatJson": "JSON",
+      "formatSql": "SQL INSERT",
+      "formatTsv": "TSV",
+      "null": "NULL",
+      "readingValues": "正在读取完整的值…",
+      "resizeColumn": "调整 {{value0}} 列宽",
+      "selectAll": "全选",
+      "showValue": "查看值",
+      "tooLargeToCopy": "复制内容会超过剪贴板 {{value0}} MB 的上限。请少选一些，或改为导出成文件。",
+      "tooLargeToExport": "导出内容会超过 {{value0}} 个字符。请减少导出的行或列。",
+      "truncated": "只显示 {{value1}} 个字符中的前 {{value0}} 个",
+      "valuesGone": "Orca 已不再保存 {{value0}} 个超过 {{value1}} 字符的值的完整内容（只保存有限的量，优先保留最新的结果），因此没有写出任何内容。请重新运行查询后再试一次。"
+    },
+    "groups": {
+      "cancel": "取消",
+      "create": "创建",
+      "moveTo": "移到群组",
+      "name": "群组名称",
+      "newDescription": "群组用来整理连接列表。没有连接的群组会自动消失。",
+      "newGroup": "新建群组…",
+      "newTitle": "新建群组",
+      "removeFromGroup": "移出群组",
+      "rename": "重命名",
+      "renameDescription": "改成现有群组的名称时，两个群组将合并。",
+      "renameGroup": "重命名群组…",
+      "renameTitle": "重命名群组",
+      "saveFailed": "无法更改连接的群组",
+      "ungroup": "解散群组"
+    },
+    "history": {
+      "cancelClear": "取消",
+      "cancelled": "已取消",
+      "clear": "清除",
+      "clearFailed": "无法清除查询历史",
+      "clearHistory": "清除历史…",
+      "confirmClear": "清除 {{value0}} 条语句？",
+      "confirmClearOne": "清除 1 条语句？",
+      "count": "{{value0}} 条语句",
+      "countOne": "1 条语句",
+      "empty": "在控制台中执行的语句会显示在这里。",
+      "failed": "失败",
+      "noMatches": "没有语句符合搜索。",
+      "search": "搜索查询历史",
+      "title": "查询历史"
+    },
+    "jobs": {
+      "button": "任务",
+      "cancel": "取消",
+      "cancelling": "正在取消…",
+      "dismiss": "关闭",
+      "dumpCancelled": "已取消转储，未保存任何内容",
+      "dumpCancelledDetail": "已取消，已删除它写出的文件。",
+      "dumpDone": "转储已保存",
+      "dumpFailed": "转储失败",
+      "dumpFinished": "表：{{value0}} · 行：{{value1}} · {{value2}} · {{value3}} 秒",
+      "dumpFinishedNoRows": "表：{{value0}} · {{value1}} · {{value2}} 秒",
+      "dumpOf": "转储 {{value0}}",
+      "dumpRunning": "表：{{value0}} / {{value1}} · 行：{{value2}} · {{value3}}",
+      "dumpRunningNoRows": "表：{{value0}} / {{value1}} · {{value2}}",
+      "exportOf": "导出 {{value0}} 的数据",
+      "list": "后台任务",
+      "notes": "说明",
+      "progress": "进度",
+      "runningCount": "任务（{{value0}} 个进行中）",
+      "showInFolder": "在文件夹中显示",
+      "starting": "正在开始…",
+      "withTool": "{{value0}}（使用 {{value1}}）"
+    },
+    "nav": {
+      "label": "数据库"
+    },
+    "output": {
+      "cancelled": "已取消",
+      "command": "{{value0}} 完成，耗时 {{value1}} 毫秒",
+      "commandRows": "{{value0}}：影响 {{value1}} 行，耗时 {{value2}} 毫秒",
+      "completed": "完成，耗时 {{value0}} 毫秒",
+      "empty": "执行语句后，结果会显示在这里。",
+      "oneRow": "取得 1 行，耗时 {{value0}} 毫秒",
+      "rows": "取得 {{value0}} 行，耗时 {{value1}} 毫秒",
+      "rowsAffected": "影响 {{value0}} 行，耗时 {{value1}} 毫秒"
+    },
+    "page": {
+      "back": "返回",
+      "desktopOnly": "数据库功能只能在桌面版使用。",
+      "emptyNoConnections": "添加数据库连接，就能浏览结构和执行 SQL。",
+      "emptyWithConnections": "打开控制台来执行 SQL。在连接上点右键可以看到更多操作。",
+      "newConnection": "新建连接",
+      "openConsole": "打开 {{value0}} 的控制台",
+      "readOnly": "只读",
+      "readOnlyHint": "Orca 只会读取你的数据库，会修改数据库的语句不会执行。",
+      "resizeExplorer": "调整数据库浏览器宽度",
+      "title": "数据库"
+    },
+    "passwordDialog": {
+      "cancel": "取消",
+      "connect": "连接",
+      "title": "{{value0}} 的密码"
+    },
+    "properties": {
+      "accessMethod": "访问方法",
+      "allowConnections": "允许连接",
+      "applicationId": "应用程序 ID",
+      "autoIncrement": "下一个自增值",
+      "autoVacuum": "自动清理",
+      "averageDocumentSize": "平均文档大小",
+      "bytes": "{{value0}} 字节",
+      "capped": "固定大小集合",
+      "characterSet": "字符集",
+      "checkOption": "检查选项",
+      "close": "关闭",
+      "collation": "排序规则",
+      "collectionCount": "集合数量",
+      "columnCount": "字段数",
+      "columnDefault": "默认值",
+      "columnName": "名称",
+      "columnNullable": "可为 NULL",
+      "columnType": "类型",
+      "columns": "字段",
+      "comment": "注释",
+      "compatibilityLevel": "兼容级别",
+      "connectionLimit": "连接数上限",
+      "containment": "包含类型",
+      "copied": "已复制属性",
+      "copy": "复制",
+      "copyFailed": "复制失败",
+      "createOptions": "创建选项",
+      "created": "创建时间",
+      "ctype": "字符分类",
+      "dataFree": "可用空间",
+      "dataSize": "数据大小",
+      "dataUpdated": "数据修改时间",
+      "defaultEngine": "默认引擎",
+      "definer": "定义者",
+      "description": "服务器报告的设置。",
+      "documentCount": "文档数量",
+      "durability": "持久性",
+      "edition": "版本类型",
+      "encoding": "编码",
+      "encryption": "加密",
+      "engine": "引擎",
+      "expiringKeys": "设有过期时间的键",
+      "file": "文件",
+      "filegroup": "文件组",
+      "freePages": "空闲页数",
+      "indexCount": "索引数量",
+      "indexSize": "索引大小",
+      "isTemplate": "模板",
+      "journalMode": "日志模式",
+      "keyCount": "键数量",
+      "length": "长度",
+      "loading": "正在读取属性…",
+      "locale": "区域设置",
+      "localeProvider": "区域设置提供程序",
+      "lockEscalation": "锁升级",
+      "memoryOptimized": "内存优化",
+      "mode": "模式",
+      "modified": "定义修改时间",
+      "no": "否",
+      "options": "选项",
+      "owner": "所有者",
+      "pageCount": "页数",
+      "pageSize": "页大小",
+      "partitionKey": "分区键",
+      "partitionOf": "所属分区表",
+      "persistence": "持久化方式",
+      "pipeline": "聚合管道",
+      "populated": "已填充数据",
+      "readCommittedSnapshot": "读已提交快照",
+      "readOnly": "只读",
+      "recoveryModel": "恢复模式",
+      "rowFormat": "行格式",
+      "rowSecurity": "行级安全",
+      "rowsEstimate": "行数（估计）",
+      "schemaBound": "Schema 绑定",
+      "sectionCollection": "集合",
+      "sectionDatabase": "数据库",
+      "sectionKey": "键",
+      "sectionSchema": "Schema",
+      "sectionServer": "服务器",
+      "sectionTable": "表",
+      "sectionView": "视图",
+      "securityType": "安全类型",
+      "size": "大小",
+      "snapshotIsolation": "快照隔离",
+      "state": "状态",
+      "strict": "STRICT",
+      "tableCount": "表数量",
+      "tablespace": "表空间",
+      "temporalType": "时态类型",
+      "timeZone": "时区",
+      "title": "{{value0}} 的属性",
+      "ttl": "剩余存活时间",
+      "type": "类型",
+      "updatable": "可更新",
+      "uptime": "运作时间",
+      "usedMemory": "已用内存",
+      "userVersion": "用户版本",
+      "validator": "验证规则",
+      "version": "版本",
+      "viewOn": "视图来源",
+      "withoutRowid": "WITHOUT ROWID",
+      "yes": "是"
+    },
+    "results": {
+      "capped": "只显示前 {{value0}} 行。加上 LIMIT 或筛选条件才能看到其余数据。",
+      "duration": "{{value0}} 毫秒",
+      "loadingMore": "正在加载更多…",
+      "oneRow": "1 行",
+      "output": "输出",
+      "rowCount": "{{value0}} 行",
+      "tab": "结果 {{value0}}"
+    },
+    "session": {
+      "connected": "已连接",
+      "connecting": "正在连接…",
+      "disconnected": "未连接",
+      "error": "连接失败"
+    },
+    "table": {
+      "countMissing": "计数查询没有返回任何行。",
+      "countRows": "计算总行数",
+      "counting": "正在计数…",
+      "filterPlaceholder": "例如 { age: { $gt: 30 } }",
+      "orderByPlaceholder": "例如 created_at desc",
+      "refresh": "刷新",
+      "sortPlaceholder": "例如 { createdAt: -1 }",
+      "totalRows": "共 {{value0}} 行",
+      "wherePlaceholder": "例如 id > 100"
+    },
+    "tabs": {
+      "close": "关闭控制台"
+    },
+    "viewer": {
+      "copy": "复制值",
+      "empty": "选择一个单元格以查看它的值。",
+      "resize": "调整值查看器宽度",
+      "title": "值",
+      "toggle": "值查看器"
+    }
+  },
+  "sshSavedPassphrases": {
+    "dialog": {
+      "remember": "记住口令",
+      "rememberHint": "通过操作系统钥匙串加密保存，可在 SSH 设置中移除。",
+      "wrongPassphrase": "口令不正确，无法解锁此密钥。",
+      "notSaved": "无法保存口令，下次连接时仍会询问。"
+    },
+    "settings": {
+      "title": "已保存的密钥口令",
+      "description": "Orca 会自动解锁这些 SSH 密钥，不再询问口令。口令通过操作系统钥匙串加密保存。",
+      "forget": "移除",
+      "forgetFailed": "无法移除口令",
+      "loadFailed": "无法加载已保存的口令"
+    }
+  },
+  "changeMarkers": {
+    "show": "显示变更标记",
+    "hide": "隐藏变更标记",
+    "gutterTooltip": "点击查看更改内容",
+    "kind": {
+      "added": "新增",
+      "modified": "修改",
+      "deleted": "删除"
+    },
+    "rollback": "还原此更改",
+    "copyOriginal": "复制原始内容",
+    "copied": "已复制",
+    "close": "关闭",
+    "closePreview": "关闭更改预览",
+    "originalAriaLabel": "更改前的内容"
+  },
+  "gitBranchStatus": {
+    "noUpstream": "没有上游分支",
+    "aheadCount_one": "{{count}} 个 commit 待推送",
+    "aheadCount_other": "{{count}} 个 commit 待推送",
+    "behindCount_one": "{{count}} 个 commit 待拉取",
+    "behindCount_other": "{{count}} 个 commit 待拉取",
+    "upToDate": "已与 {{upstream}} 同步",
+    "noChanges": "没有未提交的更改",
+    "changedFiles_one": "{{count}} 个文件有未提交的更改",
+    "changedFiles_other": "{{count}} 个文件有未提交的更改",
+    "changedFilesPartial": "超过 {{count}} 个文件有未提交的更改",
+    "conflicts_one": "{{count}} 个文件有冲突",
+    "conflicts_other": "{{count}} 个文件有冲突",
+    "autoFetchOff": "自动 fetch 已关闭",
+    "autoFetchEvery": "每 {{minutes}} 分钟自动 fetch",
+    "fetching": "正在 fetch…",
+    "autoFetchFailed": "自动 fetch 失败（{{when}}）：{{error}}",
+    "autoFetchedAt": "上次执行：{{when}}",
+    "detached": "（分离的 HEAD）",
+    "upstream": "跟踪 {{upstream}}",
+    "fetch": "Fetch",
+    "openSourceControl": "源代码控制",
+    "openSettings": "设置",
+    "ariaLabel": "分支 {{branch}}，{{ahead}} 个待推送，{{behind}} 个待拉取，{{changes}} 个文件有更改",
+    "settings": {
+      "title": "分支状态与自动 Fetch",
+      "description": "在状态栏显示当前工作区的分支、待推送／待拉取的 commit 与未提交的文件，并在后台 fetch 让远程分支保持最新。",
+      "statusBar": "在状态栏显示分支状态",
+      "statusBarDescription": "点击可查看上游信息、立即 Fetch，或打开源代码控制。",
+      "autoFetch": "自动 Fetch",
+      "autoFetchDescription": "在后台对当前工作区的仓库执行 git fetch，让待拉取数量保持最新。窗口隐藏时暂停；失败时不弹出通知，而是显示在状态栏的详细信息中。",
+      "interval": "Fetch 间隔",
+      "minutes": "{{minutes}} 分钟",
+      "keywordStatusBar": "状态栏",
+      "keywordAhead": "领先",
+      "keywordBehind": "落后",
+      "keywordAutoFetch": "自动 fetch",
+      "keywordGitFetch": "git fetch"
+    }
+  },
+  "gitCherryPick": {
+    "settings": {
+      "title": "记录 Cherry-pick 来源",
+      "description": "从 Git 日志或 Git Graph cherry-pick 时，在提交信息加上一行“(cherry picked from commit …)”标明原始提交（git cherry-pick -x）。解决过冲突的提交也能被“高亮已 cherry-pick 的提交”识别出来。",
+      "keywordCherryPick": "cherry-pick",
+      "keywordGitLog": "Git 日志",
+      "keywordSource": "来源提交"
+    }
+  },
+  "revisionCompare": {
+    "withBranchAction": "Git：与分支比较…",
+    "withRevisionAction": "Git：与版本比较…",
+    "notGit": "这个文件不在 Git 仓库中。",
+    "hostTooOld": "请更新这台主机上的 Orca 才能列出分支。",
+    "fileHistory": "修改过这个文件的 commit",
+    "recentCommits": "最近的 commit",
+    "branchTitle": "与分支比较",
+    "revisionTitle": "与版本比较",
+    "description": "以 diff 显示这个文件与另一个版本的差异。",
+    "searchBranches": "搜索分支…",
+    "searchRevisions": "按消息、hash 或作者搜索…",
+    "loading": "加载中…",
+    "noMatches": "没有匹配结果。",
+    "binary": "无法比较二进制文件。",
+    "banner": "正在与 {{label}}（{{sha}}）比较",
+    "close": "关闭比较",
+    "loadingFile": "正在加载 {{label}}…"
+  },
+  "sshPage": {
+    "nav": {
+      "ssh": "SSH"
+    },
+    "page": {
+      "desktopOnly": "SSH 连接仅在桌面版中可用。",
+      "pickHost": "选择一台主机以开启 SSH 连接。"
+    },
+    "hostList": {
+      "search": "搜索主机",
+      "noMatches": "没有符合搜索条件的主机。",
+      "loading": "正在加载主机…",
+      "loadFailed": "无法加载 SSH 主机。",
+      "retry": "重试",
+      "empty": "还没有 SSH 主机。请在 ~/.ssh/config 或「设置 → SSH」中添加。",
+      "hide": "隐藏主机列表",
+      "show": "显示主机列表"
+    },
+    "groups": {
+      "newGroupButton": "新建群组",
+      "newGroup": "新建群组…",
+      "newSubgroup": "新建子群组…",
+      "newTitle": "新建群组",
+      "newSubgroupTitle": "在「{{name}}」中新建子群组",
+      "renameGroup": "重命名群组…",
+      "renameTitle": "重命名群组",
+      "create": "创建",
+      "rename": "重命名",
+      "name": "群组名称",
+      "nameTaken": "这里已经有同名的群组。",
+      "nameTooLong": "请使用 {{max}} 个字符以内。",
+      "moveTo": "移到群组",
+      "moveToTop": "移到最上层",
+      "removeFromGroup": "移出群组",
+      "ungroup": "解散群组",
+      "ungrouped": "未分组",
+      "connectAll": "全部连接并列显示"
+    },
+    "session": {
+      "unsafeTarget": "这台主机的名称包含 Orca 无法安全传给 ssh 的字符。请在 ~/.ssh/config 中重新命名。",
+      "confirmTitle": "要连接到 {{host}} 吗？",
+      "confirmTarget": "目标：{{endpoint}}",
+      "confirmNote": "会打开新的标签页，在你的登录 shell 中输入这条指令，如同你亲自输入。",
+      "connect": "连接",
+      "confirmVpn": "经由 VPN：{{name}}（已连接）",
+      "confirmNoteExistingTab": "会在这个标签页启动你的登录 shell，并在其中输入这条指令，如同你亲自输入。",
+      "notStarted": "这个标签页没有运行中的终端。",
+      "connectTo": "连接到 {{host}}",
+      "ended": "SSH 连接已结束。",
+      "endedDetail": "这个标签页现在是本机 shell，不是 {{host}}。",
+      "reconnect": "重新连接",
+      "reconnectBusy": "这个标签页似乎还有程序在运行，请先结束它。",
+      "confirmNoteReconnect": "会在这个标签页的本机 shell 中输入这条指令，如同你亲自输入。提示符后已输入的文字会先被清除。",
+      "reconnectUnknown": "Orca 无法确认这个标签页正在运行什么，所以没有输入任何内容。",
+      "reconnectFailed": "无法在这个标签页中输入。"
+    },
+    "picker": {
+      "title": "开启 SSH 连接",
+      "description": "选择要连接的主机。",
+      "openTabs": "已打开的标签页"
+    },
+    "layout": {
+      "label": "标签页布局",
+      "terminal": "终端",
+      "split": "并排",
+      "files": "文件",
+      "resizeFiles": "调整文件区的高度"
+    },
+    "hostRow": {
+      "openTerminal": "打开终端标签页",
+      "openFiles": "打开文件标签页"
+    },
+    "sidePanel": {
+      "hosts": "主机",
+      "commands": "指令"
+    },
+    "grid": {
+      "tooMany": "并列最多 {{max}} 个窗格，所以只加入了 {{count}} 个。",
+      "confirmTitle": "连接 {{count}} 台主机？",
+      "confirmNote": "每台主机各开一个标签页运行登录 shell，并像手动输入一样输入它的指令。登录提示会显示在该主机的窗格中。",
+      "full": "并列最多 {{max}} 个窗格。请先移除一个。",
+      "ended": "本地 shell",
+      "remove": "从并列移除。连接不会中断。",
+      "start": "并列显示",
+      "return": "回到并列",
+      "add": "加入连接",
+      "end": "结束并列。标签页和连接都会保留。",
+      "outside": "这个标签页不在并列中。",
+      "addCurrent": "加入并列",
+      "addSelected": "将 {{count}} 台加入并列",
+      "openSelected": "并列打开 {{count}} 台",
+      "clearSelection": "清除选择",
+      "pickerTitle": "并列显示",
+      "pickerDescription": "选择已打开的标签页（不需要新连接）或一台主机。",
+      "unsafeTarget": "“{{host}}”包含 Orca 无法安全传给 ssh 的字符，所以没有打开任何连接。请在 ~/.ssh/config 中重命名。",
+      "notConnected": "没有打开任何连接，因为“{{host}}”无法准备好。"
+    },
+    "sync": {
+      "multilinePaste": "粘贴的多行内容只发送到这个窗格，否则每一行都会在所有主机上按下 Enter。请改用常用命令。",
+      "stoppedTooFew": "同步输入已结束：剩下的主机不足两台。",
+      "joinTitle": "将这台主机加入同步输入？",
+      "startTitle": "将输入发送到多台主机？",
+      "description": "你输入的内容会同时发送到这里勾选的每台主机。每个按键都会先检查，ssh 不在前台的主机不会收到。",
+      "hostNotConnected": "未连接",
+      "hostManual": "ssh 是手动启动的，可能是其他主机",
+      "modeKeystroke": "输入时逐键发送。历史记录和 Tab 补全可能让每台主机的这一行不同，按 Enter 会执行各自显示的内容。",
+      "modeLine": "整行发送，从终端下方的输入框输入。适合在正式环境上运行一次性指令。",
+      "cancel": "取消",
+      "joinConfirm": "加入主机",
+      "startConfirm": "发送到 {{count}} 台主机",
+      "lineLabel": "要发送到每台主机的一行内容",
+      "barTitle": "输入会发送到 {{count}} 台主机：{{hosts}}",
+      "modeLabel": "发送方式",
+      "modeKeystrokeShort": "逐键",
+      "modeLineShort": "整行",
+      "stop": "停止",
+      "skipNotOnScreen": "不在画面上",
+      "skipNotJoined": "未加入同步",
+      "skipExcluded": "已排除",
+      "skipSplit": "已暂停：标签页已分屏",
+      "skipNotSsh": "已暂停：没有运行 ssh",
+      "skipManual": "已暂停：可能是其他主机",
+      "skipFullScreen": "已暂停：屏幕状态不同",
+      "skipPassword": "已暂停：请在此回答提示",
+      "statusSending": "接收输入",
+      "joinButton": "加入同步输入",
+      "include": "恢复接收同步输入",
+      "exclude": "排除同步输入",
+      "unsupported": "Windows 上无法使用同步输入，因为 Orca 无法确认 ssh 正在运行。",
+      "stopButton": "停止同步输入",
+      "startButton": "将输入发送到多台主机",
+      "paused": "这个标签页不在并列中。同步输入已暂停，你输入的内容只会留在这里。",
+      "skipOutOfStep": "已停止：在此按 Ctrl+C 重新加入",
+      "skipWaiting": "已停止：其他窗格正在输入这一行",
+      "skipSourcePaused": "已暂停：当前窗格没有发送",
+      "skipWriteFailed": "无法输入到这台主机",
+      "linePasteRefused": "这个输入框只发送一行。多行请使用常用命令。",
+      "noteJoining": "在它的窗格按 Ctrl+C 后才开始接收，这也会清除该行已有的内容。",
+      "noteExistingText": "主机这一行已有的文字会成为执行内容的一部分。下方显示每台主机目前的这一行。",
+      "noteStopped": "漏掉按键的主机会停止接收（包括 Ctrl+C），因此不会执行缺字的命令。在它的窗格按 Ctrl+C 即可恢复。",
+      "notePrompts": "密码提示是靠文字辨识的，措辞特殊的提示仍可能收到你输入的内容。",
+      "noteOnward": "如果你从某台主机再连到别处，或手动重启过 ssh，Orca 可能无法察觉，按键会跟着过去。",
+      "noteMouse": "鼠标操作只留在各自的窗格。"
+    },
+    "link": {
+      "copiedForWindows": "已复制路径，因为这台主机运行 Windows，其 shell 的引号规则可能不同。",
+      "controlCharacter": "这个名称包含控制字符，因此 Orca 不会把它输入到终端。",
+      "copiedInDoubt": "已复制路径，因为 Orca 无法确认这个终端在这台主机上。"
+    },
+    "follow": {
+      "copied": "已复制。",
+      "setupTitle": "这台主机还没有回报它所在的文件夹",
+      "setupDescription": "主机的 shell 回报文件夹后，文件区才能跟随终端，只需在它的启动文件加一行。Orca 不会更改服务器上的任何内容。加完后请重新登录。",
+      "copy": "复制",
+      "stop": "停止跟随终端的文件夹",
+      "start": "跟随终端的文件夹"
+    }
+  },
+  "sftpPage": {
+    "pane": {
+      "path": "路径",
+      "up": "上一层文件夹",
+      "refresh": "刷新",
+      "connecting": "正在连接…",
+      "retry": "重试",
+      "empty": "此文件夹是空的。"
+    },
+    "summary": {
+      "items": "共 {{total}} 项",
+      "selected": "已选取 {{selected}} / {{total}} 项",
+      "selectedSize": "已选取 {{selected}} / {{total}} 项 · {{size}}",
+      "selectedSizeWithoutFolders": "已选取 {{selected}} / {{total}} 项 · {{size}}（不含文件夹）"
+    },
+    "column": {
+      "menu": "显示栏位",
+      "name": "名称",
+      "size": "大小",
+      "created": "创建日期",
+      "modified": "修改日期",
+      "type": "文件类型",
+      "owner": "拥有者",
+      "resize": "调整“{{column}}”栏宽"
+    },
+    "type": {
+      "folder": "文件夹",
+      "link": "链接",
+      "other": "特殊文件",
+      "file": "文件",
+      "fileWithExtension": "{{ext}} 文件"
+    },
+    "delete": {
+      "title": "要从 {{host}} 删除吗？",
+      "confirm": "删除"
+    },
+    "conflict": {
+      "more": "（另有 {{count}} 个）"
+    },
+    "transfers": {
+      "preparing": "准备中…",
+      "done": "完成",
+      "cancelled": "已取消",
+      "failed": "失败",
+      "cancel": "取消传输",
+      "title": "传输",
+      "clear": "清除已完成",
+      "runningCount": "{{count}} 个进行中"
+    },
+    "transfer": {
+      "labelMany": "{{name}} 及另外 {{count}} 个"
+    },
+    "remote": {
+      "newFolder": "新建文件夹",
+      "create": "创建",
+      "rename": "重命名",
+      "download": "下载",
+      "dropHint": "空文件夹。将文件拖到这里即可上传。",
+      "delete": "删除",
+      "move": "移动",
+      "moveTo": "移动到…",
+      "cdHere": "在终端输入 cd 到这个文件夹"
+    },
+    "local": {
+      "upload": "上传",
+      "title": "本机",
+      "setDefaultFolder": "设为所有主机的默认本机文件夹",
+      "clearDefaultFolder": "取消默认本机文件夹"
+    },
+    "nameDialog": {
+      "label": "名称",
+      "cancel": "取消"
+    },
+    "confirm": {
+      "host": "主机：{{label}}（{{endpoint}}）",
+      "uploadTitle": "要上传到 {{host}} 吗？",
+      "downloadTitle": "要从 {{host}} 下载吗？",
+      "mkdirTitle": "要在 {{host}} 上新建文件夹吗？",
+      "renameTitle": "要在 {{host}} 上重命名吗？",
+      "transferSummary": "文件：{{files}} · 文件夹：{{folders}} · 大小：{{size}}",
+      "removeSummary": "文件与链接：{{files}} · 文件夹：{{folders}}",
+      "removeWarning": "将永久删除，此操作无法撤销。",
+      "renameConflict": "此文件夹中已有“{{name}}”。",
+      "replaceWarning": "目标位置已存在，文件会被替换、文件夹会合并：{{names}}",
+      "legend": "以 OpenSSH sftp 批次指令格式表示。开头的“-”表示保留已存在的文件夹。",
+      "partialNote": "每个文件会先写入旁边的隐藏临时文件，完成后再改名，因此下载失败不会损坏已有的文件。",
+      "nothingToDo": "没有可传输的内容：所选内容中没有普通文件或文件夹。",
+      "moveTitle": "要在 {{host}} 上移动吗？"
+    },
+    "tabs": {
+      "missingHost": "“{{name}}”已不在你的 SSH 主机中，请关闭此标签页。"
+    },
+    "move": {
+      "titleOne": "将“{{name}}”移动到…",
+      "titleMany": "将所选的 {{count}} 项移动到…",
+      "destination": "目标文件夹",
+      "conflict": "目标文件夹中已有：{{names}}。请先重命名或删除它们。",
+      "nothingToDo": "已经在该文件夹中。",
+      "intoItself": "无法将文件夹移动到它自己里面。"
+    },
+    "favorites": {
+      "menu": "常用文件夹",
+      "addCurrent": "将“{{name}}”加入常用",
+      "removeCurrent": "从常用中移除“{{name}}”",
+      "empty": "还没有常用文件夹",
+      "removeMenu": "移除常用文件夹",
+      "addCurrentHost": "将“{{name}}”加入 {{host}} 专属常用",
+      "removeCurrentHost": "从 {{host}} 专属常用中移除“{{name}}”",
+      "addCurrentShared": "将“{{name}}”加入所有连接共用常用",
+      "removeCurrentShared": "从所有连接共用常用中移除“{{name}}”",
+      "hostList": "{{host}} 专属",
+      "sharedList": "所有连接共用"
+    },
+    "connection": {
+      "connected": "已连接",
+      "connecting": "连接中…",
+      "disconnected": "已断开连接",
+      "failed": "未连接",
+      "disconnect": "断开连接",
+      "reconnect": "重新连接",
+      "busy": "请先完成或取消这台主机的传输，才能断开连接。"
+    }
+  },
+  "commandConfirm": {
+    "cancel": "取消",
+    "copied": "已复制 {{count}} 行",
+    "copy": "全部复制",
+    "count": "共 {{count}} 条指令，由上而下执行",
+    "listLabel": "指令",
+    "truncated": "仅显示前 {{shown}} 条，共 {{total}} 条。请用“全部复制”查看每一行。"
+  },
+  "sshVpn": {
+    "status": {
+      "ready": "已连接",
+      "starting": "连接中…",
+      "stopping": "正在中断连接…",
+      "error": "失败",
+      "stopped": "未连接"
+    },
+    "form": {
+      "name": "名称",
+      "namePlaceholder": "公司 VPN",
+      "ovpnPath": "OpenVPN 配置文件 (.ovpn)",
+      "browse": "选择…",
+      "ovpnHelp": "Orca 每次连接时读取这个文件，不会另存副本。目前还不支持需要一次性验证码（MFA）的配置文件。",
+      "idle": "闲置多久后中断连接（分钟）",
+      "idleHelp": "从最后一条经由这个 VPN 的连接关闭时开始计算。设为 0 会保持连接到 Orca 关闭为止。",
+      "cancel": "取消",
+      "checking": "检查中…",
+      "save": "保存",
+      "pathPlaceholder": "/路径/office.ovpn",
+      "kind": "这个 VPN 的连接方式",
+      "kindOvpn": "OpenVPN 配置文件 (.ovpn)",
+      "kindContainer": "我已在运行的容器",
+      "container": "运行中的 VPN 容器",
+      "containerLoading": "正在查找容器…",
+      "containerPlaceholder": "选择容器",
+      "containerRefresh": "刷新",
+      "containerNone": "没有运行中的容器。请先启动你的 VPN 容器，再按刷新。",
+      "containerHelp": "Orca 不会启动、停止或删除这个容器。容器里必须有 \"tunnel\" 用户，且防火墙只允许它经由 VPN 连出去；Orca 每次连接前都会检查。",
+      "containerCommand": "每条连接会执行："
+    },
+    "row": {
+      "idleNever": "保持连接到 Orca 关闭",
+      "idleMinutes": "闲置 {{minutes}} 分钟后中断连接",
+      "hosts": "{{count}} 台主机",
+      "disconnect": "中断连接",
+      "connect": "连接",
+      "edit": "编辑",
+      "cancelDelete": "保留",
+      "confirmDelete": "删除",
+      "delete": "删除…",
+      "deleteNote": "使用这个 VPN 的主机会改回直接连接。",
+      "hideLog": "隐藏 OpenVPN 日志",
+      "showLog": "显示 OpenVPN 日志",
+      "container": "容器：{{name}}",
+      "borrowed": "由 Orca 以外的方式启动和停止",
+      "check": "检查"
+    },
+    "panel": {
+      "add": "新增 VPN 配置文件",
+      "empty": "还没有 VPN 配置文件。先加入 .ovpn 文件，再在主机上按右键，让它经由 VPN 连接。"
+    },
+    "dialog": {
+      "title": "SSH 主机的 VPN",
+      "description": "指定的主机会经由在 Docker 中运行的 OpenVPN 连接，这台电脑的其他网络流量不会改走 VPN。"
+    },
+    "menu": {
+      "label": "连接方式",
+      "direct": "直接连接（不使用 VPN）",
+      "profile": "VPN：{{name}}",
+      "manage": "管理 VPN 配置文件…"
+    },
+    "confirm": {
+      "forHost": "连接到 {{host}} 需要这个 VPN。",
+      "manual": "你要求连接这个 VPN。",
+      "isolated": "VPN 在 Docker 容器中运行，这台电脑的其他网络流量不会改走 VPN。",
+      "title": "要启动 VPN「{{name}}」吗？",
+      "tunnelNote": "之后每条 SSH 连接都会运行 `docker exec -i <容器> nc <主机> <端口>`，经由 VPN 连到主机。",
+      "start": "启动 VPN",
+      "useTitle": "要经由 VPN「{{name}}」连接吗？",
+      "profile": "VPN",
+      "switchNote": "之后 {{host}} 都会经由这个 VPN 连接。",
+      "loading": "正在检查这个 VPN 需要执行的指令…",
+      "alreadyUp": "这个 VPN 已经连接，不需要执行任何指令。",
+      "borrowedNote": "这个 VPN 在容器 {{name}} 中运行，由 Orca 以外的方式启动和停止，Orca 只会检查它并经由它连接。",
+      "connect": "连接"
+    },
+    "button": "VPN",
+    "login": {
+      "username": "VPN 账号",
+      "password": "VPN 密码",
+      "passwordSaved": "已保存，输入新密码即可取代",
+      "passwordAsk": "留空的话，连接时再询问",
+      "storage": "密码保存方式",
+      "storageForever": "保存在系统钥匙串",
+      "storageSession": "保存到 Orca 关闭为止",
+      "storageNever": "每次都询问",
+      "noKeychain": "这个系统没有安全的密码存储，所以密码只会保存到 Orca 关闭为止。"
+    },
+    "prompt": {
+      "title": "登录 VPN「{{name}}」",
+      "forHost": "连接到 {{host}} 需要这个 VPN。",
+      "manual": "这个 VPN 需要账号和密码。",
+      "cancel": "取消",
+      "connect": "连接"
+    },
+    "hostForm": {
+      "label": "VPN",
+      "noProfiles": "请先在下方的 VPN 区块新增 VPN 配置文件。",
+      "help": "让这台主机经由 OpenVPN 连接，这台电脑的其他网络流量不会改走 VPN。",
+      "addFirst": "请先保存主机，再到这里或在 SSH 页面的主机上按右键选择 VPN。"
+    },
+    "search": {
+      "title": "SSH 主机的 VPN",
+      "description": "让指定的 SSH 主机经由 OpenVPN 连接。",
+      "vpn": "vpn",
+      "openvpn": "openvpn",
+      "ovpn": "ovpn"
+    }
+  },
+  "sftpSettings": {
+    "defaultLocalFolder": {
+      "label": "SFTP 默认本机文件夹",
+      "description": "尚未浏览过的主机，本机窗格会从这里打开。每台主机会重新打开自己上次显示的本机文件夹。",
+      "home": "主文件夹",
+      "choose": "选择默认本机文件夹",
+      "clear": "改用主文件夹"
+    },
+    "search": {
+      "description": "选择 SFTP 本机窗格打开的位置。",
+      "sftp": "sftp",
+      "local": "本机",
+      "folder": "文件夹",
+      "transfer": "传输"
+    }
+  },
+  "agentTabClear": {
+    "button": "清除对话",
+    "busy": "等待智能体完成后再清除",
+    "ariaLabel": "清除 {{title}} 中的对话",
+    "confirmTitle": "清除此对话？",
+    "confirmDescription": "将向“{{title}}”中的 {{agent}} 发送 /clear。智能体会重新开始，不再保留当前对话的上下文。",
+    "confirm": "清除",
+    "noTerminal": "此选项卡没有正在运行的智能体可清除。",
+    "changed": "确认期间此选项卡中的智能体已变更，因此未清除任何内容。"
+  },
+  "codeNavigation": {
+    "downloading": "正在下载 {{language}} 语言服务器…",
+    "starting": "正在为代码跳转加载 {{language}} 项目…",
+    "failed": "{{language}} 代码跳转不可用：{{message}}",
+    "nuxtTypesMissing": "这个 Nuxt 项目还没有生成类型，自动导入的名称无法跳转。请在 {{project}} 中运行 `nuxi prepare`。"
+  },
+  "forkUpdateChangelog": {
+    "title": "Orca 已更新至 {{value0}}",
+    "description": "自 {{value0}} 以来的变更",
+    "descriptionReady": "自 {{value0}} 以来的变更，由 {{value1}} 整理",
+    "generating": "正在用 AI 整理变更…",
+    "failed": "无法整理这些变更。",
+    "retry": "重试",
+    "releaseNotes": "上游更新内容（{{value0}}）",
+    "forkCommits": "Fork 提交（{{value0}}）",
+    "regenerate": "重新整理",
+    "done": "知道了",
+    "menuItem": "{{value0}} 更新内容"
+  },
+  "monday": {
+    "account": {
+      "disconnect": "断开连接",
+      "menu": "monday 账户",
+      "open": "打开 monday",
+      "sessionOnly": "这台电脑无法加密保存 token，只会保留到 Orca 关闭为止。"
+    },
+    "action": {
+      "reconnect": "重新连接",
+      "refresh": "从 monday 重新读取",
+      "retry": "重试"
+    },
+    "agent": {
+      "trigger": "交给 AI",
+      "inWorkspace": "在 workspace 开新 agent",
+      "noWorkspaces": "还没有 workspace",
+      "detecting": "正在查找 agent…",
+      "noAgents": "这台主机没有可用的 agent",
+      "newWorkspace": "在项目里新建 workspace",
+      "copy": "复制给 AI 的内容",
+      "copied": "已复制给 AI 的内容",
+      "copyFailed": "无法复制",
+      "workspaceUnavailable": "无法打开这个 workspace",
+      "launchFailed": "无法启动 agent",
+      "composerFallback": "这个项目需要先在对话框确认设置。task 内容已复制，workspace 打开后粘贴给 agent。",
+      "prompt": {
+        "intro": "请处理这个 monday task：",
+        "task": "任务",
+        "board": "Board",
+        "link": "monday 链接",
+        "subitems": "子任务",
+        "updates": "Updates（由新到旧）",
+        "truncated": "［内容太长，后面省略；完整内容见上方的 monday 链接］"
+      }
+    },
+    "boards": {
+      "choose": "选择 board",
+      "count": "{{value0}} 个 board",
+      "empty": "没有符合的 board。",
+      "limit": "已选 {{value0}}／{{value1}} 个",
+      "loading": "正在读取 board…",
+      "search": "搜索 board…"
+    },
+    "browser": {
+      "close": "关闭浏览器",
+      "openExternal": "用系统浏览器打开",
+      "openInWindow": "在独立窗口打开",
+      "openInWindowFailed": "无法打开独立窗口",
+      "resize": "调整浏览器宽度"
+    },
+    "connect": {
+      "description": "同时看到时程和 Due date，在行事历上点一下就能看任务内容。Orca 不会修改 monday 上的资料。",
+      "docs": "关于 monday API token",
+      "storage": "token 只保存在这台电脑，只会发送给 monday。",
+      "submit": "连接",
+      "title": "连接 monday",
+      "tokenHelp": "在 monday 点头像 → Developers → My access tokens，复制 token。",
+      "tokenLabel": "个人 API token"
+    },
+    "detail": {
+      "close": "关闭",
+      "days": "{{value0}} 天",
+      "description": "描述",
+      "due": "Due date",
+      "imageLink": "[图片]",
+      "loading": "正在读取 updates…",
+      "noUpdates": "还没有 update。",
+      "none": "无",
+      "openInMonday": "在 monday 打开",
+      "otherColumns": "其他字段",
+      "people": "人员",
+      "priority": "优先顺序",
+      "replies": "回复（{{value0}}）",
+      "status": "状态",
+      "subitems": "子任务（{{value0}}）",
+      "timeline": "时程",
+      "updates": "Updates（{{value0}}）"
+    },
+    "empty": {
+      "noBoards": "选择要查看时程的 monday board。"
+    },
+    "error": {
+      "api": "monday 回报错误：{{value0}}",
+      "dailyLimit": "今天的 monday API 额度已用完。这个额度由整个 monday 账户共用，UTC 午夜重置。",
+      "network": "无法连接 monday。请检查网络后重试。",
+      "notConnected": "尚未连接 monday。",
+      "rateLimited": "monday 目前限制请求次数，请一分钟后再试。",
+      "unauthorized": "monday 拒绝了这个 token。请用新的个人 API token 重新连接。"
+    },
+    "filter": {
+      "hideDone": "隐藏已完成",
+      "hideDoneHint": "隐藏状态标为完成的任务",
+      "statusAll": "全部",
+      "statusEmpty": "这些 board 上没有状态。",
+      "statusNone": "没有状态",
+      "statusShowAll": "全部状态",
+      "statusTrigger": "状态：{{value0}}"
+    },
+    "hover": {
+      "due": "Due {{value0}}",
+      "span": "时程 {{value0}} → {{value1}}"
+    },
+    "legend": {
+      "attention": "已逾期，或 Due 早于时程结束",
+      "due": "Due date",
+      "timeline": "时程"
+    },
+    "loading": {
+      "schedule": "正在从 monday 读取时程…"
+    },
+    "nav": {
+      "label": "monday",
+      "next": "下个月",
+      "previous": "上个月",
+      "today": "今天"
+    },
+    "page": {
+      "desktopOnly": "monday 仅在桌面版提供。",
+      "title": "monday"
+    },
+    "person": {
+      "everyone": "全部人",
+      "includeUnassigned": "也显示没有指派人的任务",
+      "loading": "正在读取人员…",
+      "search": "搜索人员…",
+      "tokenAccount": "token 账户",
+      "trigger": "只显示：{{value0}}"
+    },
+    "status": {
+      "syncedAt": "{{value0}} 已同步",
+      "items": "{{value0}} 个任务有日期",
+      "truncated": "{{value0}}：只显示前 {{value1}} 个任务",
+      "undated": "{{value0}} 个没有日期"
+    },
+    "undated": {
+      "hide": "隐藏没有日期的任务",
+      "title": "没有日期"
+    },
+    "view": {
+      "gantt": "甘特图",
+      "month": "月历"
+    },
+    "warning": {
+      "dueBeforeEnd": "Due 比时程结束早 {{value0}} 天",
+      "overdue": "已逾期 {{value0}} 天"
+    }
+  },
+  "ngrok": {
+    "share": "用 ngrok 公开分享",
+    "shareMenu": "用 ngrok 公开分享",
+    "shared": ":{{value0}} 已公开于 {{value1}}",
+    "copied": "链接已复制到剪贴板。",
+    "shareFailed": "无法用 ngrok 分享 :{{value0}}",
+    "stopSharing": "停止分享 {{value0}}",
+    "stopSharingShort": "停止分享",
+    "stopFailed": "无法停止 ngrok endpoint",
+    "openPublic": "打开 {{value0}}",
+    "copyPublic": "复制公开网址",
+    "inspect": "查看请求记录",
+    "ownerOrca": "Orca",
+    "ownerExternal": "{{value0}} 上的 ngrok",
+    "starting": "正在启动 ngrok…",
+    "stopAgent": "停止 Orca 的 ngrok 以及它分享的所有网址",
+    "empty": "目前没有分享任何端口。在端口上点分享按钮即可获得公开网址。",
+    "title": "ngrok",
+    "desktopOnly": "ngrok 只能在桌面版使用",
+    "started": "{{value0}} 已公开于 {{value1}}",
+    "startFailed": "无法启动 {{value0}}",
+    "startConfigured": "启动 {{value0}}",
+    "fromConfig": "ngrok.yml · {{value0}} · 未启动",
+    "shareConfigured": "分享到 {{value0}}（ngrok.yml）"
+  },
+  "keybindings": {
+    "title": {
+      "databasePageToggle": "切换数据库页面",
+      "bottomPanelGitLogToggle": "切换 Git 日志面板",
+      "editorGoToDeclaration": "转到声明",
+      "editorGoToImplementation": "转到实现",
+      "editorGoToTypeDeclaration": "转到类型声明",
+      "editorFindUsages": "查找用法",
+      "editorQuickDocumentation": "快速文档",
+      "editorNavigateBack": "导航后退",
+      "editorNavigateForward": "导航前进"
+    }
+  },
+  "sshCommands": {
+    "blocked": {
+      "notConnected": "请先连接这个标签页的终端。",
+      "localShell": "这个标签页已回到你的电脑，指令会在本机运行。请先重新连接。",
+      "unknown": "Orca 无法确认这个标签页是否已连接，所以没有发送任何内容。",
+      "fullScreen": "这个标签页正在运行全屏程序，文字会被当成按键输入。请先关闭它。",
+      "splitTab": "这个标签页已分屏，Orca 无法确定要发送到哪个窗格。"
+    },
+    "sendFailed": "无法在这个标签页中输入。",
+    "run": {
+      "missingValue": "“{{name}}”需要填写。",
+      "controlCharacter": "“{{name}}”包含换行或控制字符，可能会运行其他内容。",
+      "notANumber": "“{{name}}”必须是数字。",
+      "notAnOption": "请为“{{name}}”选择一个选项。",
+      "windowsNeedsRaw": "无法为 Windows 主机的“{{name}}”自动加引号。请改成“原样带入”或使用列表。",
+      "noPath": "这条指令会用到文件窗格的文件夹。请先打开这个标签页的文件。",
+      "noSelection": "这条指令会用到文件窗格选中的项目。请先选择项目。",
+      "undefinedParam": "“{{name}}”尚未定义。请编辑这条指令。",
+      "optional": "可选",
+      "rawBadge": "原样带入",
+      "noOption": "无",
+      "target": "输入到这个标签页的终端（为 {{host}} 打开）。如果你从那里又连到别处，指令会在当前的 shell 上运行。",
+      "unverified": "Orca 无法确认这个标签页仍在连接中。如果 ssh 已结束，指令会在你的电脑上运行。",
+      "leadingDash": "“{{name}}”以连字符开头，程序可能会把它当成选项。引号无法防止这一点；如果它是名称，请在模板中它的前面加上 --。",
+      "cancel": "取消",
+      "insert": "粘贴但不运行",
+      "run": "运行",
+      "insideQuotes": "“{{name}}”写在模板的引号内，它的值可能会闭合引号。请编辑指令并移除引号。",
+      "manualSsh": "这个标签页的 ssh 是在 Orca 之外重新启动的，可能连到了其他主机。请先确认终端。",
+      "sendTo": "发送到",
+      "doubtShort": "可能连到其他主机",
+      "skipped": "已略过",
+      "runOnMany": "在 {{count}} 台主机上运行",
+      "singleTargetOnly": "这条指令会用到单一标签页的文件窗格，不能发送到多台主机。请只选择一台。",
+      "targetMany": "输入到每个选中标签页的终端。如果你从其中一个又连到别处，指令会在当前的 shell 上运行。",
+      "doubtUnverified": "无法确认是否已连接"
+    },
+    "edit": {
+      "unused": "未使用",
+      "deleteParam": "删除参数",
+      "paramLabel": "标签",
+      "paramKind": "类型",
+      "kindText": "文本",
+      "kindNumber": "数字",
+      "kindSelect": "列表",
+      "paramDefault": "默认值",
+      "paramQuote": "值",
+      "quoteShell": "自动加引号",
+      "quoteRaw": "原样带入",
+      "paramOptions": "选项，每行一个",
+      "paramRequired": "必填",
+      "scope": "适用于",
+      "scopeAll": "所有主机",
+      "scopeGroup": "一个分组",
+      "scopeHosts": "指定主机",
+      "unsafeTemplate": "模板包含可能操控终端的控制字符。",
+      "noHosts": "请至少选择一台主机。",
+      "noGroup": "请选择一个分组。",
+      "noOptions": "请为 {{key}} 添加选项。",
+      "defaultNotAnOption": "{{key}} 的默认值必须是它的选项之一。",
+      "titleEdit": "编辑指令",
+      "titleNew": "新建指令",
+      "name": "名称",
+      "template": "指令",
+      "templateHint": "用 {{name}} 表示要填写的值。内置：{{host}} {{user}} {{path}} {{selected}} {{date}} {{time}}。文件夹和所选项目来自文件窗格，日期和时间来自这台电脑。",
+      "quotedKey": "{{key}} 写在引号内，它的值可能会闭合引号。请移除它外面的引号，或改成“原样带入”。",
+      "literalTokens": "以下内容会原样发送，不算参数：{{tokens}}",
+      "params": "参数",
+      "runMode": "选择时",
+      "runModeInsert": "粘贴，由我按 Enter",
+      "runModeRun": "提供运行选项",
+      "cancel": "取消",
+      "save": "保存",
+      "multiLine": "多行会用 ; 合并成一行，前面失败时后面仍会运行。要在失败时停止，请用 &&。"
+    },
+    "list": {
+      "edit": "编辑指令",
+      "delete": "删除指令",
+      "noTab": "请先打开一台主机的标签页。",
+      "deleteTitle": "删除“{{name}}”？",
+      "deleteConfirm": "删除",
+      "imported": "已导入 {{count}} 条指令",
+      "search": "搜索指令",
+      "import": "从 Quick Commands 导入",
+      "new": "新建指令",
+      "empty": "还没有指令。添加一条带填写值的指令，例如 journalctl -u {{service}}。",
+      "others": "其他主机"
+    }
+  }
+}

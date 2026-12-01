@@ -1,0 +1,1916 @@
+{
+  "repoRelocate": {
+    "menu": "Change Folder Location…",
+    "done": "{{name}} now opens from its new folder",
+    "failed": "Could not change the project folder",
+    "settingTitle": "Folder Location",
+    "settingDescription": "Where this project lives on this computer.",
+    "settingHelp": "Moved the folder? Pick its new location to keep this project, its settings and its workspaces.",
+    "settingButton": "Change…",
+    "error": {
+      "notGitRepo": "That folder is not a Git repository",
+      "linkedWorktree": "That folder is a worktree, not the project's main checkout",
+      "samePath": "The project already uses that folder",
+      "alreadyRegistered": "Another project already uses that folder",
+      "locked": "This project is being moved to a WSL host, so its folder cannot change now",
+      "notDirectory": "That folder could not be opened"
+    }
+  },
+  "auto": {
+    "components": {
+      "sidebar": {
+        "OrcaYamlTrustDialog": {
+          "runConfigurationsChangedTitle": "{{repo}}'s shared run configurations changed — run the new version?",
+          "runConfigurationsRunTitle": "Run shared run configurations from {{repo}}?",
+          "runConfigurationsChangedBody": "<code>orca.yaml</code> changed since you last approved. Re-review before it runs when you start one of these run configurations.",
+          "runConfigurationsRunBody": "This repository's <code>orca.yaml</code> runs on your machine when you start one of these run configurations. Only run if you trust <repo/>.",
+          "newRunConfigurations": "New shared run configurations",
+          "runConfigurations": "Shared run configurations"
+        }
+      },
+      "settings": {
+        "RepositoryPane": {
+          "initialTab": "Initial Tab",
+          "initialTabDescription": "What opens when a workspace of this project has no tabs.",
+          "initialTabHelp": "Opens when a workspace of this project has no tabs. A disabled agent falls back to a terminal.",
+          "initialTabTerminal": "Terminal"
+        },
+        "repository": {
+          "search": {
+            "initialTab": "Initial Tab",
+            "initialTabDescription": "What opens when a workspace of this project has no tabs.",
+            "initialTabDefaultTab": "default tab",
+            "initialTabAgent": "agent",
+            "initialTabClaude": "claude"
+          }
+        }
+      },
+      "right": {
+        "sidebar": {
+          "FileExplorer": {
+            "revealHiddenFile": "This file is hidden in the explorer. Turn on Show Dotfiles or Show Git Ignored Files in the ⋯ menu to see it."
+          },
+          "FileExplorerToolbar": {
+            "locateActiveFile": "Locate Active File"
+          }
+        }
+      },
+      "rightSidebar": {
+        "CodeOutlinePanel": {
+          "title": "Structure",
+          "noFile": "Open a file in the editor to see its structure.",
+          "notLoaded": "Structure appears once the file is shown in the editor.",
+          "unsupported": "Structure isn't available for this file type.",
+          "error": "Couldn't read this file's structure.",
+          "empty": "No symbols in this file.",
+          "collapseAll": "Collapse All",
+          "filter": "Filter symbols",
+          "clearFilter": "Clear filter",
+          "toggle": "Toggle Structure section",
+          "resize": "Resize Structure"
+        }
+      }
+    }
+  },
+  "components": {
+    "native-chat": {
+      "composerWorkspace": {
+        "claudeAccount": "Claude account: {{account}}",
+        "claudeAccountHint": "This project's Claude account. New chats and terminals use it at once; a running chat switches when it next starts."
+      }
+    },
+    "terminalPane": {
+      "imagePreview": {
+        "title": "[Image #{{pasteId}}]",
+        "loading": "Loading image…",
+        "notFound": "Couldn’t find this image. Pick it from the images pasted into this terminal.",
+        "unsubmittedHint": "Not sent yet — matched by paste order. If it’s the wrong image, pick another below.",
+        "linkHintWithActions": "Click for actions or {{shortcut}} to preview",
+        "linkHint": "{{shortcut}} to preview",
+        "previewAction": "Preview image"
+      }
+    },
+    "settings": {
+      "nativeChat": {
+        "sendWithShortcutOnlyTitle": "Send with {{value0}}",
+        "sendWithShortcutOnlyCopy": "Enter adds a new line and picks from the / and @ menus without sending. Only {{value0}} sends. Turn off to send with Enter.",
+        "sendWithShortcutOnlyToggleLabel": "Toggle sending with the keyboard shortcut only",
+        "sendSearchEnter": "Enter",
+        "sendSearchShortcut": "shortcut",
+        "sendSearchNewLine": "new line"
+      }
+    },
+    "RepositoryClaudeAccountSection": {
+      "title": "Claude account",
+      "description": "Claude in this project, in chats and terminals, signs in with this account. Open terminals switch on their next claude launch; a running chat switches when it next starts.",
+      "keywordAccount": "claude account",
+      "keywordSubscription": "subscription",
+      "selectLabel": "Account for this project",
+      "inherit": "Accounts setting ({{account}})",
+      "removedOption": "Removed account",
+      "noAccounts": "Add Claude accounts in Settings → Accounts to pick one for this project.",
+      "removed": "The account picked for this project was removed, so Claude follows the Accounts setting.",
+      "saveFailed": "Couldn't save the Claude account for this project."
+    }
+  },
+  "bottomPanel": {
+    "error": {
+      "title": "The bottom panel hit an error.",
+      "description": "Retry the panel or hide it to keep working."
+    },
+    "resize": "Resize bottom panel",
+    "hide": "Hide bottom panel",
+    "gitLog": {
+      "range": {
+        "summary": "{{commits}} commits · {{files}} changed files",
+        "pending": "{{commits}} commits",
+        "span": "Changes from {{base}} to {{target}}"
+      },
+      "compare": {
+        "tabLabel": "Compare {{base}} → {{target}}",
+        "identical": "Both sides are the same commit.",
+        "hostTooOld": "Update Orca on this host to compare two revisions.",
+        "failed": "Could not compare these revisions.",
+        "select": "Select for Compare",
+        "withSelected": "Compare with “{{name}}”",
+        "versions": "Compare Versions",
+        "withCurrent": "Compare with Current Branch",
+        "withBranch": "Compare with Branch"
+      },
+      "toggleLabel": "Git Log",
+      "userFilter": "User",
+      "allUsers": "All users",
+      "noWorkspace": "Open a workspace to see its Git log",
+      "folderWorkspace": "This folder is not a Git repository",
+      "loading": "Loading commits…",
+      "noMatches": "No commits match the filter",
+      "noCommits": "No commits yet",
+      "commitList": "Commits",
+      "truncated": "Showing the latest {{value0}} commits",
+      "searchPlaceholder": "Text or hash",
+      "clearSearch": "Clear search",
+      "refresh": "Refresh log",
+      "columnSubject": "Subject",
+      "columnAuthor": "Author",
+      "columnDate": "Date",
+      "columnHash": "Hash",
+      "filesLoadFailed": "Failed to load commit files",
+      "selectCommit": "Select a commit to see its changes",
+      "loadFailed": "Failed to load commits",
+      "localBranches": "Local",
+      "remoteBranches": "Remote",
+      "branchesLoading": "Loading branches…",
+      "branchesUnsupported": "Update Orca on this host to browse branches.",
+      "noBranches": "No matching branches",
+      "currentBranch": "Current branch",
+      "branchSearch": "Branch",
+      "clearBranchSearch": "Clear branch search",
+      "headScope": "HEAD (Current Branch)",
+      "allScope": "All Branches",
+      "branchesTruncated": "Only the first {{value0}} branches are listed.",
+      "scopeUnsupported": "This host runs an older Orca that can only show the current branch.",
+      "showFilesAsList": "Show files as list",
+      "showFilesAsTree": "Show files as tree",
+      "changedFiles": "{{value0}} changed files",
+      "changedFilesPending": "Changed files",
+      "resizeBranches": "Resize branch tree",
+      "resizeDetails": "Resize commit details",
+      "resizeMessage": "Resize commit message",
+      "resizeColumn": "Resize {{value0}} column",
+      "markCherryPicks": "Highlight commits already cherry-picked",
+      "markCherryPicksUnavailable": "Select a branch to compare with the current branch",
+      "cherryPicked": "Already cherry-picked into the current branch",
+      "actions": {
+        "abort": "Abort",
+        "cancel": "Cancel",
+        "checkedOutElsewhere": "{{branch}} is checked out in another worktree",
+        "checkout": "Checkout",
+        "checkoutAndRebase": "Checkout and Rebase onto “{{current}}”",
+        "checkoutNewBranch": "Checkout branch",
+        "checkoutRevision": "Checkout Revision “{{hash}}”",
+        "cherryPick": "Cherry-Pick",
+        "cherryPickMany": "Cherry-Pick {{count}} Commits",
+        "conflicts": {
+          "cherryPick": "Cherry-pick stopped",
+          "description": "Resolve the conflicts in Source Control and continue, or abort.",
+          "merge": "Merge stopped on conflicts",
+          "rebase": "Rebase stopped on conflicts",
+          "revert": "Revert stopped on conflicts",
+          "stash": "Checked out, but your local changes conflict",
+          "stashDescription": "Resolve the conflicted files in Source Control. Your changes are also kept in the stash."
+        },
+        "create": "Create",
+        "delete": "Delete",
+        "deleteRemoteDescription": "{{name}} will be deleted on the remote for everyone who uses it.",
+        "deleteRemoteTitle": "Delete remote branch?",
+        "done": {
+          "abort": "Aborted",
+          "checkout": "Checked out {{name}}",
+          "checkoutAndRebase": "Rebased {{name}} onto {{current}}",
+          "checkoutRevision": "Checked out {{hash}} (detached HEAD)",
+          "cherryPick": "Cherry-picked {{count}} commit(s)",
+          "createAndCheckout": "Created and checked out {{name}}",
+          "createBranch": "Created branch {{name}}",
+          "createTag": "Created tag {{name}}",
+          "delete": "Deleted {{name}}",
+          "fetch": "Fetched all remotes",
+          "merge": "Merged {{name}} into {{current}}",
+          "pull": "Pulled {{name}} into {{current}}",
+          "push": "Pushed {{name}}",
+          "rebase": "Rebased {{current}} onto {{name}}",
+          "rename": "Renamed {{from}} to {{to}}",
+          "reset": "Reset {{current}} to {{hash}}",
+          "revert": "Reverted {{count}} commit(s)"
+        },
+        "fetchAll": "Fetch all remotes",
+        "forceCheckout": "Force Checkout",
+        "forceDelete": "Force Delete",
+        "forceDeleteDescription": "{{branch}} has commits that are not merged into the current branch. Deleting it can lose them.",
+        "forceDeleteTitle": "Delete unmerged branch?",
+        "hostTooOld": "Update Orca on this host to use Git Log actions.",
+        "localChangesDescription": "Checking out {{name}} would overwrite your changes to these files. Smart Checkout stashes them, checks out, then re-applies them.",
+        "localChangesTitle": "Local changes would be overwritten",
+        "mergeInto": "Merge “{{name}}” into “{{current}}”",
+        "moreFiles": "+{{count}} more",
+        "nameLabel": "Name",
+        "nameNoDash": "Names cannot start with “-”.",
+        "nameNoSpaces": "Names cannot contain spaces.",
+        "newBranch": "New Branch…",
+        "newBranchFrom": "New Branch from “{{name}}”…",
+        "newBranchTitle": "New Branch from “{{name}}”",
+        "newTag": "New Tag…",
+        "newTagTitle": "New Tag on “{{hash}}”",
+        "openSourceControl": "Source Control",
+        "openWorkspace": "Open",
+        "progress": {
+          "delete": "Deleting {{name}}…",
+          "fetch": "Fetching…",
+          "generic": "Running git…",
+          "merge": "Merging…",
+          "pull": "Pulling {{name}}…",
+          "push": "Pushing {{name}}…",
+          "rebase": "Rebasing…"
+        },
+        "pull": "Pull",
+        "pullFrom": "Pull from {{upstream}}",
+        "pullMerge": "Pull into “{{current}}” Using Merge",
+        "pullNoUpstream": "The current branch has no upstream branch to pull from",
+        "pullRebase": "Pull into “{{current}}” Using Rebase",
+        "push": "Push",
+        "rebaseOnto": "Rebase “{{current}}” onto “{{name}}”",
+        "rename": "Rename…",
+        "renameConfirm": "Rename",
+        "renameTitle": "Rename “{{name}}”",
+        "reset": "Reset",
+        "resetHard": "Hard",
+        "resetHardDescription": "Files are changed to match the commit. Uncommitted changes and the undone commits’ changes are lost.",
+        "resetKeep": "Keep",
+        "resetKeepDescription": "Files are changed to match the commit, but uncommitted changes are kept. Stops if they would be lost.",
+        "resetMixed": "Mixed",
+        "resetMixedDescription": "Files stay as they are; the changes of the undone commits become unstaged.",
+        "resetSoft": "Soft",
+        "resetSoftDescription": "Files stay as they are; the changes of the undone commits become staged.",
+        "resetTitle": "Reset “{{current}}” to “{{hash}}”",
+        "resetToHere": "Reset “{{current}}” to Here…",
+        "revert": "Revert Commit",
+        "revertMany": "Revert {{count}} Commits",
+        "smartCheckout": "Smart Checkout",
+        "tagMessage": "Message (optional, makes an annotated tag)"
+      },
+      "sync": {
+        "ahead": "{{count}} to push",
+        "behind": "{{count}} to pull",
+        "notPublished": "Not pushed to a remote (no upstream branch)",
+        "upstreamGone": "Upstream branch deleted on the remote"
+      },
+      "push": {
+        "remoteAlsoHere": "{{name}} is on this commit too",
+        "unpushed": "Not pushed to a remote yet"
+      }
+    }
+  },
+  "forkSync": {
+    "stage": {
+      "fetch": "Fetching upstream",
+      "rebase": "Re-applying your changes",
+      "install": "Installing dependencies",
+      "verify": "Typechecking and testing",
+      "push": "Pushing to your fork",
+      "build": "Building the app"
+    },
+    "minimize": "Minimize",
+    "close": "Close",
+    "conflictTitle": "Your changes conflict with {{value0}}",
+    "conflictCommit": "\"{{value0}}\" no longer applies cleanly. The branch was left unchanged.",
+    "conflictNoCommit": "A fork commit no longer applies cleanly. The branch was left unchanged.",
+    "moreFiles": "+{{value0}} more",
+    "resolveWithAgent": "Resolve with AI",
+    "retry": "Retry",
+    "conflictHint": "Resolve in {{value0}} (by hand or with an agent), then press Retry to verify, push, and rebuild.",
+    "availableTitle": "Upstream released {{value0}}",
+    "availableBody": "This build is your fork on {{value0}}. Updating re-applies your changes on {{value1}}, verifies, pushes, and rebuilds. It takes about 10 minutes; you can keep working.",
+    "syncAndUpdate": "Sync & update",
+    "syncingTitle": "Updating to {{value0}}",
+    "stepOf": "Step {{value0}} of {{value1}}: {{value2}}…",
+    "builtTitle": "{{value0}} is built",
+    "installRestart": "Install and restart",
+    "failedTitle": "Updating to {{value0}} failed",
+    "failedAt": "Stopped at: {{value0}}",
+    "failedStart": "The sync could not start.",
+    "agentFallback": "Copied a conflict-resolution prompt. Paste it into an agent running in {{value0}}.",
+    "releaseNotesTitle": "What's new upstream",
+    "conflictCommitCount": "{{value0}} of your commits conflict with {{value1}}. The branch was left unchanged."
+  },
+  "debug": {
+    "toolWindow": "Debug",
+    "noSession": "No debug session is running",
+    "workspaceNotFound": "Could not find the workspace for this file",
+    "localOnly": "Debugging is only available for local workspaces for now (not SSH, WSL or remote runtimes)",
+    "frames": "Frames",
+    "framesEmpty": "Frames appear when the program pauses",
+    "variables": "Variables",
+    "variablesEmpty": "Variables appear when the program pauses",
+    "console": "Console",
+    "action": {
+      "debugFile": "Debug '{{value0}}'",
+      "resume": "Resume Program",
+      "pause": "Pause Program",
+      "stepOver": "Step Over",
+      "stepInto": "Step Into",
+      "stepOut": "Step Out",
+      "stop": "Stop"
+    },
+    "status": {
+      "idle": "No debug session",
+      "installing": "Downloading debugpy…",
+      "starting": "Starting {{value0}}…",
+      "running": "Running {{value0}}",
+      "paused": "Paused in {{value0}} ({{value1}})",
+      "ended": "{{value0}} finished"
+    },
+    "localOnlyShort": "Debugging needs a local workspace",
+    "breakpoint": {
+      "title": "{{value0}}:{{value1}}",
+      "enabled": "Enabled",
+      "condition": "Condition",
+      "conditionHint": "Pause when true, e.g. i > 10",
+      "hitCount": "Hit count",
+      "hitCountHint": "Pause on this hit, e.g. 3",
+      "logMessage": "Log message",
+      "logMessageHint": "Log instead of pausing; {expression} is evaluated",
+      "remove": "Remove",
+      "done": "Done"
+    },
+    "breakpoints": {
+      "title": "Breakpoints",
+      "logs": "logs {{value0}}",
+      "exceptions": "Pause on exceptions",
+      "empty": "Click left of a line number to add a breakpoint; right-click it for a condition"
+    },
+    "watch": {
+      "title": "Watch",
+      "remove": "Remove watch {{value0}}",
+      "notPaused": "not available",
+      "add": "Add watch expression"
+    },
+    "hover": {
+      "addToWatches": "Add to Watches"
+    },
+    "tab": {
+      "ended": "{{value0}} (finished)",
+      "paused": "{{value0}} (paused)",
+      "sessions": "Debug sessions",
+      "close": "Close '{{value0}}'"
+    },
+    "consoleInput": {
+      "input": "Evaluate expression",
+      "inputHint": "Evaluate an expression in the selected frame",
+      "inputIdle": "Start debugging to evaluate expressions"
+    },
+    "resize": {
+      "frames": "Resize frames",
+      "watches": "Resize watches",
+      "sidePane": "Resize console and breakpoints"
+    }
+  },
+  "run": {
+    "action": {
+      "rerun": "Rerun '{{value0}}'",
+      "stop": "Stop '{{value0}}'",
+      "runNamed": "Run '{{value0}}'",
+      "stopDebugAndRun": "Stop debugging and run '{{value0}}'",
+      "stopAndDebug": "Stop and debug '{{value0}}'",
+      "forceStop": "Force stop '{{value0}}'",
+      "closeTerminal": "Close terminal '{{value0}}'",
+      "closeTerminals": "Close the terminals of '{{value0}}'"
+    },
+    "status": {
+      "queued": "Starting…",
+      "running": "Running",
+      "unverifiable": "Terminal unavailable",
+      "stopping": "Stopping…",
+      "succeeded": "Finished",
+      "failed": "Failed (exit {{value0}})",
+      "stopped": "Stopped"
+    },
+    "addConfiguration": "Add Configuration…",
+    "menu": {
+      "build": "Build '{{value0}}'",
+      "test": "Test '{{value0}}'",
+      "publish": "Publish '{{value0}}'…",
+      "run": "Run '{{value0}}'",
+      "more": "More Run/Debug",
+      "debugNamed": "Debug '{{value0}}'",
+      "exportToFolder": "Export '{{value0}}' to Folder…"
+    },
+    "publishConfirm": {
+      "title": "Publish '{{value0}}'?",
+      "description": "This runs: {{value0}}",
+      "confirm": "Publish"
+    },
+    "publishDialog": {
+      "title": "Publish to folder",
+      "description": "Saved as a run configuration for this repository, so the Run widget can publish again with the same settings."
+    },
+    "configurations": {
+      "import": {
+        "notFound": "This workspace has no .vscode/launch.json",
+        "invalid": ".vscode/launch.json could not be read",
+        "done": "Imported {{value0}} new and {{value1}} updated configurations",
+        "skipped": "Not supported (attach, browsers, other runtimes): {{value0}}",
+        "preLaunchTasks": "VS Code tasks are not imported. Add a Before launch command for: {{value0}}"
+      },
+      "target": {
+        "pythonFile": "Python file",
+        "pythonModule": "Python module",
+        "nodeFile": "Node.js file",
+        "nodeScript": "package.json script",
+        "dotnetProject": ".NET project (builds first)",
+        "dotnetProgram": ".NET assembly (prebuilt .dll)"
+      },
+      "form": {
+        "pathHint": "Relative to the workspace root; ${workspaceFolder} and ${file} work too.",
+        "pythonPath": "Interpreter",
+        "pythonPathAuto": "Auto-detect (.venv first)",
+        "file": "File",
+        "module": "Module",
+        "packageManager": "Package manager",
+        "script": "Script",
+        "projectFile": "Project file",
+        "launchProfile": "Launch profile",
+        "program": "Assembly",
+        "debugTarget": "What to debug",
+        "missingReference": "{{value0}} (missing)",
+        "moveUp": "Move up",
+        "remove": "Remove",
+        "nothingToAdd": "No other configurations to add",
+        "add": "Add…",
+        "cwd": "Working directory",
+        "cwdHint": "Relative to the workspace root; empty means the root.",
+        "beforeLaunch": "Before launch",
+        "beforeLaunchHint": "Run in order; each must exit with 0 before the next starts.",
+        "command": "Command",
+        "commandHint": "Runs in its own terminal tab. ${file} and ${workspaceFolder} are expanded.",
+        "args": "Program arguments",
+        "argsHint": "One argument per line.",
+        "env": "Environment variables",
+        "envHint": "One NAME=value per line.",
+        "name": "Name",
+        "members": "Configurations to start",
+        "membersHint": "Before launch steps of all members run first. At most one may be a debug configuration.",
+        "ngrok": "Share publicly with ngrok when it runs",
+        "ngrokPort": "Port (optional)",
+        "ngrokHint": "Once the program listens, its port gets a public URL, which is copied for you; it stops when the run stops. Leave the port empty to share the lowest port it opens.",
+        "ngrokLabel": "ngrok"
+      },
+      "dialogTitle": "Run/Debug Configurations",
+      "dialogDescription": "Configurations under This machine are saved locally for this repository. Shared ones come from orca.yaml.",
+      "sharedReadOnly": "Defined in orca.yaml. Edit that file to change it, or duplicate it to make a local copy. Orca asks before running it.",
+      "nothingSelected": "Select or add a configuration.",
+      "importLaunchJson": "Import .vscode/launch.json",
+      "cancel": "Cancel",
+      "save": "Save",
+      "duplicate": "Duplicate",
+      "delete": "Delete",
+      "localHeading": "This machine",
+      "sharedHeading": "Shared (orca.yaml)",
+      "empty": "No configurations yet. Add one with +.",
+      "sharedProblem": "orca.yaml entry {{value0}}: {{value1}}",
+      "error": {
+        "missing": "No run configuration named '{{value0}}'",
+        "cycle": "'{{value0}}' depends on itself through Before launch or a compound",
+        "stepNotCommand": "Before launch can only run command configurations; '{{value0}}' is not one",
+        "variable": "'{{value0}}' uses {{value1}}, which Orca cannot resolve here",
+        "stepStopped": "Before launch '{{value0}}' was stopped",
+        "stepFailed": "Before launch '{{value0}}' did not exit with 0 ({{value1}})",
+        "memberFailed": "'{{value0}}' did not exit with 0, so the rest of the compound was not started"
+      },
+      "debugNamed": "Debug '{{value0}}'",
+      "menu": "Run configurations",
+      "edit": "Edit Configurations…",
+      "add": {
+        "command": "Add command configuration",
+        "debug": "Add debug configuration",
+        "compound": "Add compound (start several together or in order)",
+        "dotnetPublish": "Add .NET publish to folder",
+        "dockerExport": "Add Docker export to folder"
+      },
+      "publish": {
+        "targetLocation": "Target location",
+        "targetLocationHint": "Relative to the workspace root, or absolute. Empty uses bin/<configuration>/<framework>/publish.",
+        "browse": "Browse…",
+        "runtime": "Target runtime",
+        "portable": "Portable",
+        "deploymentMode": "Deployment mode",
+        "frameworkDependent": "Framework-dependent",
+        "selfContained": "Self-contained",
+        "projectFileHint": "Relative to the workspace root, or absolute.",
+        "configuration": "Configuration",
+        "framework": "Target framework",
+        "projectDefault": "Project default",
+        "fileOptions": "File publish options",
+        "fileOptionsHint": "These need a target runtime; trimming also needs a self-contained app.",
+        "singleFile": "Produce single file",
+        "readyToRun": "Enable ReadyToRun compilation",
+        "trimmed": "Trim unused code",
+        "extraArgs": "Additional arguments",
+        "extraArgsHint": "Appended to the command as written, e.g. -p:Version=1.2.3",
+        "command": "Runs from the workspace root",
+        "unsafePath": "The project file or output folder contains characters that cannot be passed safely to a shell, such as \" $ ` % or !."
+      },
+      "dockerExport": {
+        "stage": "Stage",
+        "cleanSection": "Before exporting",
+        "cleanHint": "Docker only adds and overwrites files, so files from an earlier export stay. The folder is deleted with rm -rf first; on Windows, Orca moves it to the Recycle Bin.",
+        "clean": "Empty the output folder",
+        "dockerfile": "Dockerfile",
+        "context": "Build context",
+        "contextHint": "Empty uses the Dockerfile's folder.",
+        "outputDir": "Output folder",
+        "extraArgsHint": "Appended to the command as written, e.g. --build-arg VERSION=1.2.3",
+        "unsafe": "Choose a stage, and use paths without \" $ ` % ! or commas.",
+        "folderProblem": "This folder cannot be emptied, so the export will not run: {{value0}}"
+      }
+    },
+    "widget": {
+      "recent": "Recent",
+      "quickCommands": "Quick commands",
+      "addQuickCommand": "Add Quick Command…",
+      "manageQuickCommands": "Manage Quick Commands…",
+      "manageMenu": "Manage",
+      "dotnetContainer": "Run .NET 5 and older in Docker",
+      "dotnetContainerMenu": ".NET Container",
+      "dotnetContainerChecking": "Checking…",
+      "dotnetContainerDockerMissing": "Docker is not installed",
+      "dotnetContainerDockerStopped": "Docker is not running",
+      "dotnetContainerNone": "Container is created on the next run",
+      "dotnetContainerStopped": "Container is stopped",
+      "dotnetContainerRunning": "Container is running",
+      "dotnetContainerShell": "Open Terminal in Container",
+      "dotnetContainerStop": "Stop Container",
+      "dotnetContainerReset": "Remove Container and Image",
+      "dotnetContainerShellUnavailable": "The .NET container only runs local workspaces on macOS and Linux",
+      "stopAll": "Stop All",
+      "stopRunning": "Stop ({{value0}} running)",
+      "forceStopAll": "Force Stop All",
+      "closeAllTerminals": "Close All Terminals",
+      "detected": "Detected",
+      "detecting": "Detecting…",
+      "hideRun": "Hide '{{value0}}'",
+      "hideProject": "Hide This Project",
+      "hidden": "Hidden ({{value0}})",
+      "hiddenHint": "Click to show again",
+      "editConfiguration": "Edit '{{value0}}'…",
+      "newPublishToFolder": "New Publish to Folder…",
+      "rootFolder": "Workspace root",
+      "showAll": "Show All",
+      "kind": {
+        "run": "Run",
+        "build": "Build",
+        "test": "Test",
+        "publish": "Publish",
+        "other": "Other"
+      },
+      "newExportToFolder": "New Export to Folder…"
+    },
+    "exclusive": {
+      "debugging": {
+        "title": "'{{value0}}' is being debugged",
+        "description": "Only one instance can run at a time. Stop debugging and run it instead?",
+        "confirm": "Stop and Run"
+      },
+      "running": {
+        "title": "'{{value0}}' is running",
+        "description": "Only one instance can run at a time. Stop it and debug it instead?",
+        "confirm": "Stop and Debug"
+      }
+    },
+    "debug": {
+      "status": "Debugging",
+      "restart": "Restart debugging '{{value0}}'",
+      "stop": "Stop debugging '{{value0}}'"
+    },
+    "compound": {
+      "wait": {
+        "label": "Then",
+        "none": "Start next now",
+        "delay": "Wait seconds",
+        "exit": "Wait until it exits 0",
+        "seconds": "Seconds to wait"
+      },
+      "sequential": "Start one by one, in this order",
+      "together": "Start all together",
+      "scanning": "Looking for runs in this workspace…",
+      "nothingToAdd": "No runs found in this workspace and no saved configurations",
+      "add": "Add a run…",
+      "detected": "Detected in workspace",
+      "saved": "Saved configurations",
+      "sequentialHint": "Each run gets its own terminal. \"Wait until it exits 0\" suits build or migrate steps; if one fails, the rest do not start. Use a delay for servers that keep running.",
+      "savedToast": "Saved '{{value0}}' to Run configurations",
+      "actionLabel": "Compound: start several runs",
+      "actionShort": "Compound",
+      "addedEverything": "Every run found is already added",
+      "search": "Filter runs",
+      "noMatch": "No matching runs"
+    },
+    "unsafeShellPath": "This file’s path contains characters that cannot be passed safely to a shell, such as \" $ ` % or !.",
+    "toolWindow": "Run",
+    "panel": {
+      "empty": "Nothing has run here yet. Start a configuration from the Run button at the top right.",
+      "runs": "Runs",
+      "close": "Close '{{value0}}'"
+    },
+    "currentFile": {
+      "named": "Current File: {{value0}}"
+    },
+    "dockerExportDialog": {
+      "title": "Export to folder",
+      "description": "Builds one stage of the Dockerfile and copies its files to a folder. Saved as a run configuration for this repository, so the Run widget can export again with the same settings.",
+      "export": "Export"
+    },
+    "emptyOutput": {
+      "failed": "'{{value0}}' did not run: could not empty {{value1}}",
+      "notAbsolute": "its path could not be resolved",
+      "systemFolder": "it is a root, home or system folder",
+      "containsSources": "it holds the workspace or the build context"
+    },
+    "port": {
+      "open": "Open {{value0}} in your browser",
+      "orcaBrowserHint": "{{value0}}+click opens it in Orca's browser",
+      "openFailed": "Failed to open browser",
+      "listening": "Listening ports"
+    }
+  },
+  "python": {
+    "interpreter": {
+      "remote": "python3 (host)",
+      "detecting": "Detecting Python…",
+      "none": "No Python found",
+      "menuTitle": "Python interpreter for this project",
+      "auto": "Auto",
+      "autoWith": "Auto: {{value0}}",
+      "choose": "Choose Interpreter…",
+      "refresh": "Detect Again"
+    },
+    "action": {
+      "runFile": "Run '{{value0}}'"
+    }
+  },
+  "database": {
+    "connection": {
+      "missing": "Deleted connection"
+    },
+    "connectionDialog": {
+      "cancel": "Cancel",
+      "description": "Connections run from this computer. The password is never shown again after you save it.",
+      "editTitle": "Edit Connection",
+      "newTitle": "New Connection",
+      "save": "Save",
+      "sqliteDescription": "Opens a database file on this computer.",
+      "test": "Test Connection",
+      "testOk": "Connected to {{value0}}",
+      "testing": "Connecting…"
+    },
+    "connectionForm": {
+      "allDatabases": "All databases",
+      "authDatabase": "Auth database",
+      "browse": "Browse…",
+      "color": "Color",
+      "colorHint": "Tints this connection’s tabs and toolbars, e.g. red for production.",
+      "database": "Database",
+      "databaseIndex": "Database index",
+      "driver": "Type",
+      "file": "Database file",
+      "fileHint": "An existing file on this computer. Orca does not create new database files.",
+      "filePlaceholder": "/path/to/app.db",
+      "group": "Group",
+      "groupHint": "Files the connection under this group in the connection list.",
+      "host": "Host",
+      "name": "Name",
+      "noColor": "No color",
+      "noGroup": "None",
+      "noKeychain": "This system has no secure password storage, so passwords are kept only until Orca quits.",
+      "optional": "Optional",
+      "password": "Password",
+      "passwordSaved": "Saved — type to replace",
+      "pickGroup": "Existing groups",
+      "port": "Port",
+      "savePassword": "Save password",
+      "sshAdd": "Add SSH host…",
+      "sshEmpty": "No saved SSH hosts yet. Choose “Add SSH host…” to create one.",
+      "sshHint": "Host and port are as seen from the SSH host, e.g. localhost or a private address.",
+      "sshNone": "None — connect directly",
+      "sshRemoved": "Removed SSH host",
+      "sshTunnel": "SSH tunnel",
+      "ssl": "SSL mode",
+      "storeForever": "Save securely",
+      "storeNever": "Never",
+      "storeSession": "Until Orca quits",
+      "useColor": "Use color {{value0}}",
+      "user": "User",
+      "vpn": "VPN",
+      "vpnEmpty": "No VPN profiles yet. Add one in Settings → SSH.",
+      "vpnHint": "Host and port are as seen from inside the VPN. The rest of this computer stays off it.",
+      "vpnRemoved": "Removed VPN profile",
+      "vpnViaSsh": "With an SSH tunnel, this sets the SSH host’s own VPN, used everywhere Orca connects to that host."
+    },
+    "console": {
+      "cancel": "Cancel running statement",
+      "chooseDatabase": "Choose database",
+      "chooseSchema": "Choose schema",
+      "database": "Database",
+      "editorLabel": "SQL console",
+      "editorLabelFor": "{{value0}} console",
+      "errorMarker": "The server reported an error here",
+      "formatFailed": "Some SQL was left unformatted",
+      "reformat": "Reformat SQL",
+      "resizeResults": "Resize results",
+      "run": "Run",
+      "runAll": "Run All Statements",
+      "runStatement": "Run Statement",
+      "runStatementHint": "Run statement at caret",
+      "schema": "Schema",
+      "title": "Console"
+    },
+    "ddl": {
+      "close": "Close",
+      "copied": "DDL copied",
+      "copy": "Copy",
+      "description": "The statements that create this object.",
+      "editorLabel": "DDL",
+      "loading": "Reading the definition…",
+      "title": "DDL of {{value0}}"
+    },
+    "deleteDialog": {
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "description": "This removes the connection, its saved password and its consoles from Orca. The database itself is not touched.",
+      "title": "Delete {{value0}}?"
+    },
+    "dump": {
+      "builtin": "Orca (built-in)",
+      "cancel": "Cancel",
+      "chooseFolder": "Choose Folder…",
+      "contents": "Contents",
+      "dataOnly": "Data only",
+      "description": "Reads {{value0}} and writes SQL statements that recreate it.",
+      "disableForeignKeys": "Disable foreign key checks",
+      "disableForeignKeysHint": "Lets the file load in any table order without foreign key errors.",
+      "dropExisting": "Drop existing objects first",
+      "dropExistingHint": "Adds DROP … IF EXISTS before each CREATE, for loading over an earlier copy.",
+      "exportDescription": "Reads {{value0}} and writes its rows as SQL INSERT statements.",
+      "exportTitle": "Export Data",
+      "filePerTable": "One file per table",
+      "filter": "Filter by name",
+      "layout": "Files",
+      "loading": "Loading objects…",
+      "mysqldumpForeignKeys": "mysqldump always switches foreign key checks off in its file.",
+      "mysqldumpRows": "mysqldump groups rows by size; 1 writes one row per INSERT.",
+      "noMatch": "No objects match.",
+      "notConnected": "Connect to list objects.",
+      "objects": "Objects",
+      "pgDumpDisableTriggers": "Adds pg_dump’s --disable-triggers; loading the file then takes a superuser.",
+      "pgDumpForeignKeys": "pg_dump always adds foreign keys after the rows.",
+      "rowsPerInsert": "Rows per INSERT",
+      "saveAs": "Save As…",
+      "selectAll": "Select All",
+      "selectNone": "Select None",
+      "selectedCount": "Selected: {{value0}} of {{value1}}",
+      "singleFile": "One file",
+      "structureAndData": "Structure and data",
+      "structureOnly": "Structure only",
+      "title": "Dump to SQL",
+      "tool": "Tool",
+      "toolMissing": "{{value0}} (not found)",
+      "toolMissingHint": "Install {{value0}} to use it. Orca looks for it on PATH and in the usual install folders."
+    },
+    "explorer": {
+      "connect": "Connect",
+      "connections": "Connections",
+      "copyName": "Copy Name",
+      "copyQualifiedName": "Copy Qualified Name",
+      "deleteConnection": "Delete Connection…",
+      "disconnect": "Disconnect",
+      "dumpToSql": "Dump to SQL…",
+      "editConnection": "Edit Connection…",
+      "empty": "No objects",
+      "exportData": "Export Data…",
+      "foreignKey": "Foreign key",
+      "indexes": "Indexes",
+      "keys": "Keys",
+      "label": "Database objects",
+      "loading": "Loading…",
+      "newConnection": "New Connection…",
+      "newConsole": "New Console",
+      "noConnections": "No connections yet.",
+      "notNull": "not null",
+      "openData": "Open Data",
+      "primaryKey": "Primary key",
+      "properties": "Properties…",
+      "refresh": "Refresh",
+      "routines": "Routines",
+      "showDdl": "Show DDL",
+      "unique": "unique",
+      "uniqueKey": "Unique key",
+      "viaSsh": "via {{value0}}",
+      "viaVpn": "via VPN {{value0}}"
+    },
+    "grid": {
+      "copy": "Copy",
+      "copyAs": "Copy As",
+      "copyFailed": "Copy failed",
+      "copyWithHeaders": "Copy with Headers",
+      "exportAs": "{{value0}}…",
+      "exportFailed": "Export failed",
+      "exportLoaded": "Export Loaded Rows",
+      "exported": "Exported {{value0}} rows",
+      "formatCsv": "CSV",
+      "formatJson": "JSON",
+      "formatSql": "SQL INSERT",
+      "formatTsv": "TSV",
+      "null": "NULL",
+      "readingValues": "Reading whole values…",
+      "resizeColumn": "Resize column {{value0}}",
+      "selectAll": "Select all",
+      "showValue": "Show Value",
+      "tooLargeToCopy": "The copy would pass the clipboard’s {{value0}} MB limit. Select less, or export to a file.",
+      "tooLargeToExport": "The export would pass {{value0}} characters. Export fewer rows or columns.",
+      "truncated": "Showing the first {{value0}} of {{value1}} characters",
+      "valuesGone": "Orca no longer holds the whole text of {{value0}} values longer than {{value1}} characters (it keeps a limited amount, newest results first), so nothing was written. Run the query again, then try again."
+    },
+    "groups": {
+      "cancel": "Cancel",
+      "create": "Create",
+      "moveTo": "Move to Group",
+      "name": "Group name",
+      "newDescription": "Groups organize the connection list. An empty group disappears.",
+      "newGroup": "New Group…",
+      "newTitle": "New Group",
+      "removeFromGroup": "Remove from Group",
+      "rename": "Rename",
+      "renameDescription": "Renaming to an existing group’s name merges the two.",
+      "renameGroup": "Rename Group…",
+      "renameTitle": "Rename Group",
+      "saveFailed": "Couldn’t change the connection’s group",
+      "ungroup": "Ungroup"
+    },
+    "history": {
+      "cancelClear": "Cancel",
+      "cancelled": "Cancelled",
+      "clear": "Clear",
+      "clearFailed": "Couldn’t clear query history",
+      "clearHistory": "Clear History…",
+      "confirmClear": "Clear {{value0}} statements?",
+      "confirmClearOne": "Clear 1 statement?",
+      "count": "{{value0}} statements",
+      "countOne": "1 statement",
+      "empty": "Statements you run in consoles appear here.",
+      "failed": "Failed",
+      "noMatches": "No statements match your search.",
+      "search": "Search query history",
+      "title": "Query History"
+    },
+    "jobs": {
+      "button": "Jobs",
+      "cancel": "Cancel",
+      "cancelling": "Cancelling…",
+      "dismiss": "Dismiss",
+      "dumpCancelled": "Dump cancelled; nothing was saved",
+      "dumpCancelledDetail": "Cancelled; its files were removed.",
+      "dumpDone": "Dump saved",
+      "dumpFailed": "The dump failed",
+      "dumpFinished": "Tables: {{value0}} · Rows: {{value1}} · {{value2}} · {{value3}} s",
+      "dumpFinishedNoRows": "Tables: {{value0}} · {{value1}} · {{value2}} s",
+      "dumpOf": "Dump of {{value0}}",
+      "dumpRunning": "Tables: {{value0}} of {{value1}} · Rows: {{value2}} · {{value3}}",
+      "dumpRunningNoRows": "Tables: {{value0}} of {{value1}} · {{value2}}",
+      "exportOf": "Export of {{value0}}",
+      "list": "Background jobs",
+      "notes": "Notes",
+      "progress": "Progress",
+      "runningCount": "Jobs ({{value0}} running)",
+      "showInFolder": "Show in Folder",
+      "starting": "Starting…",
+      "withTool": "{{value0}} with {{value1}}"
+    },
+    "nav": {
+      "label": "Database"
+    },
+    "output": {
+      "cancelled": "Cancelled",
+      "command": "{{value0}} completed in {{value1}} ms",
+      "commandRows": "{{value0}}: {{value1}} rows affected in {{value2}} ms",
+      "completed": "Completed in {{value0}} ms",
+      "empty": "Run a statement to see its results here.",
+      "oneRow": "1 row retrieved in {{value0}} ms",
+      "rows": "{{value0}} rows retrieved in {{value1}} ms",
+      "rowsAffected": "{{value0}} rows affected in {{value1}} ms"
+    },
+    "page": {
+      "back": "Back",
+      "desktopOnly": "Databases are available in the desktop app only.",
+      "emptyNoConnections": "Add a database connection to browse its schema and run SQL.",
+      "emptyWithConnections": "Open a console to run SQL. Right-click a connection for more actions.",
+      "newConnection": "New Connection",
+      "openConsole": "Open Console for {{value0}}",
+      "readOnly": "Read-only",
+      "readOnlyHint": "Orca only reads your databases: statements that would change them are not run.",
+      "resizeExplorer": "Resize database explorer",
+      "title": "Database"
+    },
+    "passwordDialog": {
+      "cancel": "Cancel",
+      "connect": "Connect",
+      "title": "Password for {{value0}}"
+    },
+    "properties": {
+      "accessMethod": "Access method",
+      "allowConnections": "Allows connections",
+      "applicationId": "Application ID",
+      "autoIncrement": "Next auto-increment value",
+      "autoVacuum": "Auto-vacuum",
+      "averageDocumentSize": "Average document size",
+      "bytes": "{{value0}} bytes",
+      "capped": "Capped",
+      "characterSet": "Character set",
+      "checkOption": "Check option",
+      "close": "Close",
+      "collation": "Collation",
+      "collectionCount": "Collections",
+      "columnCount": "Columns",
+      "columnDefault": "Default",
+      "columnName": "Name",
+      "columnNullable": "Nullable",
+      "columnType": "Type",
+      "columns": "Columns",
+      "comment": "Comment",
+      "compatibilityLevel": "Compatibility level",
+      "connectionLimit": "Connection limit",
+      "containment": "Containment",
+      "copied": "Properties copied",
+      "copy": "Copy",
+      "copyFailed": "Copy failed",
+      "createOptions": "Create options",
+      "created": "Created",
+      "ctype": "Character classification",
+      "dataFree": "Free space",
+      "dataSize": "Data size",
+      "dataUpdated": "Data changed",
+      "defaultEngine": "Default engine",
+      "definer": "Definer",
+      "description": "Settings as the server reports them.",
+      "documentCount": "Documents",
+      "durability": "Durability",
+      "edition": "Edition",
+      "encoding": "Encoding",
+      "encryption": "Encryption",
+      "engine": "Engine",
+      "expiringKeys": "Keys with a TTL",
+      "file": "File",
+      "filegroup": "Filegroup",
+      "freePages": "Free pages",
+      "indexCount": "Indexes",
+      "indexSize": "Index size",
+      "isTemplate": "Template",
+      "journalMode": "Journal mode",
+      "keyCount": "Keys",
+      "length": "Length",
+      "loading": "Reading the properties…",
+      "locale": "Locale",
+      "localeProvider": "Locale provider",
+      "lockEscalation": "Lock escalation",
+      "memoryOptimized": "Memory-optimized",
+      "mode": "Mode",
+      "modified": "Definition changed",
+      "no": "No",
+      "options": "Options",
+      "owner": "Owner",
+      "pageCount": "Pages",
+      "pageSize": "Page size",
+      "partitionKey": "Partition key",
+      "partitionOf": "Partition of",
+      "persistence": "Persistence",
+      "pipeline": "Pipeline",
+      "populated": "Populated",
+      "readCommittedSnapshot": "Read committed snapshot",
+      "readOnly": "Read-only",
+      "recoveryModel": "Recovery model",
+      "rowFormat": "Row format",
+      "rowSecurity": "Row-level security",
+      "rowsEstimate": "Rows (estimated)",
+      "schemaBound": "Schema-bound",
+      "sectionCollection": "Collection",
+      "sectionDatabase": "Database",
+      "sectionKey": "Key",
+      "sectionSchema": "Schema",
+      "sectionServer": "Server",
+      "sectionTable": "Table",
+      "sectionView": "View",
+      "securityType": "Security",
+      "size": "Size",
+      "snapshotIsolation": "Snapshot isolation",
+      "state": "State",
+      "strict": "STRICT",
+      "tableCount": "Tables",
+      "tablespace": "Tablespace",
+      "temporalType": "Temporal type",
+      "timeZone": "Time zone",
+      "title": "Properties of {{value0}}",
+      "ttl": "Time to live",
+      "type": "Type",
+      "updatable": "Updatable",
+      "uptime": "Uptime",
+      "usedMemory": "Memory used",
+      "userVersion": "User version",
+      "validator": "Validator",
+      "version": "Version",
+      "viewOn": "View on",
+      "withoutRowid": "WITHOUT ROWID",
+      "yes": "Yes"
+    },
+    "results": {
+      "capped": "Showing the first {{value0}} rows. Add a LIMIT or filter to see the rest.",
+      "duration": "{{value0}} ms",
+      "loadingMore": "Loading more…",
+      "oneRow": "1 row",
+      "output": "Output",
+      "rowCount": "{{value0}} rows",
+      "tab": "Result {{value0}}"
+    },
+    "session": {
+      "connected": "Connected",
+      "connecting": "Connecting…",
+      "disconnected": "Not connected",
+      "error": "Connection failed"
+    },
+    "table": {
+      "countMissing": "The count query returned no rows.",
+      "countRows": "Count rows",
+      "counting": "Counting…",
+      "filterPlaceholder": "e.g. { age: { $gt: 30 } }",
+      "orderByPlaceholder": "e.g. created_at desc",
+      "refresh": "Refresh",
+      "sortPlaceholder": "e.g. { createdAt: -1 }",
+      "totalRows": "{{value0}} total",
+      "wherePlaceholder": "e.g. id > 100"
+    },
+    "tabs": {
+      "close": "Close tab"
+    },
+    "viewer": {
+      "copy": "Copy value",
+      "empty": "Select a cell to see its value.",
+      "resize": "Resize value viewer",
+      "title": "Value",
+      "toggle": "Value viewer"
+    }
+  },
+  "sshSavedPassphrases": {
+    "dialog": {
+      "remember": "Remember passphrase",
+      "rememberHint": "Encrypted with the OS keychain. You can forget it in SSH settings.",
+      "wrongPassphrase": "That passphrase doesn't unlock this key.",
+      "notSaved": "The passphrase couldn't be saved, so Orca will ask for it next time."
+    },
+    "settings": {
+      "title": "Saved key passphrases",
+      "description": "Orca unlocks these SSH keys without asking. The passphrases are encrypted with the OS keychain.",
+      "forget": "Forget",
+      "forgetFailed": "Couldn't forget the passphrase",
+      "loadFailed": "Couldn't load saved passphrases"
+    }
+  },
+  "changeMarkers": {
+    "show": "Show change markers",
+    "hide": "Hide change markers",
+    "gutterTooltip": "Click to show what changed",
+    "kind": {
+      "added": "Added",
+      "modified": "Modified",
+      "deleted": "Deleted"
+    },
+    "rollback": "Roll back change",
+    "copyOriginal": "Copy original lines",
+    "copied": "Copied",
+    "close": "Close",
+    "closePreview": "Close Change Preview",
+    "originalAriaLabel": "Lines before this change"
+  },
+  "gitBranchStatus": {
+    "noUpstream": "No upstream branch",
+    "aheadCount_one": "{{count}} commit to push",
+    "aheadCount_other": "{{count}} commits to push",
+    "behindCount_one": "{{count}} commit to pull",
+    "behindCount_other": "{{count}} commits to pull",
+    "upToDate": "Up to date with {{upstream}}",
+    "noChanges": "No uncommitted changes",
+    "changedFiles_one": "{{count}} file with uncommitted changes",
+    "changedFiles_other": "{{count}} files with uncommitted changes",
+    "changedFilesPartial": "More than {{count}} files with uncommitted changes",
+    "conflicts_one": "{{count}} file with conflicts",
+    "conflicts_other": "{{count}} files with conflicts",
+    "autoFetchOff": "Auto fetch is off",
+    "autoFetchEvery": "Auto fetch every {{minutes}} min",
+    "fetching": "Fetching…",
+    "autoFetchFailed": "Auto fetch failed {{when}}: {{error}}",
+    "autoFetchedAt": "last ran {{when}}",
+    "detached": "(detached HEAD)",
+    "upstream": "Tracking {{upstream}}",
+    "fetch": "Fetch",
+    "openSourceControl": "Source Control",
+    "openSettings": "Settings",
+    "ariaLabel": "Branch {{branch}}, {{ahead}} to push, {{behind}} to pull, {{changes}} changed files",
+    "settings": {
+      "title": "Branch Status & Auto Fetch",
+      "description": "Show the active workspace's branch, commits to push or pull, and uncommitted files in the status bar, and keep its remote branches current with a background fetch.",
+      "statusBar": "Show branch status in the status bar",
+      "statusBarDescription": "Click it for upstream details, a Fetch button and a link to Source Control.",
+      "autoFetch": "Fetch automatically",
+      "autoFetchDescription": "Runs git fetch for the active workspace's repository in the background, so behind counts stay current. Paused while the window is hidden. Failures show in the status-bar details instead of a notification.",
+      "interval": "Fetch interval",
+      "minutes": "{{minutes}} min",
+      "keywordStatusBar": "status bar",
+      "keywordAhead": "ahead",
+      "keywordBehind": "behind",
+      "keywordAutoFetch": "auto fetch",
+      "keywordGitFetch": "git fetch"
+    }
+  },
+  "gitCherryPick": {
+    "settings": {
+      "title": "Record Cherry-Pick Source",
+      "description": "When you cherry-pick from the Git Log or the Git Graph, add a \"(cherry picked from commit …)\" line naming the original commit to the message (git cherry-pick -x). Highlight commits already cherry-picked can then also recognize picks whose conflicts you resolved.",
+      "keywordCherryPick": "cherry-pick",
+      "keywordGitLog": "git log",
+      "keywordSource": "source commit"
+    }
+  },
+  "revisionCompare": {
+    "withBranchAction": "Git: Compare with Branch…",
+    "withRevisionAction": "Git: Compare with Revision…",
+    "notGit": "This file is not in a Git repository.",
+    "hostTooOld": "Update Orca on this host to list its branches.",
+    "fileHistory": "Commits that changed this file",
+    "recentCommits": "Recent commits",
+    "branchTitle": "Compare with Branch",
+    "revisionTitle": "Compare with Revision",
+    "description": "Show this file as a diff against another version.",
+    "searchBranches": "Search branches…",
+    "searchRevisions": "Search by message, hash or author…",
+    "loading": "Loading…",
+    "noMatches": "No matches.",
+    "binary": "Binary files cannot be compared.",
+    "banner": "Comparing with {{label}} ({{sha}})",
+    "close": "Close Comparison",
+    "loadingFile": "Loading {{label}}…"
+  },
+  "sshPage": {
+    "nav": {
+      "ssh": "SSH"
+    },
+    "page": {
+      "desktopOnly": "SSH sessions are available in the desktop app only.",
+      "pickHost": "Pick a host to open an SSH session."
+    },
+    "hostList": {
+      "search": "Search hosts",
+      "noMatches": "No hosts match your search.",
+      "loading": "Loading hosts…",
+      "loadFailed": "Couldn't load your SSH hosts.",
+      "retry": "Retry",
+      "empty": "No SSH hosts yet. Add them to ~/.ssh/config or in Settings → SSH.",
+      "hide": "Hide host list",
+      "show": "Show host list"
+    },
+    "groups": {
+      "newGroupButton": "New group",
+      "newGroup": "New Group…",
+      "newSubgroup": "New Subgroup…",
+      "newTitle": "New Group",
+      "newSubgroupTitle": "New Subgroup in “{{name}}”",
+      "renameGroup": "Rename Group…",
+      "renameTitle": "Rename Group",
+      "create": "Create",
+      "rename": "Rename",
+      "name": "Group name",
+      "nameTaken": "A group with this name is already here.",
+      "nameTooLong": "Use {{max}} characters or fewer.",
+      "moveTo": "Move to Group",
+      "moveToTop": "Move to Top Level",
+      "removeFromGroup": "Remove from Group",
+      "ungroup": "Ungroup",
+      "ungrouped": "Ungrouped",
+      "connectAll": "Connect All Side by Side"
+    },
+    "session": {
+      "unsafeTarget": "This host has characters Orca cannot pass to ssh safely. Rename it in ~/.ssh/config.",
+      "confirmTitle": "Connect to {{host}}?",
+      "confirmTarget": "Target: {{endpoint}}",
+      "confirmNote": "Opens a new tab running your login shell and types this command into it, as if you typed it.",
+      "connect": "Connect",
+      "confirmVpn": "Through VPN: {{name}} (already connected)",
+      "confirmNoteExistingTab": "Starts your login shell in this tab and types this command into it, as if you typed it.",
+      "notStarted": "This tab has no terminal running.",
+      "connectTo": "Connect to {{host}}",
+      "ended": "SSH connection ended.",
+      "endedDetail": "This tab is now a local shell, not {{host}}.",
+      "reconnect": "Reconnect",
+      "reconnectBusy": "Something still seems to be running in this tab. Finish it first.",
+      "confirmNoteReconnect": "Types this command into this tab’s local shell, as if you typed it. Anything already typed at the prompt is cleared first.",
+      "reconnectUnknown": "Orca can’t tell what is running in this tab, so it typed nothing.",
+      "reconnectFailed": "Couldn’t type into this tab."
+    },
+    "picker": {
+      "title": "Open an SSH session",
+      "description": "Pick the host to connect to.",
+      "openTabs": "Open tabs"
+    },
+    "layout": {
+      "label": "Tab layout",
+      "terminal": "Terminal",
+      "split": "Split",
+      "files": "Files",
+      "resizeFiles": "Resize the files area"
+    },
+    "hostRow": {
+      "openTerminal": "Open a terminal tab",
+      "openFiles": "Open a files tab"
+    },
+    "sidePanel": {
+      "hosts": "Hosts",
+      "commands": "Commands"
+    },
+    "grid": {
+      "tooMany": "A grid holds {{max}} panes, so only {{count}} were added.",
+      "confirmTitle": "Connect to {{count}} hosts?",
+      "confirmNote": "Each host gets its own tab running your login shell, with its command typed in as if you typed it. Any login prompt appears in that host’s pane.",
+      "full": "A grid holds {{max}} panes. Remove one first.",
+      "ended": "Local shell",
+      "remove": "Remove from grid. The connection stays open.",
+      "start": "Show side by side",
+      "return": "Back to the grid",
+      "add": "Add a connection",
+      "end": "End the grid. Tabs and connections stay open.",
+      "outside": "This tab isn’t in the grid.",
+      "addCurrent": "Add to grid",
+      "addSelected": "Add {{count}} to grid",
+      "openSelected": "Open {{count}} side by side",
+      "clearSelection": "Clear selection",
+      "pickerTitle": "Show side by side",
+      "pickerDescription": "Pick an open tab, which needs no new connection, or a host.",
+      "unsafeTarget": "“{{host}}” has characters Orca cannot pass to ssh safely, so nothing was opened. Rename it in ~/.ssh/config.",
+      "notConnected": "Nothing was opened, because “{{host}}” couldn’t be prepared."
+    },
+    "sync": {
+      "multilinePaste": "Pasted lines only went to this pane, since each line would press Enter on every host. Use a saved command instead.",
+      "stoppedTooFew": "Synced input ended: fewer than two hosts left.",
+      "joinTitle": "Add this host to synced input?",
+      "startTitle": "Send input to several hosts?",
+      "description": "What you type goes to every host ticked here at once. Each key is checked first, and a host goes without it if ssh isn’t in front.",
+      "hostNotConnected": "Not connected",
+      "hostManual": "ssh was started by hand, so this may be another host",
+      "modeKeystroke": "Every key as you type. History and Tab can leave each host with a different line, and Enter runs what each one shows.",
+      "modeLine": "A whole line at a time, from a box under the terminals. For one-off commands on production.",
+      "cancel": "Cancel",
+      "joinConfirm": "Add host",
+      "startConfirm": "Send to {{count}} hosts",
+      "lineLabel": "Line to send to every host",
+      "barTitle": "Input goes to {{count}} hosts: {{hosts}}",
+      "modeLabel": "How input is sent",
+      "modeKeystrokeShort": "Every key",
+      "modeLineShort": "Whole line",
+      "stop": "Stop",
+      "skipNotOnScreen": "Not on screen",
+      "skipNotJoined": "Not in sync",
+      "skipExcluded": "Excluded",
+      "skipSplit": "Paused: tab is split",
+      "skipNotSsh": "Paused: no ssh running",
+      "skipManual": "Paused: may be another host",
+      "skipFullScreen": "Paused: screen differs",
+      "skipPassword": "Paused: answer this prompt here",
+      "statusSending": "Gets input",
+      "joinButton": "Add to synced input",
+      "include": "Include in synced input",
+      "exclude": "Exclude from synced input",
+      "unsupported": "Synced input isn’t available on Windows, where Orca can’t confirm ssh is running.",
+      "stopButton": "Stop synced input",
+      "startButton": "Send input to several hosts",
+      "paused": "This tab isn’t in the grid. Synced input is paused, and what you type stays here.",
+      "skipOutOfStep": "Stopped: press Ctrl+C here to rejoin",
+      "skipWaiting": "Stopped: other panes are mid-line",
+      "skipSourcePaused": "Paused: the pane in use isn’t sending",
+      "skipWriteFailed": "Couldn’t type into this host",
+      "linePasteRefused": "This box sends one line. Use a saved command for several.",
+      "noteJoining": "It starts taking input once you press Ctrl+C in its pane, which also clears anything on its line.",
+      "noteExistingText": "Text already on a host’s line becomes part of what runs. Each host’s current line is shown below.",
+      "noteStopped": "A host that misses a key stops taking input, Ctrl+C included, so it never runs a line with part missing. Press Ctrl+C in its pane to bring it back.",
+      "notePrompts": "Password prompts are recognised by their wording, so an unusual one can still get your typing.",
+      "noteOnward": "If you connected onward from a host, or ssh was restarted by hand, Orca may not be able to tell, and the keys follow you there.",
+      "noteMouse": "Mouse actions stay in their own pane."
+    },
+    "link": {
+      "copiedForWindows": "Copied the path, since this host runs Windows and its shell may quote differently.",
+      "controlCharacter": "This name contains control characters, so Orca won’t type it into the terminal.",
+      "copiedInDoubt": "Copied the path, since Orca can’t confirm this terminal is on this host."
+    },
+    "follow": {
+      "copied": "Copied.",
+      "setupTitle": "This host hasn’t said which folder it is in",
+      "setupDescription": "The files can follow the terminal once the host’s shell reports its folder, which takes one line in its startup file. Orca won’t change anything on the server. After adding it, log in again.",
+      "copy": "Copy",
+      "stop": "Stop following the terminal’s folder",
+      "start": "Follow the terminal’s folder"
+    }
+  },
+  "sftpPage": {
+    "pane": {
+      "path": "Path",
+      "up": "Parent folder",
+      "refresh": "Refresh",
+      "connecting": "Connecting…",
+      "retry": "Retry",
+      "empty": "This folder is empty."
+    },
+    "summary": {
+      "items": "Items: {{total}}",
+      "selected": "Selected: {{selected}} of {{total}}",
+      "selectedSize": "Selected: {{selected}} of {{total}} · {{size}}",
+      "selectedSizeWithoutFolders": "Selected: {{selected}} of {{total}} · {{size}} (excluding folders)"
+    },
+    "column": {
+      "menu": "Show columns",
+      "name": "Name",
+      "size": "Size",
+      "created": "Created",
+      "modified": "Modified",
+      "type": "Type",
+      "owner": "Owner",
+      "resize": "Resize {{column}}"
+    },
+    "type": {
+      "folder": "Folder",
+      "link": "Link",
+      "other": "Special file",
+      "file": "File",
+      "fileWithExtension": "{{ext}} file"
+    },
+    "delete": {
+      "title": "Delete from {{host}}?",
+      "confirm": "Delete"
+    },
+    "conflict": {
+      "more": " (+{{count}} more)"
+    },
+    "transfers": {
+      "preparing": "Preparing…",
+      "done": "Done",
+      "cancelled": "Cancelled",
+      "failed": "Failed",
+      "cancel": "Cancel transfer",
+      "title": "Transfers",
+      "clear": "Clear finished",
+      "runningCount": "{{count}} running"
+    },
+    "transfer": {
+      "labelMany": "{{name}} and {{count}} more"
+    },
+    "remote": {
+      "newFolder": "New folder",
+      "create": "Create",
+      "rename": "Rename",
+      "download": "Download",
+      "dropHint": "Empty folder. Drop files here to upload.",
+      "delete": "Delete",
+      "move": "Move",
+      "moveTo": "Move to…",
+      "cdHere": "Type cd to this folder in the terminal"
+    },
+    "local": {
+      "upload": "Upload",
+      "title": "Local",
+      "setDefaultFolder": "Set as default local folder for all hosts",
+      "clearDefaultFolder": "Remove as default local folder"
+    },
+    "nameDialog": {
+      "label": "Name",
+      "cancel": "Cancel"
+    },
+    "confirm": {
+      "host": "Host: {{label}} ({{endpoint}})",
+      "uploadTitle": "Upload to {{host}}?",
+      "downloadTitle": "Download from {{host}}?",
+      "mkdirTitle": "Create a folder on {{host}}?",
+      "renameTitle": "Rename on {{host}}?",
+      "transferSummary": "Files: {{files}} · Folders: {{folders}} · Size: {{size}}",
+      "removeSummary": "Files and links: {{files}} · Folders: {{folders}}",
+      "removeWarning": "Deleted permanently. This cannot be undone.",
+      "renameConflict": "“{{name}}” already exists in this folder.",
+      "replaceWarning": "Already in the destination — files are replaced, folders merged: {{names}}",
+      "legend": "Written as OpenSSH sftp batch commands. A leading “-” keeps a folder that already exists.",
+      "partialNote": "Each file is written to a hidden temporary file beside it first and renamed when complete, so a failed download never damages an existing file.",
+      "nothingToDo": "Nothing to transfer: no regular files or folders were selected.",
+      "moveTitle": "Move on {{host}}?"
+    },
+    "tabs": {
+      "missingHost": "“{{name}}” is no longer in your SSH hosts. Close this tab."
+    },
+    "move": {
+      "titleOne": "Move “{{name}}” to…",
+      "titleMany": "Move {{count}} items to…",
+      "destination": "Destination folder",
+      "conflict": "Already in the destination folder: {{names}}. Rename or delete those first.",
+      "nothingToDo": "Already in that folder.",
+      "intoItself": "A folder cannot be moved into itself."
+    },
+    "favorites": {
+      "menu": "Favorite folders",
+      "addCurrent": "Add “{{name}}” to favorites",
+      "removeCurrent": "Remove “{{name}}” from favorites",
+      "empty": "No favorite folders yet",
+      "removeMenu": "Remove a favorite",
+      "addCurrentHost": "Add “{{name}}” to favorites for {{host}}",
+      "removeCurrentHost": "Remove “{{name}}” from favorites for {{host}}",
+      "addCurrentShared": "Add “{{name}}” to favorites for all connections",
+      "removeCurrentShared": "Remove “{{name}}” from favorites for all connections",
+      "hostList": "{{host}} only",
+      "sharedList": "All connections"
+    },
+    "connection": {
+      "connected": "Connected",
+      "connecting": "Connecting…",
+      "disconnected": "Disconnected",
+      "failed": "Not connected",
+      "disconnect": "Disconnect",
+      "reconnect": "Reconnect",
+      "busy": "Finish or cancel this host’s transfers to disconnect."
+    }
+  },
+  "commandConfirm": {
+    "cancel": "Cancel",
+    "copied": "Copied {{count}} lines",
+    "copy": "Copy all",
+    "count": "{{count}} commands, run top to bottom",
+    "listLabel": "Commands",
+    "truncated": "Showing the first {{shown}} of {{total}}. Use “Copy all” to review every line."
+  },
+  "sshVpn": {
+    "status": {
+      "ready": "Connected",
+      "starting": "Connecting…",
+      "stopping": "Disconnecting…",
+      "error": "Failed",
+      "stopped": "Not connected"
+    },
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Office VPN",
+      "ovpnPath": "OpenVPN profile (.ovpn)",
+      "browse": "Choose…",
+      "ovpnHelp": "Orca reads the file each time it connects and never copies it. Profiles that need one-time codes (MFA) are not supported yet.",
+      "idle": "Disconnect when idle (minutes)",
+      "idleHelp": "Counted from when the last connection through this VPN closes. 0 keeps it connected until Orca quits.",
+      "cancel": "Cancel",
+      "checking": "Checking…",
+      "save": "Save",
+      "pathPlaceholder": "/path/to/office.ovpn",
+      "kind": "How this VPN connects",
+      "kindOvpn": "OpenVPN profile (.ovpn)",
+      "kindContainer": "Container I already run",
+      "container": "Running VPN container",
+      "containerLoading": "Looking for containers…",
+      "containerPlaceholder": "Choose a container",
+      "containerRefresh": "Refresh",
+      "containerNone": "No running containers. Start your VPN container, then Refresh.",
+      "containerHelp": "Orca never starts, stops or removes this container. It needs a \"tunnel\" user whose traffic its firewall lets out only through the VPN; Orca checks that before every connection.",
+      "containerCommand": "Each connection runs:"
+    },
+    "row": {
+      "idleNever": "Stays connected until Orca quits",
+      "idleMinutes": "Disconnects after {{minutes}} min idle",
+      "hosts": "{{count}} hosts",
+      "disconnect": "Disconnect",
+      "connect": "Connect",
+      "edit": "Edit",
+      "cancelDelete": "Keep",
+      "confirmDelete": "Delete",
+      "delete": "Delete…",
+      "deleteNote": "Hosts using this VPN go back to connecting directly.",
+      "hideLog": "Hide OpenVPN log",
+      "showLog": "Show OpenVPN log",
+      "container": "Container: {{name}}",
+      "borrowed": "Started and stopped outside Orca",
+      "check": "Check"
+    },
+    "panel": {
+      "add": "Add VPN profile",
+      "empty": "No VPN profiles yet. Add an .ovpn file, then right-click a host to route it through the VPN."
+    },
+    "dialog": {
+      "title": "VPN for SSH hosts",
+      "description": "Hosts you assign connect through an OpenVPN profile running in Docker, so the rest of this computer stays off the VPN."
+    },
+    "menu": {
+      "label": "Connect through",
+      "direct": "Direct connection (no VPN)",
+      "profile": "VPN: {{name}}",
+      "manage": "Manage VPN profiles…"
+    },
+    "confirm": {
+      "forHost": "Connecting to {{host}} needs this VPN.",
+      "manual": "You asked to connect this VPN.",
+      "isolated": "It runs in a Docker container; the rest of this computer stays off the VPN.",
+      "title": "Start VPN \"{{name}}\"?",
+      "tunnelNote": "Each SSH connection then runs `docker exec -i <container> nc <host> <port>` to reach the host through the VPN.",
+      "start": "Start VPN",
+      "useTitle": "Connect through VPN \"{{name}}\"?",
+      "profile": "VPN",
+      "switchNote": "From now on {{host}} connects through this VPN.",
+      "loading": "Checking what this VPN needs…",
+      "alreadyUp": "This VPN is already connected; nothing needs to run.",
+      "borrowedNote": "This VPN runs in the container {{name}}, which is started and stopped outside Orca. Orca only checks it and connects through it.",
+      "connect": "Connect"
+    },
+    "button": "VPN",
+    "login": {
+      "username": "VPN username",
+      "password": "VPN password",
+      "passwordSaved": "Saved — type to replace",
+      "passwordAsk": "Leave empty to be asked",
+      "storage": "Keep the password",
+      "storageForever": "In the system keychain",
+      "storageSession": "Until Orca quits",
+      "storageNever": "Ask every time",
+      "noKeychain": "This system has no secure password storage, so passwords are kept only until Orca quits."
+    },
+    "prompt": {
+      "title": "Log in to VPN \"{{name}}\"",
+      "forHost": "Connecting to {{host}} needs this VPN.",
+      "manual": "This VPN asks for a username and password.",
+      "cancel": "Cancel",
+      "connect": "Connect"
+    },
+    "hostForm": {
+      "label": "VPN",
+      "noProfiles": "Add a VPN profile in the VPN section below.",
+      "help": "Connect this host through an OpenVPN profile; the rest of this computer stays off the VPN.",
+      "addFirst": "Save the host first, then choose its VPN here or by right-clicking it on the SSH page."
+    },
+    "search": {
+      "title": "VPN for SSH hosts",
+      "description": "Route chosen SSH hosts through an OpenVPN profile.",
+      "vpn": "vpn",
+      "openvpn": "openvpn",
+      "ovpn": "ovpn"
+    }
+  },
+  "sftpSettings": {
+    "defaultLocalFolder": {
+      "label": "SFTP default local folder",
+      "description": "Where the local pane opens for hosts that have not been browsed yet. Each host reopens the local folder it showed last.",
+      "home": "Home folder",
+      "choose": "Choose default local folder",
+      "clear": "Use the home folder"
+    },
+    "search": {
+      "description": "Choose where the SFTP local pane opens.",
+      "sftp": "sftp",
+      "local": "local",
+      "folder": "folder",
+      "transfer": "transfer"
+    }
+  },
+  "agentTabClear": {
+    "button": "Clear conversation",
+    "busy": "Wait for the agent to finish before clearing",
+    "ariaLabel": "Clear conversation in {{title}}",
+    "confirmTitle": "Clear this conversation?",
+    "confirmDescription": "Sends /clear to {{agent}} in “{{title}}”. The agent starts over without the current conversation’s context.",
+    "confirm": "Clear",
+    "noTerminal": "This tab has no running agent to clear.",
+    "changed": "The agent in this tab changed while you were confirming, so nothing was cleared."
+  },
+  "codeNavigation": {
+    "downloading": "Downloading the {{language}} language server…",
+    "starting": "Loading the {{language}} project for code navigation…",
+    "failed": "{{language}} code navigation is unavailable: {{message}}",
+    "nuxtTypesMissing": "This Nuxt project has no generated types yet, so auto-imports cannot be followed. Run `nuxi prepare` in {{project}}."
+  },
+  "forkUpdateChangelog": {
+    "title": "Orca updated to {{value0}}",
+    "description": "Changes since {{value0}}",
+    "descriptionReady": "Changes since {{value0}}, summarized by {{value1}}",
+    "generating": "Summarizing the changes with AI…",
+    "failed": "Could not summarize the changes.",
+    "retry": "Try again",
+    "releaseNotes": "Upstream release notes ({{value0}})",
+    "forkCommits": "Fork commits ({{value0}})",
+    "regenerate": "Summarize again",
+    "done": "Got it",
+    "menuItem": "What's new in {{value0}}"
+  },
+  "monday": {
+    "account": {
+      "disconnect": "Disconnect",
+      "menu": "monday account",
+      "open": "Open monday",
+      "sessionOnly": "No system keychain: the token is kept only until Orca quits."
+    },
+    "action": {
+      "reconnect": "Connect again",
+      "refresh": "Refresh from monday",
+      "retry": "Retry"
+    },
+    "agent": {
+      "trigger": "Hand to AI",
+      "inWorkspace": "New agent in a workspace",
+      "noWorkspaces": "No workspaces yet",
+      "detecting": "Finding agents…",
+      "noAgents": "No agents on this host",
+      "newWorkspace": "New workspace in a project",
+      "copy": "Copy the task for an agent",
+      "copied": "Copied the task for an agent",
+      "copyFailed": "Could not copy the task",
+      "workspaceUnavailable": "Could not open that workspace",
+      "launchFailed": "Could not start the agent",
+      "composerFallback": "This project needs a few choices first. The task is copied: paste it to the agent once the workspace opens.",
+      "prompt": {
+        "intro": "Please work on this monday task:",
+        "task": "Task",
+        "board": "Board",
+        "link": "monday link",
+        "subitems": "Subitems",
+        "updates": "Updates (newest first)",
+        "truncated": "[Too long, the rest is left out. The monday link above has everything.]"
+      }
+    },
+    "boards": {
+      "choose": "Choose boards",
+      "count": "{{value0}} board(s)",
+      "empty": "No boards match.",
+      "limit": "{{value0}} of {{value1}} selected",
+      "loading": "Loading boards…",
+      "search": "Search boards…"
+    },
+    "browser": {
+      "close": "Close browser",
+      "openExternal": "Open in system browser",
+      "openInWindow": "Open in separate window",
+      "openInWindowFailed": "Could not open a separate window",
+      "resize": "Resize browser"
+    },
+    "connect": {
+      "description": "See timelines and due dates together, open any item without leaving the calendar, and change its status.",
+      "docs": "About monday API tokens",
+      "storage": "The token stays on this computer and is only sent to monday.",
+      "submit": "Connect",
+      "title": "Connect monday",
+      "tokenHelp": "In monday, open your avatar menu → Developers → My access tokens, then copy the token.",
+      "tokenLabel": "Personal API token"
+    },
+    "detail": {
+      "close": "Close",
+      "days": "{{value0}} day(s)",
+      "description": "Description",
+      "due": "Due date",
+      "imageLink": "[Image]",
+      "loading": "Loading updates…",
+      "noUpdates": "No updates yet.",
+      "none": "None",
+      "openInMonday": "Open in monday",
+      "otherColumns": "Other columns",
+      "people": "People",
+      "priority": "Priority",
+      "replies": "Replies ({{value0}})",
+      "status": "Status",
+      "subitems": "Subitems ({{value0}})",
+      "timeline": "Timeline",
+      "updates": "Updates ({{value0}})",
+      "attachments": "Attachments",
+      "image": "Image"
+    },
+    "empty": {
+      "noBoards": "Choose the monday boards whose schedule you want to see."
+    },
+    "error": {
+      "api": "monday returned an error: {{value0}}",
+      "dailyLimit": "Today's monday API limit is used up. Everyone in your monday account shares it; it resets at midnight UTC.",
+      "network": "Could not reach monday. Check your network and try again.",
+      "notConnected": "monday is not connected.",
+      "rateLimited": "monday is limiting requests right now. Try again in a minute.",
+      "unauthorized": "monday rejected the token. Connect again with a new personal API token."
+    },
+    "filter": {
+      "hideDone": "Hide done",
+      "hideDoneHint": "Hide items whose status is marked done",
+      "statusAll": "All",
+      "statusEmpty": "No statuses on the shown boards.",
+      "statusNone": "No status",
+      "statusShowAll": "All statuses",
+      "statusTrigger": "Status: {{value0}}"
+    },
+    "hover": {
+      "due": "Due {{value0}}",
+      "span": "Timeline {{value0}} → {{value1}}"
+    },
+    "legend": {
+      "attention": "Overdue, or due before the timeline ends",
+      "due": "Due date",
+      "timeline": "Timeline"
+    },
+    "loading": {
+      "schedule": "Reading schedule from monday…"
+    },
+    "nav": {
+      "label": "monday",
+      "next": "Next month",
+      "previous": "Previous month",
+      "today": "Today"
+    },
+    "page": {
+      "desktopOnly": "monday is available in the desktop app only.",
+      "title": "monday"
+    },
+    "person": {
+      "everyone": "Everyone",
+      "includeUnassigned": "Also show items with no one assigned",
+      "loading": "Loading people…",
+      "search": "Search people…",
+      "tokenAccount": "token account",
+      "trigger": "Show: {{value0}}"
+    },
+    "status": {
+      "syncedAt": "Synced {{value0}}",
+      "items": "{{value0}} items with dates",
+      "truncated": "{{value0}}: only the first {{value1}} items are shown",
+      "undated": "{{value0}} without dates",
+      "change": "Change status",
+      "loading": "Loading statuses…",
+      "saveFailed": "Could not change the status"
+    },
+    "undated": {
+      "hide": "Hide items without dates",
+      "title": "No dates"
+    },
+    "view": {
+      "gantt": "Gantt",
+      "month": "Calendar"
+    },
+    "warning": {
+      "dueBeforeEnd": "Due {{value0}} day(s) before the timeline ends",
+      "overdue": "Overdue by {{value0}} day(s)"
+    }
+  },
+  "ngrok": {
+    "share": "Share publicly with ngrok",
+    "shareMenu": "Share Publicly with ngrok",
+    "shared": ":{{value0}} is public at {{value1}}",
+    "copied": "The link is on your clipboard.",
+    "shareFailed": "Could not share :{{value0}} with ngrok",
+    "stopSharing": "Stop sharing {{value0}}",
+    "stopSharingShort": "Stop Sharing",
+    "stopFailed": "Could not stop the ngrok endpoint",
+    "openPublic": "Open {{value0}}",
+    "copyPublic": "Copy Public URL",
+    "inspect": "Inspect requests",
+    "ownerOrca": "Orca",
+    "ownerExternal": "ngrok at {{value0}}",
+    "starting": "Starting ngrok…",
+    "stopAgent": "Stop Orca's ngrok and everything it shares",
+    "empty": "Nothing is shared. Use the share button on a port to get a public URL.",
+    "title": "ngrok",
+    "desktopOnly": "ngrok is only available in the desktop app",
+    "started": "{{value0}} is public at {{value1}}",
+    "startFailed": "Could not start {{value0}}",
+    "startConfigured": "Start {{value0}}",
+    "fromConfig": "ngrok.yml · {{value0}} · not running",
+    "shareConfigured": "Share at {{value0}} (ngrok.yml)"
+  },
+  "diffNavigation": {
+    "fileEnd": "Last change in this file. Press again to open the next file.",
+    "fileStart": "First change in this file. Press again to open the previous file.",
+    "lastFile": "This is the last changed file.",
+    "firstFile": "This is the first changed file."
+  },
+  "keybindings": {
+    "title": {
+      "databasePageToggle": "Toggle Database Page",
+      "bottomPanelGitLogToggle": "Toggle Git Log Panel",
+      "editorGoToDeclaration": "Go to Declaration",
+      "editorGoToImplementation": "Go to Implementation",
+      "editorGoToTypeDeclaration": "Go to Type Declaration",
+      "editorFindUsages": "Find Usages",
+      "editorQuickDocumentation": "Quick Documentation",
+      "editorNavigateBack": "Navigate Back",
+      "editorNavigateForward": "Navigate Forward"
+    }
+  },
+  "sshCommands": {
+    "blocked": {
+      "notConnected": "Connect this tab’s terminal first.",
+      "localShell": "This tab is back on your computer, so the command would run here. Reconnect first.",
+      "unknown": "Orca can’t tell whether this tab is connected, so it sent nothing.",
+      "fullScreen": "A full-screen program is open in this tab and would read the text as keystrokes. Close it first.",
+      "splitTab": "This tab is split, so Orca can’t tell which pane should get the command."
+    },
+    "sendFailed": "Couldn’t type into this tab.",
+    "run": {
+      "missingValue": "“{{name}}” needs a value.",
+      "controlCharacter": "“{{name}}” contains a line break or control character, which could run something else.",
+      "notANumber": "“{{name}}” must be a number.",
+      "notAnOption": "Choose one of the options for “{{name}}”.",
+      "windowsNeedsRaw": "“{{name}}” can’t be quoted for a Windows host. Set it to “Insert as written” or use a list.",
+      "noPath": "This uses the folder in the files pane. Open this tab’s files first.",
+      "noSelection": "This uses the items selected in the files pane. Select something first.",
+      "undefinedParam": "“{{name}}” isn’t defined. Edit the command.",
+      "optional": "Optional",
+      "rawBadge": "Inserted as written",
+      "noOption": "None",
+      "target": "Typed into this tab’s terminal, opened for {{host}}. If you connected onward from there, it runs wherever that shell is.",
+      "unverified": "Orca can’t confirm this tab is still connected here. If ssh has ended, the command runs on your computer.",
+      "leadingDash": "“{{name}}” starts with a dash, so the program may read it as an option. Quotes can’t prevent that; put -- before it in the template if it’s a name.",
+      "cancel": "Cancel",
+      "insert": "Paste without running",
+      "run": "Run",
+      "insideQuotes": "“{{name}}” is inside quotes in the template, where its value could close them. Edit the command to remove them.",
+      "manualSsh": "ssh was started again in this tab outside Orca, so it may be connected to another host. Check the terminal first.",
+      "sendTo": "Send to",
+      "doubtShort": "May be on another host",
+      "skipped": "Skipped",
+      "runOnMany": "Run on {{count}} hosts",
+      "singleTargetOnly": "This uses one tab’s files pane, so it can’t go to several hosts. Choose one host.",
+      "targetMany": "Typed into each chosen tab’s terminal. If you connected onward from one, it runs wherever that shell is.",
+      "doubtUnverified": "Can’t confirm it’s connected"
+    },
+    "edit": {
+      "unused": "Not used",
+      "deleteParam": "Delete parameter",
+      "paramLabel": "Label",
+      "paramKind": "Type",
+      "kindText": "Text",
+      "kindNumber": "Number",
+      "kindSelect": "List",
+      "paramDefault": "Default value",
+      "paramQuote": "Value",
+      "quoteShell": "Quote automatically",
+      "quoteRaw": "Insert as written",
+      "paramOptions": "Options, one per line",
+      "paramRequired": "Required",
+      "scope": "Offer on",
+      "scopeAll": "Every host",
+      "scopeGroup": "A group",
+      "scopeHosts": "Chosen hosts",
+      "unsafeTemplate": "The template contains a control character that could drive the terminal.",
+      "noHosts": "Choose at least one host.",
+      "noGroup": "Choose a group.",
+      "noOptions": "Add options for {{key}}.",
+      "defaultNotAnOption": "The default value of {{key}} must be one of its options.",
+      "titleEdit": "Edit command",
+      "titleNew": "New command",
+      "name": "Name",
+      "template": "Command",
+      "templateHint": "Write {{name}} for a value to fill in. Built in: {{host}} {{user}} {{path}} {{selected}} {{date}} {{time}}. The folder and selection come from the files pane, the date and time from this computer.",
+      "quotedKey": "{{key}} is inside quotes, where its value could close them. Remove the quotes around it, or set it to “Insert as written”.",
+      "literalTokens": "Sent as written, not as parameters: {{tokens}}",
+      "params": "Parameters",
+      "runMode": "When chosen",
+      "runModeInsert": "Paste, and let me press Enter",
+      "runModeRun": "Offer to run it",
+      "cancel": "Cancel",
+      "save": "Save",
+      "multiLine": "Lines are joined into one with ; so a later line still runs if an earlier one fails. Use && to stop on failure."
+    },
+    "list": {
+      "edit": "Edit command",
+      "delete": "Delete command",
+      "noTab": "Open a tab on a host first.",
+      "deleteTitle": "Delete “{{name}}”?",
+      "deleteConfirm": "Delete",
+      "imported": "Imported {{count}} commands",
+      "search": "Search commands",
+      "import": "Import from Quick Commands",
+      "new": "New command",
+      "empty": "No commands yet. Add one with a value to fill in, like journalctl -u {{service}}.",
+      "others": "For other hosts"
+    }
+  }
+}
