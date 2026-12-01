@@ -47,6 +47,11 @@ export function handleTerminalWorkspaceKeyDown(
   if (event.target instanceof Element && event.target.closest('[data-shortcut-recorder-active]')) {
     return
   }
+  // Why: the SSH page hides the project workspace and handles its own tab shortcuts.
+  const { activeView } = useAppStore.getState()
+  if (activeView === 'ssh') {
+    return
+  }
   const context = getKeybindingContext(event.target)
   const floatingWorkspaceFocused = isFloatingWorkspaceKeyTarget(event.target)
   const matchShortcut = (actionId: KeybindingActionId): boolean =>

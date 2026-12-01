@@ -6,6 +6,8 @@ import { resolveStructuredClaudeAccountHomePath } from '../../../runtime/agent-s
 import { CLAUDE_PROFILE_POINTER_ENV } from '../../../../shared/agent-accounts/claude/claude-profile-routing'
 import { ORCAD_WSL_HOST_ENV } from '../../../../shared/remote-runtime/serve-supervisor/orcad-server-launch-env'
 import { isWslGuestProcessAsync } from '../../../wsl/filesystem/wsl-guest-windows-drive-path'
+import type { AgentSessionRecord } from '../../../../shared/agent-session/lifecycle/agent-session-record'
+import { claudeLaunchProjectForWorktree } from '../../../../shared/agent-accounts/claude/claude-project-account'
 
 /** A WSL host has no local router; its desktop sends the profile pointer for every account choice. */
 export async function followsDesktopClaudeSelection(
@@ -20,23 +22,34 @@ export async function followsDesktopClaudeSelection(
   )
 }
 
-/** The account a launch runs under is the current selection; the receipt records what it used. */
+/** Where the chat runs: the project whose own account pick a launch follows. */
+export type ClaudeLaunchLocation = AgentSessionRecord['location']
+
+/** The account a launch runs under is the current selection, or its project's own account when
+ *  it pins one; the receipt records what it used. */
 export async function prepareClaudeLaunchAccount(
   router: ClaudeProfileRouter | undefined,
   env: Record<string, string>,
   recordHome: string,
-  followDesktopSelection = false
+  followDesktopSelection = false,
+  location?: ClaudeLaunchLocation
 ): Promise<ClaudeAccountRecipe> {
   if (!router) {
     const home = followDesktopSelection ? defaultClaudeConfigDir(env) : recordHome
     return { route: 'system', home, configDir: env.CLAUDE_CONFIG_DIR ?? null }
   }
-  const preparation = await router.prepareLaunch()
+  // WSL chats keep their distro's selection.
+  const project =
+    !location || location.wslDistro
+      ? undefined
+      : claudeLaunchProjectForWorktree(location.workspaceId)
+  const preparation = await router.prepareLaunch(project)
   const home =
     preparation.provenance === 'system'
       ? await resolveStructuredClaudeAccountHomePath({
           launchEnv: env,
           wslDistro: null,
+          project,
           getClaudeConfigDirectory: () => router.systemDefaultHome()
         })
       : preparation.configDir

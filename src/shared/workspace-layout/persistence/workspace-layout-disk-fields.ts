@@ -201,7 +201,8 @@ const FILE = {
   liveTail: own('file', 'liveTail'),
   // Keep-name sends no layout command, so main's record would keep a stale flag.
   isUntitled: 'unwritten',
-  deleteUntouchedOnClose: 'unwritten'
+  deleteUntouchedOnClose: 'unwritten',
+  staysInOpeningWorkspace: own('file', 'staysInOpeningWorkspace')
 } as const satisfies Record<keyof PersistedOpenFile, DiskFieldWritten>
 
 const BROWSER = {

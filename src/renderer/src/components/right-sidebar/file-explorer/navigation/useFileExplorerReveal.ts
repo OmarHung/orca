@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Dispatch, RefObject, SetStateAction } from 'react'
 import type { Virtualizer } from '@tanstack/react-virtual'
+import { toast } from 'sonner'
+import { translate } from '@/i18n/i18n'
 import { dirname, getRelativePathInsideRoot } from '@/lib/path'
 import type { PendingExplorerReveal } from '@/store/slices/editor/explorer/explorer-dir-state'
 import { getExplorerDisplayDepth } from './file-explorer-display-root'
@@ -10,7 +12,11 @@ import { normalizeRuntimePathForComparison } from '../../../../../../shared/file
 import { getRevealTarget } from './file-explorer-paths'
 import type { DirCache } from '../tree/file-explorer-types'
 import type { FileExplorerRowProjection } from '../tree/file-explorer-row-projection'
-import { fileExplorerRevealDirToReadOn } from '../tree/file-explorer-dir-pages'
+import {
+  fileExplorerRevealDirToReadOn,
+  fileExplorerRevealHiddenPath
+} from '../tree/file-explorer-dir-pages'
+import { scrollFileExplorerRowStartIntoView } from '../tree/file-explorer-row-indent'
 import { createRevealGenerations } from './file-explorer-reveal-generations'
 
 type UseFileExplorerRevealParams = {
@@ -25,6 +31,8 @@ type UseFileExplorerRevealParams = {
   loadingDirPaths: ReadonlySet<string>
   rootCache: DirCache | undefined
   rowProjection: FileExplorerRowProjection
+  /** The filter hides rows for only this render: a reveal clears it, so nothing counts as hidden yet. */
+  hasNameFilter?: boolean
   loadDir: (dirPath: string, depth: number, options?: { force?: boolean }) => Promise<boolean>
   loadMoreDir?: (dirPath: string) => Promise<void>
   setSelectedPath: (path: string | null) => void
@@ -46,6 +54,7 @@ export function useFileExplorerReveal({
   loadingDirPaths,
   rootCache,
   rowProjection,
+  hasNameFilter = false,
   loadDir,
   loadMoreDir,
   setSelectedPath,
@@ -224,35 +233,51 @@ export function useFileExplorerReveal({
       clearPendingExplorerReveal(pendingExplorerReveal)
       return
     }
-    const readOn = loadMoreDir
-      ? fileExplorerRevealDirToReadOn(dirCache, rowProjection, [...ancestorDirs, targetPath])
-      : null
-    if (readOn !== null) {
-      if (!loadingDirPaths.has(readOn)) {
-        void loadMoreDir?.(readOn)
-      }
-      return
-    }
-    if (pendingExplorerReveal.inlineAction && missingAncestor && !missingExpandedAncestor) {
-      const parent = dirname(missingAncestor)
-      if (dirCache[parent] && !loadingDirPaths.has(parent)) {
-        clearPendingExplorerReveal(pendingExplorerReveal)
+    const revealPaths = [...ancestorDirs, targetPath]
+    const hiddenPath =
+      hasNameFilter || rootStillLoading || missingExpandedAncestor
+        ? null
+        : fileExplorerRevealHiddenPath(dirCache, rowProjection, revealPaths)
+    // Waiting on a hidden path would never end, and would hold back every later automatic reveal.
+    if (hiddenPath === null) {
+      const readOn = loadMoreDir
+        ? fileExplorerRevealDirToReadOn(dirCache, rowProjection, revealPaths)
+        : null
+      if (readOn !== null) {
+        if (!loadingDirPaths.has(readOn)) {
+          void loadMoreDir?.(readOn)
+        }
         return
       }
-    }
-    if (
-      rootStillLoading ||
-      missingExpandedAncestor ||
-      missingAncestor ||
-      parentDirStillLoading ||
-      !parentDirKnown
-    ) {
-      return
+      if (pendingExplorerReveal.inlineAction && missingAncestor && !missingExpandedAncestor) {
+        const parent = dirname(missingAncestor)
+        if (dirCache[parent] && !loadingDirPaths.has(parent)) {
+          clearPendingExplorerReveal(pendingExplorerReveal)
+          return
+        }
+      }
+      if (
+        rootStillLoading ||
+        missingExpandedAncestor ||
+        missingAncestor ||
+        parentDirStillLoading ||
+        !parentDirKnown
+      ) {
+        return
+      }
+    } else if (pendingExplorerReveal.flash !== false) {
+      toast.info(
+        translate(
+          'auto.components.right.sidebar.FileExplorer.revealHiddenFile',
+          'This file is hidden in the explorer. Turn on Show Dotfiles or Show Git Ignored Files in the ⋯ menu to see it.'
+        )
+      )
     }
 
     const targetRow = rowProjection.getRowByPath(targetPath)
-    const fallbackPath = rowProjection.hasPath(parentDirPath) ? parentDirPath : null
-    const revealPath = targetRow ? targetPath : fallbackPath
+    const revealPath = targetRow
+      ? targetPath
+      : (ancestorDirs.findLast((path) => rowProjection.hasPath(path)) ?? null)
     if (!revealPath) {
       clearPendingExplorerReveal(pendingExplorerReveal)
       return
@@ -299,6 +324,14 @@ export function useFileExplorerReveal({
         if (targetIndex !== null) {
           virtualizer.scrollToIndex(targetIndex, { align: 'center' })
         }
+        // Tab-switch reveals stay put: the click that opened the file must not yank a sideways scroll.
+        if (pendingExplorerReveal.flash !== false) {
+          scrollFileExplorerRowStartIntoView(
+            virtualizer.scrollElement,
+            rowProjection.getRowByPath(revealPath)?.depth,
+            getExplorerDisplayDepth(worktreePath, displayRootPath)
+          )
+        }
       }, 0)
     })
   }, [
@@ -308,6 +341,7 @@ export function useFileExplorerReveal({
     dirCache,
     expanded,
     gens,
+    hasNameFilter,
     loadMoreDir,
     loadingDirPaths,
     pendingExplorerReveal,

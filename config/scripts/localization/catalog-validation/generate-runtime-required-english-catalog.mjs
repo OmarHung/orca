@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url'
 
 import { collectLocalizationReferences } from './verify-localization-catalog.mjs'
 import { readLocalizationSurface } from './localization-surfaces.mjs'
+import { readForkMergedCatalog } from '../../fork-maintenance/fork-locale-overlay-files.mjs'
 
 // i18next resolves CLDR plural suffixes only from catalog, never defaultValue.
 const PLURAL_SUFFIX_RE = /_(zero|one|two|few|many|other)$/
@@ -106,7 +107,7 @@ export async function main(root = process.cwd(), argv = process.argv.slice(2), s
   const fix = argv.includes('--fix')
   const surface = readLocalizationSurface(argv)
   const catalogEntries = flattenCatalogEntries(
-    JSON.parse(await fs.readFile(path.join(root, surface.localesDir, 'en.json'), 'utf8'))
+    await readForkMergedCatalog(path.join(root, surface.localesDir, 'en.json'))
   )
   const references =
     sharedReferences ?? (await collectLocalizationReferences(root, surface.sourceRoots))
@@ -127,7 +128,7 @@ export async function main(root = process.cwd(), argv = process.argv.slice(2), s
     return 0
   }
 
-  const shipped = flattenCatalogEntries(JSON.parse(await fs.readFile(outputPath, 'utf8')))
+  const shipped = flattenCatalogEntries(await readForkMergedCatalog(outputPath))
   const { missing, contradicting, superfluous } = collectRuntimeRequiredCatalogProblems(
     catalogEntries,
     requiredKeys,

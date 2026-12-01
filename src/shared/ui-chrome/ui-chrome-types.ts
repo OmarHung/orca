@@ -139,3 +139,6 @@ export type TopLevelView =
   | 'plugins'
   | 'artifacts'
   | 'mobile'
+  | 'database'
+  | 'ssh'
+  | 'monday'

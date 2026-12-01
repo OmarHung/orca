@@ -4,7 +4,7 @@ import { getIndexedReposById } from '@/store/repos/repository-catalog-index'
 import { getRepoIdFromWorktreeId } from '../../../../../shared/worktree/id'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { cn } from '@/lib/class-names'
-import { TabBarQuickCommandsButton } from '../../tab-bar/quick-commands/TabBarQuickCommandsButton'
+import { RunToolbar } from '../../run/RunToolbar'
 import { TabGroupPaneActionsMenu } from './TabGroupPaneActionsMenu'
 
 const QUICK_COMMANDS_SLOT_CLASS =
@@ -49,17 +49,12 @@ export function TabGroupStripActions({
       {/* Why: drop an action whole once it cannot fit beside the tab floor. */}
       {repoCandidate !== null ? (
         <div ref={quickCommandsSlotRef} className={QUICK_COMMANDS_SLOT_CLASS}>
-          <TabBarQuickCommandsButton
-            worktreeId={worktreeId}
-            groupId={groupId}
-            isFocused={isFocused}
-            overflowMenuOpen={paneActionsOpen}
-            onOverflowMenuOpenChange={setPaneActionsOpen}
-            singleSlotOverflow={!hasSplitGroups}
-          />
+          {/* Fork: the Run widget also lists quick commands, replacing TabBarQuickCommandsButton. */}
+          {isFocused ? <RunToolbar worktreeId={worktreeId} groupId={groupId} /> : null}
         </div>
       ) : null}
-      {hasSplitGroups || hasQuickCommandsTarget ? (
+      {/* Fork: one pane gets no Pane Actions menu; its Run widget covers quick commands. */}
+      {hasSplitGroups ? (
         <div className="contents @max-[114px]/tab-strip:hidden group-has-[[data-pinned-home-with-strip]]/tab-strip-row:@max-[154px]/tab-strip:hidden">
           <div className={hasSplitGroups ? 'contents' : PANE_ACTIONS_SINGLE_SLOT_CLASS}>
             <TabGroupPaneActionsMenu

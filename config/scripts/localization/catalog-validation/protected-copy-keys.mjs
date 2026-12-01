@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url'
 
 import { collectSourceFiles, LOCALIZATION_SOURCE_ROOTS } from './verify-localization-catalog.mjs'
 import { collectKeyLiterals } from '../source-extraction/verify-localization-extraction.mjs'
+import { readForkMergedCatalog } from '../../fork-maintenance/fork-locale-overlay-files.mjs'
 
 export const PROTECTED_COPY_KEYS_PATH = path.join(
   'src',
@@ -206,7 +207,7 @@ async function readSources(root) {
 }
 
 export async function main(root = process.cwd(), args = process.argv.slice(2)) {
-  const english = JSON.parse(await fs.readFile(path.join(root, EN_CATALOG_PATH), 'utf8'))
+  const english = await readForkMergedCatalog(path.join(root, EN_CATALOG_PATH))
   const englishPaths = flattenCatalog(english)
   const sources = await readSources(root)
   const generated = collectProtectedCopyKeys(sources, englishPaths)

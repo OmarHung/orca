@@ -18,6 +18,7 @@ import { isTerminalTabPresent } from '@/store/terminals/retirement/terminal-tab-
 import { clearTerminalFontSizeOverride } from '../appearance/terminal-font-size-overrides'
 import { e2eConfig } from '@/app-shell/startup/e2e-config'
 import { useAppStore } from '@/store/index'
+import { unregisterTerminalPaneManager } from '../terminal-pane-manager-registry'
 
 export function cleanupTerminalPaneMount(args: {
   manager: PaneManager
@@ -54,6 +55,7 @@ export function cleanupTerminalPaneMount(args: {
   restoreExpandedLayoutFrom(expandedStyleSnapshots)
   disposeAll(refs.linkProviderDisposablesRef.current)
   disposeAll(refs.terminalHandleLinkDisposablesRef.current)
+  disposeAll(refs.imageMarkerLinkDisposablesRef.current)
   disposeAll(refs.linkifierClickPrimingDisposablesRef.current)
   for (const gesture of refs.linkPointerGesturesRef.current.values()) {
     gesture.dispose()
@@ -129,6 +131,7 @@ export function cleanupTerminalPaneMount(args: {
   }
   panePtyBindingsRef.current.clear()
   paneTransportsRef.current.clear()
+  unregisterTerminalPaneManager(tabId, manager)
   manager.destroy()
   managerRef.current = null
   if (e2eConfig.exposeStore && window.__paneManagers?.get(tabId) === manager) {

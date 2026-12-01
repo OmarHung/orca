@@ -14,6 +14,7 @@ export const persistedOpenFileSchema = lazyZodSchema(() =>
     dirtyDraftContent: z.string().optional(),
     lastKnownDiskSignature: z.string().optional(),
     readOnly: z.boolean().optional(),
+    staysInOpeningWorkspace: z.boolean().optional(),
     liveTail: z.boolean().optional(),
     isUntitled: z.boolean().optional(),
     deleteUntouchedOnClose: z.boolean().optional()

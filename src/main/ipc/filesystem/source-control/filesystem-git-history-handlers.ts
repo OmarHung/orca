@@ -12,6 +12,7 @@ import { getConnectionExecutionHostId } from '../../../../shared/execution-host/
 import { requireReachableGitRoute } from '../../../providers/execution-host-provider-dispatch'
 import { readWorktreeGitUnlessWslStopped } from './wsl-gated-worktree-git-read'
 import type { FilesystemHandlerContext } from '../filesystem-handler-context'
+import { readForkGitHistoryIpcOptions } from '../git-history-ipc-options'
 
 export function registerFilesystemGitHistoryHandlers(
   { store }: FilesystemHandlerContext,
@@ -42,6 +43,7 @@ export function registerFilesystemGitHistoryHandlers(
       } & GitHistoryOptions
     ): Promise<GitHistoryResult> => {
       const options: GitHistoryOptions = {
+        ...readForkGitHistoryIpcOptions(args),
         limit: args.limit,
         baseRef: args.baseRef,
         branchOnly: args.branchOnly,

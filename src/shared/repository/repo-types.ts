@@ -12,6 +12,7 @@ import type { OrcadRetainedMarker } from '../remote-runtime/orcad-lifecycle/orca
 import type { EditorFormatter } from '../editor/formatting/editor-formatter'
 import type { AgentWorkspaceTrustDecision } from '../agent-launch/permissions/agent-workspace-trust-decision'
 import type { RepoWorkspaceCleanupPolicy } from '../workspace-cleanup/workspace-cleanup-policy'
+import type { RepoInitialTab } from '../repo-initial-tab'
 
 export type RepoKind = 'git' | 'folder'
 
@@ -75,6 +76,8 @@ export type Repo = {
   forkSyncMode?: ForkSyncMode
   /** Whether Orca pre-trusts this repo's worktrees for agents. Absent means undecided: desktop launches ask once. */
   agentWorkspaceTrust?: AgentWorkspaceTrustDecision
+  /** Tab an empty workspace opens with; absent means DEFAULT_REPO_INITIAL_TAB. */
+  initialTab?: RepoInitialTab
   /** Canonical identity for the repo remote Orca should use for provider-level grouping. */
   gitRemoteIdentity?: GitRemoteIdentity | null
   /** Controls whether worktrees Orca did not create appear in the sidebar. */
@@ -115,6 +118,9 @@ export type Repo = {
   dictationTerms?: DictationTerm[]
   /** Browser profile new tabs in this repo use, on the repo's own host. Absent follows the Browser setting. */
   browserProfileId?: string
+  /** Claude account agents in this project launch with on its host: a saved account id or
+   *  `system` (see claude-project-account.ts). Absent follows the Accounts selection. */
+  claudeAccountId?: string
 }
 
 /** Shared IPC shape for repos:getBaseRefDefault across main/preload/renderer; remoteCount avoids a second hint lookup. */

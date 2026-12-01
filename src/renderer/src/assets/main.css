@@ -195,6 +195,12 @@
   --color-status-warning-foreground: var(--status-warning-foreground);
   --color-callout-note: var(--callout-note);
   --color-callout-important: var(--callout-important);
+  --color-calendar-holiday: var(--calendar-holiday);
+  --color-calendar-holiday-background: var(--calendar-holiday-background);
+  --color-run-mode-debug: var(--run-mode-debug);
+  --color-run-mode-build: var(--run-mode-build);
+  --color-run-mode-test: var(--run-mode-test);
+  --color-run-mode-publish: var(--run-mode-publish);
   --color-workspace-status-done: var(--workspace-status-done);
   --color-workspace-status-review: var(--workspace-status-review);
   --color-workspace-status-progress: var(--workspace-status-progress);
@@ -397,6 +403,14 @@
   --unread-bell: var(--color-amber-500);
   /* The sidebar activity bell's dot: a muted blue so a standing hint never shouts. */
   --activity-bell-dot: hsl(215 40% 55%);
+  /* Public holidays in the monday calendars: red like a printed calendar, not an error state. */
+  --calendar-holiday: var(--color-red-600);
+  --calendar-holiday-background: color-mix(in srgb, var(--calendar-holiday) 12%, transparent);
+  /* Run widget modes; a plain run is --status-success and Stop is --destructive. */
+  --run-mode-debug: var(--color-orange-600);
+  --run-mode-build: var(--color-blue-600);
+  --run-mode-test: var(--color-cyan-600);
+  --run-mode-publish: var(--color-violet-600);
   /* Keep PR-state hues stable across theme changes. */
   --workspace-status-done: #c7a594;
   --workspace-status-review: #16a34a;
@@ -572,6 +586,12 @@
   --question-option-border-mix: 12%;
   --unread: var(--color-blue-400);
   --activity-bell-dot: hsl(215 40% 62%);
+  --calendar-holiday: var(--color-red-400);
+  --calendar-holiday-background: color-mix(in srgb, var(--calendar-holiday) 16%, transparent);
+  --run-mode-debug: var(--color-orange-400);
+  --run-mode-build: var(--color-blue-400);
+  --run-mode-test: var(--color-cyan-400);
+  --run-mode-publish: var(--color-violet-400);
   --workspace-status-done: #c7a594;
   --workspace-status-review: #16a34a;
   --workspace-status-progress: #d4a300;
@@ -2843,24 +2863,40 @@ html.native-shell .app-layout {
   }
 }
 
+[data-file-explorer-row]:hover {
+  --file-explorer-row-surface: var(--accent);
+}
+
 [data-file-explorer-row][data-selected='true'] {
   /* Why: flat bg-accent ≈ panel background in light mode, so selection mixes
      foreground into accent and adds an inset ring to stay legible in both themes. */
-  background: color-mix(in srgb, var(--foreground) 8%, var(--accent));
+  --file-explorer-row-surface: color-mix(in srgb, var(--foreground) 8%, var(--accent));
+  background: var(--file-explorer-row-surface);
   box-shadow: inset 0 0 0 1px var(--border);
   color: var(--accent-foreground);
 }
 
 [data-file-explorer-row][data-selected='true']:hover {
-  background: color-mix(in srgb, var(--foreground) 10%, var(--accent));
+  --file-explorer-row-surface: color-mix(in srgb, var(--foreground) 10%, var(--accent));
 }
 
 .dark [data-file-explorer-row][data-selected='true'] {
-  background: color-mix(in srgb, var(--accent) 70%, transparent);
+  --file-explorer-row-surface: color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 .dark [data-file-explorer-row][data-selected='true']:hover {
-  background: color-mix(in srgb, var(--accent) 80%, transparent);
+  --file-explorer-row-surface: color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+/* Why: long names slide under the sticky status, and row surfaces can be translucent,
+   so the row's surface is layered over the panel to hide the text behind it. */
+.file-explorer-row-status {
+  background:
+    linear-gradient(
+      var(--file-explorer-row-surface, transparent),
+      var(--file-explorer-row-surface, transparent)
+    ),
+    var(--sidebar);
 }
 
 .sidebar {

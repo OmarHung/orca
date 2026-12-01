@@ -7,6 +7,7 @@ import type { TerminalTab } from '../../../../../shared/workspace-layout/termina
 import type { useAppStore } from '../../../store/index'
 import { isEditorTabContentType } from '@/store/slices/editor/tabs/editor-tab-content-type'
 import { openFileIndex } from '@/store/slices/editor/tabs/workspace-editor-files'
+import { useRunPanelTabIds } from '../../run/use-run-panel-sessions'
 
 type TabGroupAppState = ReturnType<typeof useAppStore.getState>
 
@@ -117,7 +118,17 @@ export function useTabGroupItemProjections({
     () => worktreeState.groups.find((item) => item.id === groupId) ?? null,
     [groupId, worktreeState.groups]
   )
-  const { groupTabs } = worktreeState
+  // Fork: run configurations' terminals live in the Run panel, not the tab strip.
+  const runPanelTabIds = useRunPanelTabIds(worktreeId)
+  const groupTabs = useMemo(
+    () =>
+      runPanelTabIds.size === 0
+        ? worktreeState.groupTabs
+        : worktreeState.groupTabs.filter(
+            (item) => !(item.contentType === 'terminal' && runPanelTabIds.has(item.entityId))
+          ),
+    [runPanelTabIds, worktreeState.groupTabs]
+  )
   const activeItemId = group?.activeTabId ?? null
   const activeTab = groupTabs.find((item) => item.id === activeItemId) ?? null
   const terminalTabById = indexTerminalTabs(worktreeState.terminalTabs)

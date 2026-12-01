@@ -1,3 +1,4 @@
+import { isLocalSyntheticWorkspaceId } from '../../../../../shared/local-synthetic-workspace'
 import {
   getRepoExecutionHostId,
   parseExecutionHostId,
@@ -55,6 +56,9 @@ export function getKnownExecutionHostIdForWorktree(
   const fixedRoute = getFixedWorkspaceOperationRoute(worktreeId)
   if (fixedRoute) {
     return fixedRoute.executionHostId
+  }
+  if (isLocalSyntheticWorkspaceId(worktreeId)) {
+    return 'local'
   }
   const activeHostId = getActiveWorkspaceExecutionHostId(state, worktreeId)
   if (activeHostId) {

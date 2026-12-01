@@ -18,7 +18,7 @@ import {
 } from './worktrees/repository-git-worktree-search-entries'
 import { getRepositoryFormatterSearchEntry } from './RepositoryFormatterSection'
 import { getRepositoryAgentTrustSearchEntry } from './RepositoryAgentTrustSection'
-import { getRepositoryBrowserProfileSearchEntry } from './RepositoryBrowserProfileSection'
+import { getRepositoryLaunchSearchEntries } from './repository-launch-search-entries'
 import { getRepositoryWorkspaceCleanupSearchEntries } from './workspace-cleanup/repository-workspace-cleanup-search'
 
 type RepositoryPaneSearchOptions = {
@@ -208,7 +208,7 @@ function getRepositorySearchParts(
   const { removeProject, sidebarVisibility } = getRepositoryPresenceSearchEntries(repo, t)
   return {
     agentTrust: getRepositoryAgentTrustSearchEntry(),
-    browserProfile: getRepositoryBrowserProfileSearchEntry(t),
+    launch: getRepositoryLaunchSearchEntries(repo, t),
     jira,
     displayName,
     icon,
@@ -232,7 +232,7 @@ export function getRepositoryPaneSearchEntries(
   const entries = [
     getRepositoryFormatterSearchEntry(t),
     parts.agentTrust,
-    parts.browserProfile,
+    ...parts.launch,
     parts.jira,
     parts.displayName,
     parts.icon
@@ -270,13 +270,7 @@ export function getRepositoryPaneSearchMetadata(
 ) {
   const parts = getRepositorySearchParts(repo, options, t)
   const worktrees = isFolderRepo(repo) ? undefined : getRepositoryGitWorktreeSearchMetadata(repo, t)
-  const identity = [
-    parts.agentTrust,
-    parts.browserProfile,
-    parts.jira,
-    parts.displayName,
-    parts.icon
-  ]
+  const identity = [parts.agentTrust, ...parts.launch, parts.jira, parts.displayName, parts.icon]
   if (parts.github) {
     identity.push(parts.github)
   }

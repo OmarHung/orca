@@ -17,6 +17,8 @@ export type RunQuickCommandInNewTabArgs = {
   /** Tab group the user clicked from. Keeps the spawned terminal in the
    *  pane the user initiated from when available. */
   groupId?: string | null
+  /** Directory the terminal starts in; the worktree root when omitted. */
+  startupCwd?: string
 }
 
 function resolveQuickCommandGroupId(
@@ -47,8 +49,9 @@ export function runQuickCommandInNewTab({
   command,
   worktreeId,
   groupId,
-  historyId = command.id
-}: RunQuickCommandInNewTabArgs): { tabId: string } | null {
+  historyId = command.id,
+  startupCwd
+}: RunQuickCommandInNewTabArgs): { tabId: string; leafId?: string } | null {
   const targetGroupId = groupId ?? undefined
   if (isTerminalAgentQuickCommand(command)) {
     if (!command.prompt.trim() || !supportsTerminalAgentQuickCommand(command.agent)) {
@@ -93,9 +96,12 @@ export function runQuickCommandInNewTab({
     return null
   }
   const store = useAppStore.getState()
+  const leafId = createNonSecureContextUuid()
   const tab = store.createTab(worktreeId, targetGroupId, undefined, {
     quickCommandLabel: command.label,
-    pendingStartup: { command: flattenTerminalQuickCommand(command).command }
+    initialLeafId: leafId,
+    pendingStartup: { command: flattenTerminalQuickCommand(command).command },
+    ...(startupCwd ? { startupCwd } : {})
   })
 
   // Switch to terminal view like the + button; otherwise an editor keeps the new tab invisible.
@@ -109,5 +115,5 @@ export function runQuickCommandInNewTab({
     useAppStore.getState().setRecentQuickCommandForGroup(launchedGroupId, historyId)
   }
 
-  return { tabId: tab.id }
+  return { tabId: tab.id, leafId }
 }

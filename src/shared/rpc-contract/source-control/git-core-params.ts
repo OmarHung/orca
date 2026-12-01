@@ -159,7 +159,13 @@ export const GitHistory = lazyZodSchema(() =>
       .union([z.literal('head'), z.literal('all'), z.array(GitHistoryRefName).max(1000)])
       .optional(),
     historyToken: z.string().max(100).optional(),
-    skip: z.number().int().min(0).optional()
+    skip: z.number().int().min(0).optional(),
+    revision: z.string().max(1024).nullable().optional(),
+    allBranches: z.boolean().optional(),
+    includeRefs: z.boolean().optional(),
+    path: z.string().max(4096).nullable().optional(),
+    markCherryPicks: z.boolean().optional(),
+    markUnpushed: z.boolean().optional()
   })
 )
 

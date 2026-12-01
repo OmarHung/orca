@@ -20,6 +20,7 @@ import { gitExecFileAsync } from '../../command-runner/git-exec-file'
 import { runWithGitReadCacheInvalidation } from '../../source-control/git-read-cache-invalidation'
 import { bulkPathspecCommands } from '../../source-control/git-pathspec'
 import { resolveGitDir } from '../../source-control/resolve-git-dir'
+import { withCherryPickRecordOrigin } from '../../git-cherry-pick-record-origin'
 
 function throwSequencerFailure(error: unknown): never {
   throw new Error(
@@ -154,7 +155,7 @@ export async function applyCommit(
     let failure: unknown
     try {
       await runWithGitReadCacheInvalidation(() =>
-        gitExecFileAsync([operation, '--no-edit', commitId], execution)
+        gitExecFileAsync(withCherryPickRecordOrigin([operation, '--no-edit', commitId]), execution)
       )
     } catch (error) {
       failure = error

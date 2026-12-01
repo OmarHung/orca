@@ -48,6 +48,13 @@ const PACKAGED_RUNTIME_PACKAGE_ROOTS = [
   'jschardet',
   'jsonc-parser',
   'node-pty',
+  // Database page drivers, loaded by the database worker thread; acorn reads MongoDB statements.
+  'acorn',
+  'ioredis',
+  'mongodb',
+  'mysql2',
+  'pg',
+  'pg-cursor',
   'proper-lockfile',
   'smol-toml',
   'ssh2',

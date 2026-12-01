@@ -17,6 +17,7 @@ import { UnreadDockBadgeSync } from './attention/unread/UnreadDockBadgeSync'
 import { isWebClientLocation } from './app-shell/platform/web-client-location'
 import { AppBackgroundServices } from './app-shell/AppBackgroundServices'
 import { AppRootSurfaces } from './app-shell/AppRootSurfaces'
+import { ForkRootSurfaces } from './app-shell/ForkRootSurfaces'
 import { AppWorkspaceShell } from './app-shell/AppWorkspaceShell'
 import { WindowControls } from './app-shell/chrome/WindowControls'
 import {
@@ -150,6 +151,7 @@ function App(): React.JSX.Element {
                   floatingWorkspace={floatingWorkspace}
                   onboardingGate={onboardingGate}
                 />
+                <ForkRootSurfaces />
                 <BrowserWebAuthnAccountDialog />
                 <BrowserExtensionInstallDialog />
               </LinkRoutingPreferenceDialogProvider>

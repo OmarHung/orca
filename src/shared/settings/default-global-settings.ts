@@ -20,6 +20,7 @@ import {
   DEFAULT_LEFT_SIDEBAR_TINT_OPACITY
 } from '../sidebar-list/appearance/left-sidebar-appearance'
 import { DEFAULT_SOURCE_CONTROL_GROUP_ORDER } from '../source-control/listing/source-control-group-order'
+import { DEFAULT_GIT_EDITOR_INTEGRATION_SETTINGS } from '../git-editor-integration-settings-defaults'
 import { DESKTOP_TERMINAL_SCROLLBACK_ROWS_DEFAULT } from '../terminal/replay/terminal-scrollback-policy'
 import { NESTED_WORKER_MAX_DEPTH_DEFAULT } from '../orchestration/workers/nested-worker-depth'
 import { getDefaultWorkspaceCleanupRules } from '../workspace-cleanup/workspace-cleanup-policy'
@@ -71,7 +72,8 @@ export function buildDefaultSettings(args: {
     editorEndOfLine: 'auto',
     editorAutoSaveDelayMs: args.editorAutoSaveDelayMs,
     editorMinimapEnabled: false,
-    editorInlineBlame: false,
+    // Fork: caret-line blame stays on by default, as the fork's own inline blame was.
+    editorInlineBlame: true,
     // Why empty: the editor keeps following the terminal font unless the user opts in.
     editorFontFamily: '',
     editorWordWrap: true,
@@ -165,6 +167,7 @@ export function buildDefaultSettings(args: {
     nativeChatAutoContinueAfterUsageLimitDefaultedOn: true,
     nativeChatIdleStopMinutes: DEFAULT_NATIVE_CHAT_IDLE_STOP_MINUTES,
     nativeChatIdleCompaction: true,
+    nativeChatSendWithShortcutOnly: true,
     nativeChatInlineVisuals: true,
     nativeChatLinkPreviews: true,
     nativeChatOpenedPullRequests: true,
@@ -183,6 +186,7 @@ export function buildDefaultSettings(args: {
     sourceControlGroupOrder: DEFAULT_SOURCE_CONTROL_GROUP_ORDER,
     sourceControlCompareAgainstUpstream: false,
     prAutoRefresh: 'default',
+    ...DEFAULT_GIT_EDITOR_INTEGRATION_SETTINGS,
     showTitlebarAppName: true,
     linuxTilingWindowMode: false,
     showTasksButton: true,

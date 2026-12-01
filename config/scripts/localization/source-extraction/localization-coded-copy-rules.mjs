@@ -1,6 +1,5 @@
 // Coverage rules for copy the UI shows by key rather than through t() at the string: catalog data
 // that must be a value of the English catalog, and bots UI errors whose message is shown as it is.
-import fs from 'node:fs/promises'
 import path from 'node:path'
 import ts from 'typescript-api'
 import {
@@ -9,6 +8,7 @@ import {
   hasAncestorObjectPropertyName,
   nearestObjectPropertyName
 } from './localization-ast-queries.mjs'
+import { readForkMergedCatalog } from '../../fork-maintenance/fork-locale-overlay-files.mjs'
 
 // Catalog data the UI shows by id: each string must also be a value of the English catalog, so a
 // new entry fails until its key is added.
@@ -84,6 +84,6 @@ export async function readCatalogEnglish(root) {
       Object.values(node).forEach(walk)
     }
   }
-  walk(JSON.parse(await fs.readFile(path.resolve(root, ENGLISH_CATALOG_PATH), 'utf8')))
+  walk(await readForkMergedCatalog(path.resolve(root, ENGLISH_CATALOG_PATH)))
   return values
 }

@@ -126,6 +126,7 @@ export function buildHydratedEditorSessionState(
         ...(pf.isUntitled === true && !ORCA_LAYOUT_OWNER_IS_MAIN
           ? { isUntitled: true, deleteUntouchedOnClose: pf.deleteUntouchedOnClose }
           : {}),
+        ...(pf.staysInOpeningWorkspace === true ? { staysInOpeningWorkspace: true } : {}),
         lastKnownDiskSignature: isReadOnly ? undefined : pf.lastKnownDiskSignature,
         mode: 'edit'
       })

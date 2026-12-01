@@ -45,6 +45,8 @@ export async function runHistoryLog(
       'log',
       '--no-show-signature',
       '--no-color',
+      // Why: i18n.logOutputEncoding may be legacy (GBK); the parser decodes UTF-8.
+      '--encoding=UTF-8',
       `--format=${GIT_HISTORY_COMMIT_FORMAT}`,
       '-z',
       '--topo-order',

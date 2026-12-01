@@ -1,5 +1,6 @@
 import type { KeybindingReasonCode } from './keybinding-diagnostic-copy'
 import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
+import type { ForkKeybindingActionId } from './fork-keybinding-action-ids'
 
 export type KeybindingScope =
   | 'global'
@@ -135,6 +136,7 @@ export type KeybindingActionId =
   | 'botItem.previous'
   | 'botItem.next'
   | PluginKeybindingActionId
+  | ForkKeybindingActionId
 
 export type KeybindingOverrides = Partial<Record<KeybindingActionId, string[]>>
 

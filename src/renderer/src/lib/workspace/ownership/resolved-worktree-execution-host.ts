@@ -9,6 +9,7 @@ import {
   folderWorkspaceKey,
   parseWorkspaceKey
 } from '../../../../../shared/workspace/identity/workspace-scope'
+import { isLocalSyntheticWorkspaceId } from '../../../../../shared/local-synthetic-workspace'
 import {
   findIndexedFolderWorkspaceOwner,
   findIndexedProjectGroupOwner
@@ -64,6 +65,9 @@ export function getResolvedExecutionHostIdForWorktree(
   const fixedRoute = getFixedWorkspaceOperationRoute(worktreeId)
   if (fixedRoute) {
     return fixedRoute.executionHostId
+  }
+  if (isLocalSyntheticWorkspaceId(worktreeId)) {
+    return LOCAL_EXECUTION_HOST_ID
   }
   const scope = parseWorkspaceKey(worktreeId)
   if (scope?.type === 'folder') {

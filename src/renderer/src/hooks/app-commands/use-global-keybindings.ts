@@ -3,6 +3,7 @@ import { toast } from 'sonner'
 import { translate } from '@/i18n/i18n'
 import { canShowRightSidebarForView } from '@/components/right-sidebar/visibility/right-sidebar-visibility'
 import { getSelectedTextForFileSearch } from '../../lib/files/search/file-search-selection'
+import { codeEditorShortcutAction } from '../../lib/code-navigation/code-editor-shortcut-claim'
 import { registerAppCommandDispatcher } from '@/lib/app-commands/app-command-dispatch'
 import { executePluginCommand } from '@/lib/plugins/commands/plugin-command-execution'
 import { runBuiltInOrReplacement } from '@/lib/plugins/commands/plugin-command-replacements'
@@ -240,6 +241,10 @@ export function useGlobalKeybindings(args: {
       ) {
         return
       }
+      // Why here: not a plugin alias, so the alias loop below never reaches its handler.
+      if (matchShortcut('databasePage.toggle') && handlers.get('databasePage.toggle')?.()) {
+        return
+      }
       for (const actionId of PLUGIN_COMMAND_ALIAS_ACTION_IDS) {
         if (matchAppShortcut(actionId) && handlers.get(actionId)?.()) {
           return
@@ -289,6 +294,10 @@ export function useGlobalKeybindings(args: {
           defaultPrevented: e.defaultPrevented,
           preventDefault: () => e.preventDefault()
         })
+        return
+      }
+      // Why: a focused editor tab owns its JetBrains-style chords (Cmd/Ctrl+B …) over app shortcuts.
+      if (codeEditorShortcutAction(e)) {
         return
       }
       dispatchShortcutInput({
