@@ -1,0 +1,16 @@
+{
+  "auto": {
+    "components": {
+      "right": {
+        "sidebar": {
+          "FileExplorer": {
+            "revealHiddenFile": "Bu dosya gezginde gizli. Görmek için ⋯ menüsünden \"Nokta Dosyalarını Göster\" veya \"Git Tarafından Yok Sayılan Dosyaları Göster\" seçeneğini açın."
+          },
+          "FileExplorerToolbar": {
+            "locateActiveFile": "Etkin dosyayı bul"
+          }
+        }
+      }
+    }
+  }
+}

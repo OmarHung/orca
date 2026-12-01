@@ -1,0 +1,442 @@
+[
+  {
+    "from": "智慧體",
+    "to": "代理",
+    "why": "\"Agent\"; OpenCC turns 智能体 into 智慧體, which Taiwan UI copy does not use."
+  },
+  {
+    "from": "無法撤銷",
+    "to": "無法復原",
+    "why": "\"cannot be undone\"; 撤銷 stays where it means revoke."
+  },
+  {
+    "from": "終端(?!機)",
+    "to": "終端機",
+    "why": "\"Terminal\"."
+  },
+  {
+    "from": "標籤頁",
+    "to": "分頁",
+    "why": "\"Tab\"."
+  },
+  {
+    "from": "提交資訊",
+    "to": "提交訊息",
+    "why": "\"Commit message\"."
+  },
+  {
+    "from": "賬",
+    "to": "帳",
+    "why": "帳戶／帳號 is the Taiwan form."
+  },
+  {
+    "from": "(?<![已均須查次出])通過(?!\\s*($|[，。、；：！？或）]))",
+    "to": "透過",
+    "why": "\"via\"; 通過 stays where it means passed (檢查已通過, 14 次通過, a bare 通過)."
+  },
+  {
+    "from": "計算機",
+    "to": "電腦",
+    "why": "\"Computer\"."
+  },
+  {
+    "from": "區域網(?!路)",
+    "to": "區域網路",
+    "why": "\"LAN\"."
+  },
+  {
+    "from": "反饋",
+    "to": "回饋",
+    "why": "\"Feedback\"."
+  },
+  {
+    "from": "當前",
+    "to": "目前",
+    "why": "\"Current\"."
+  },
+  {
+    "from": "選項卡",
+    "to": "分頁",
+    "why": "\"Tab\"."
+  },
+  {
+    "from": "獲取",
+    "to": "取得",
+    "why": "\"Get/fetch\"."
+  },
+  {
+    "from": "模板",
+    "to": "範本",
+    "why": "\"Template\"."
+  },
+  {
+    "from": "超時",
+    "to": "逾時",
+    "why": "\"Timed out\"."
+  },
+  {
+    "from": "批准",
+    "to": "核准",
+    "why": "\"Approve\"."
+  },
+  {
+    "from": "響應",
+    "to": "回應",
+    "why": "\"Response\"."
+  },
+  {
+    "from": "滾動",
+    "to": "捲動",
+    "why": "\"Scroll\"."
+  },
+  {
+    "from": "評審人",
+    "to": "審查者",
+    "why": "\"Reviewer\"; before the 評審 rule."
+  },
+  {
+    "from": "評審",
+    "to": "審查",
+    "why": "\"Review\"."
+  },
+  {
+    "from": "編碼代理",
+    "to": "程式開發代理",
+    "why": "\"Coding agent\"; 編碼 means encoding in Taiwan."
+  },
+  {
+    "from": "配置檔案",
+    "to": "設定檔",
+    "why": "\"Profile\"/\"config file\"; before the 配置 rule."
+  },
+  {
+    "from": "配置",
+    "to": "設定",
+    "why": "\"Configure\"/\"configuration\" (執行/除錯設定, 已設定的主機)."
+  },
+  {
+    "from": "臺",
+    "to": "台",
+    "why": "這台／平台 is the everyday form in Taiwan UI copy."
+  },
+  {
+    "from": "倉庫",
+    "to": "儲存庫",
+    "why": "\"Repository\"."
+  },
+  {
+    "from": "[只隻]讀",
+    "to": "唯讀",
+    "why": "\"Read-only\"; OpenCC sometimes turns 只读 into 隻讀."
+  },
+  {
+    "from": "控制台",
+    "to": "主控台",
+    "why": "\"Console\" (SQL console, browser console)."
+  },
+  {
+    "from": "(?<!重)新建(?!立)",
+    "to": "新增",
+    "why": "\"New …\" actions (新增連線, 新增主控台); 重新建立 and 新建立 mean (re)created."
+  },
+  {
+    "from": "斷開(連線|連接)",
+    "to": "中斷$1",
+    "why": "\"Disconnect\"."
+  },
+  {
+    "from": "(影響|取得|只顯示前) (\\{\\{value\\d\\}\\}|\\d+) 行",
+    "to": "$1 $2 列",
+    "why": "Result rows are 列 in Taiwan; 行 stays where it means lines of text or code."
+  },
+  {
+    "from": "^(\\{\\{value0\\}\\}|\\d+) 行$",
+    "to": "$1 列",
+    "why": "A bare row count (\"{{value0}} rows\"); line counts carry more words."
+  },
+  {
+    "from": "^(已匯出|共) (\\{\\{value0\\}\\}) 行$",
+    "to": "$1 $2 列",
+    "why": "Database result row counts (\"Exported N rows\", \"N total\") are 列 in Taiwan."
+  },
+  {
+    "from": "^(匯出已載入的|計算總)行(數?)$",
+    "to": "$1列$2",
+    "why": "Database grid actions on rows (\"Export Loaded Rows\", \"Count rows\")."
+  },
+  {
+    "from": "^計數查詢沒有返回任何行。$",
+    "to": "計數查詢沒有傳回任何列。",
+    "why": "Database row count error; Taiwan uses 傳回 and 列."
+  },
+  {
+    "from": "^調整 (\\{\\{value0\\}\\}) 列寬$",
+    "to": "調整 $1 欄寬",
+    "why": "Database grid column resize; a column is 欄 in Taiwan (列 is a row)."
+  },
+  {
+    "from": "^選擇一個單元格以檢視它的值。$",
+    "to": "選取一個儲存格以檢視它的值。",
+    "why": "Database grid cell (儲存格); notebook cells keep their existing wording."
+  },
+  {
+    "from": "^刪除所選(的)?行$",
+    "to": "刪除所選$1列",
+    "why": "Database grid \"Delete Rows\": table rows are 列 in Taiwan. Anchored so the Markdown table editor (which uses 行 for rows and 列 for columns) is untouched."
+  },
+  {
+    "from": "^新增一行$",
+    "to": "新增一列",
+    "why": "Database grid \"Add Row\"."
+  },
+  {
+    "from": "^(這一|這個資料表沒有主鍵，所以不能編輯它的)行(將被刪除。還原後才能編輯。|。)$",
+    "to": "$1列$2",
+    "why": "Database grid row messages; rows are 列 in Taiwan."
+  },
+  {
+    "from": "^二進位制值不能在這裡編輯。$",
+    "to": "二進位值不能在這裡編輯。",
+    "why": "Database grid: Taiwan says 二進位; other features’ strings keep their wording."
+  },
+  {
+    "from": "^這個值只加載了開頭部分，所以不能在這裡編輯。$",
+    "to": "這個值只載入了開頭部分，所以不能在這裡編輯。",
+    "why": "Database grid: \"loaded\" is 載入 in Taiwan."
+  },
+  {
+    "from": "^提交時會在同一個事務中執行這些語句，值以引數形式傳送。$",
+    "to": "提交時會在同一個交易中執行這些語句，值以參數形式傳送。",
+    "why": "Database edits preview: a transaction is 交易 and a SQL parameter is 參數 in Taiwan (引數 is a function argument)."
+  },
+  {
+    "from": "^這一行的主鍵沒有完整(?:加載|載入)，所以不能修改它。$",
+    "to": "這一列的主鍵沒有完整載入，所以不能修改它。",
+    "why": "Database grid: rows are 列 and \"loaded\" is 載入 in Taiwan."
+  },
+  {
+    "from": "^(主機和埠以 SSH 主機的角度填寫，例如 localhost 或)內網地址。$",
+    "to": "$1內部網路位址。",
+    "why": "Database connection form: a network address is 位址 in Taiwan."
+  },
+  {
+    "from": "事務",
+    "to": "交易",
+    "why": "\"Transaction\" (database); OpenCC turns 事务 into 交易 only inside some phrases."
+  },
+  {
+    "from": "(?<=提交)併(?=關閉)",
+    "to": "並",
+    "why": "\"Commit and close\"; OpenCC reads 提交并 as 提交併."
+  },
+  {
+    "from": "外部索引鍵",
+    "to": "外鍵",
+    "why": "\"Foreign key\"; OpenCC uses Microsoft's 外部索引鍵 but leaves 主鍵, so the pair would not match."
+  },
+  {
+    "from": "檔案型別",
+    "to": "檔案類型",
+    "why": "\"File type\"; OpenCC writes 型別 (a programming type), but a kind of file is 類型."
+  },
+  {
+    "from": "轉儲",
+    "to": "傾印",
+    "why": "\"Dump\"; Taiwan database tools (Navicat, SQL Server docs) say 傾印."
+  },
+  {
+    "from": "· 行：",
+    "to": "· 列：",
+    "why": "Dump progress row counts (\"Rows: N\"); rows are 列 in Taiwan."
+  },
+  {
+    "from": "^每個 INSERT 的行數$",
+    "to": "每個 INSERT 的列數",
+    "why": "Dump option \"Rows per INSERT\"."
+  },
+  {
+    "from": "把其中的行寫成",
+    "to": "把其中的資料列寫成",
+    "why": "Export dialog: a table's rows are 資料列 in Taiwan."
+  },
+  {
+    "from": "^後台任務$",
+    "to": "背景任務",
+    "why": "\"Background jobs\"; Taiwan says 背景. Anchored so upstream strings stay as they are."
+  },
+  {
+    "from": "^匯出內容會超過 \\{\\{value0\\}\\} 個字元。請減少匯出的行或列。$",
+    "to": "匯出內容會超過 {{value0}} 個字元。請減少匯出的列或欄。",
+    "why": "\"The export would pass {{value0}} characters. Export fewer rows or columns.\" (database grid); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^Orca 已不再儲存 \\{\\{value0\\}\\} 個超過 \\{\\{value1\\}\\} 字元的值的完整內容（只儲存有限的量，優先保留最新的結果），因此沒有寫出任何內容。請重新執行查詢後再試一次。$",
+    "to": "Orca 已不再保存 {{value0}} 個超過 {{value1}} 字元的值的完整內容（只保存有限的量，優先保留最新的結果），因此沒有寫出任何內容。請重新執行查詢後再試一次。",
+    "why": "\"Orca no longer holds the whole text of {{value0}} values longer than {{value1}} characters (it keeps a limited amount, newest results first), so nothing was written. Run the query again, then try again.\" (database grid); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^訪問方法$",
+    "to": "存取方法",
+    "why": "\"Access method\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^下一個自增值$",
+    "to": "下一個自動遞增值",
+    "why": "\"Next auto-increment value\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^排序規則$",
+    "to": "定序",
+    "why": "\"Collation\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^相容級別$",
+    "to": "相容性層級",
+    "why": "\"Compatibility level\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^包含型別$",
+    "to": "自主類型",
+    "why": "\"Containment\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^伺服器報告的設定。$",
+    "to": "伺服器回報的設定。",
+    "why": "\"Settings as the server reports them.\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^永續性$",
+    "to": "持久性",
+    "why": "\"Durability\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^版本型別$",
+    "to": "版本類型",
+    "why": "\"Edition\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^檔案組$",
+    "to": "檔案群組",
+    "why": "\"Filegroup\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^空閒頁數$",
+    "to": "可用頁數",
+    "why": "\"Free pages\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^區域設定提供程式$",
+    "to": "地區設定提供者",
+    "why": "\"Locale provider\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^鎖升級$",
+    "to": "鎖定擴大",
+    "why": "\"Lock escalation\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^頁大小$",
+    "to": "頁面大小",
+    "why": "\"Page size\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^分割槽鍵$",
+    "to": "分割區鍵",
+    "why": "\"Partition key\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^所屬分割槽表$",
+    "to": "所屬分割表",
+    "why": "\"Partition of\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^持久化方式$",
+    "to": "保存方式",
+    "why": "\"Persistence\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^已填充資料$",
+    "to": "已填入資料",
+    "why": "\"Populated\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^讀已提交快照$",
+    "to": "讀取認可快照",
+    "why": "\"Read committed snapshot\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^恢復模式$",
+    "to": "復原模式",
+    "why": "\"Recovery model\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^行格式$",
+    "to": "列格式",
+    "why": "\"Row format\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^行級安全$",
+    "to": "資料列層級安全性",
+    "why": "\"Row-level security\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^行數（估計）$",
+    "to": "列數（估計）",
+    "why": "\"Rows (estimated)\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^安全型別$",
+    "to": "安全性類型",
+    "why": "\"Security\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "^時態型別$",
+    "to": "時態類型",
+    "why": "\"Temporal type\" (database Properties); OpenCC keeps Mainland wording or reads 行/列 as rows/columns. Anchored so other strings stay as they are."
+  },
+  {
+    "from": "口令",
+    "to": "密碼",
+    "why": "\"Passphrase\" (SSH keys); 口令 is Mainland usage, Taiwan UI copy says 密碼."
+  },
+  {
+    "from": "^無法比較二進位制檔案。$",
+    "to": "無法比較二進位檔案。",
+    "why": "Editor revision compare: Taiwan says 二進位."
+  },
+  {
+    "from": "^跟蹤 \\{\\{upstream\\}\\}$",
+    "to": "追蹤 {{upstream}}",
+    "why": "Branch status details: \"Tracking origin/main\"; Taiwan says 追蹤."
+  },
+  {
+    "from": "並在後台 fetch",
+    "to": "並在背景 fetch",
+    "why": "Branch status settings: \"in the background\"; Taiwan says 背景."
+  },
+  {
+    "from": "^在後台對目前工作區的儲存庫",
+    "to": "在背景對目前工作區的儲存庫",
+    "why": "Auto fetch setting: \"in the background\"; Taiwan says 背景."
+  },
+  {
+    "from": "合並",
+    "to": "合併",
+    "why": "\"Merge\"; OpenCC turns 合并 into 合並, but Taiwan UI copy (125 other strings here) writes 合併."
+  },
+  {
+    "from": "檔案型別",
+    "to": "檔案類型",
+    "why": "\"File type\"; OpenCC turns 类型 into 型別, which Taiwan UI copy uses only for programming types."
+  },
+  {
+    "from": "目標執行時",
+    "to": "目標執行階段",
+    "why": "\".NET target runtime (RID)\"; OpenCC turns 运行时 into 執行時."
+  },
+  {
+    "from": "移到回收站",
+    "to": "移到資源回收筒",
+    "why": "Windows \"Recycle Bin\"; Taiwan Windows names it 資源回收筒."
+  }
+]
