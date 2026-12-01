@@ -1,0 +1,111 @@
+/* Debugger gutter and paused-line decorations (JetBrains-style red dot, highlighted line). */
+
+.monaco-editor .orca-debug-breakpoint::before,
+.monaco-editor .orca-debug-logpoint::before,
+.monaco-editor .orca-debug-execution-arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Set by use-monaco-debug-decorations only while the mouse is over the breakpoint column. */
+.monaco-editor.orca-debug-gutter-hover .margin-view-overlays,
+.monaco-editor.orca-debug-gutter-hover .margin-view-overlays *,
+.monaco-editor.orca-debug-gutter-hover .glyph-margin-widgets * {
+  cursor: pointer;
+}
+
+.monaco-editor .orca-debug-breakpoint::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--destructive);
+}
+
+.monaco-editor .orca-debug-execution-line {
+  background: color-mix(in srgb, var(--git-decoration-modified) 22%, transparent);
+}
+
+.monaco-editor .orca-debug-execution-arrow::after {
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--git-decoration-modified);
+}
+
+/* Paused on a breakpoint: one glyph, the arrow carrying the breakpoint's dot, never two stacked. */
+.monaco-editor .orca-debug-execution-arrow-on-breakpoint::after {
+  width: 14px;
+  height: 12px;
+  border: 0;
+  background: var(--git-decoration-modified);
+  clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%);
+}
+
+.monaco-editor .orca-debug-execution-arrow-on-breakpoint::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: var(--destructive);
+}
+
+.monaco-editor .orca-debug-paused-mark-logpoint::before {
+  border-radius: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.monaco-editor .orca-debug-paused-mark-unverified::before,
+.monaco-editor .orca-debug-paused-mark-disabled::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--destructive);
+}
+
+.monaco-editor .orca-debug-paused-mark-disabled::before {
+  box-shadow: inset 0 0 0 1.5px var(--muted-foreground);
+}
+
+/* Conditional: a dot with a white bar across it. */
+.monaco-editor .orca-debug-breakpoint-conditional::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+  background: var(--background);
+}
+
+/* Logpoint: a diamond, since it logs instead of pausing. */
+.monaco-editor .orca-debug-logpoint::before {
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--destructive);
+}
+
+/* Unverified: the adapter could not bind it, so only the outline shows. */
+.monaco-editor .orca-debug-breakpoint-unverified::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--destructive);
+}
+
+.monaco-editor .orca-debug-breakpoint-disabled::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--muted-foreground);
+}
+
+/* Inline values while paused, e.g. `total = 6, i = 4` at the end of the line. */
+.monaco-editor .orca-debug-inline-value {
+  color: var(--muted-foreground);
+  font-style: italic;
+}
