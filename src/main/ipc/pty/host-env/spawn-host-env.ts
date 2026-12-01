@@ -298,6 +298,7 @@ async function resolvePtySpawnHostEnvForAct(args: PtySpawnHostEnvArgs): Promise<
       agentsOnPath,
       claudeSubagentNavigationEnabled: ptySettings?.claudeSubagentNavigationEnabled,
       claudeSideloadRefused,
+      dotnetContainerToolchain: ptySettings?.dotnetContainerToolchain === true,
       networkProxySettings: ptySettings,
       routeBrowserOpensToClient: deps.runtime?.shouldRelayTerminalBrowserOpens?.(),
       hasPairedRemoteClients,

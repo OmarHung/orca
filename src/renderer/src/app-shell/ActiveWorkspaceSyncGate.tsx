@@ -7,6 +7,7 @@ import { useWebSessionTabsSync } from '../runtime/web-session-tabs-sync/use-web-
 import { useVisibleReviewRefreshReporting } from '../store/slices/hosted-review/refresh/use-visible-review-refresh-reporting'
 import { useRemoteHostPRAutoRefreshCadence } from '../store/github/refresh/use-remote-host-pr-auto-refresh-cadence'
 import { useBotPanelMemory } from '../components/bots/use-bot-panel-memory'
+import { useGitAutoFetch } from '../components/git-branch-status/use-git-auto-fetch'
 import { LazyBackgroundService } from './LazyBackgroundService'
 
 const GitStatusPolling = lazy(() =>
@@ -34,6 +35,11 @@ function BotPanelMemory(): null {
   return null
 }
 
+function GitAutoFetch({ enabled }: { enabled: boolean }): null {
+  useGitAutoFetch({ enabled })
+  return null
+}
+
 /** Hosts services that track the active workspace, so a switch re-renders these nodes instead of App. */
 export function ActiveWorkspaceSyncGate(): React.JSX.Element {
   // Session readiness never reverts, so mounting at ready matches the old enabled flag.
@@ -57,6 +63,7 @@ export function ActiveWorkspaceSyncGate(): React.JSX.Element {
           <GitStatusPolling />
         </LazyBackgroundService>
       ) : null}
+      <GitAutoFetch enabled={workspaceSessionReady} />
       {/* Watch files above Explorer so editor changes still arrive on Source Control/Checks. */}
       {hasOpenFiles || hasActiveWorkspace || hasSourceControlSections ? (
         <LazyBackgroundService boundaryId="app.background.editor-external-watch">

@@ -24,6 +24,14 @@ import {
   getSourceControlGroupOrderSearchEntry
 } from './git-search'
 import { KeepLocalMainUpToDateSetting } from './KeepLocalMainUpToDateSetting'
+import {
+  GitBranchStatusSettings,
+  gitBranchStatusSettingsMatchSearch
+} from './GitBranchStatusSettings'
+import {
+  GitCherryPickRecordOriginSetting,
+  gitCherryPickRecordOriginSettingMatchesSearch
+} from './GitCherryPickRecordOriginSetting'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { SettingsRow, SettingsSegmentedControl } from '../form-controls/SettingsFormControls'
@@ -148,6 +156,20 @@ export function GitPane({
     matchesSettingsSearch(searchQuery, getSourceControlGroupOrderSearchEntry()) ? (
       <SourceControlGroupOrderSetting
         key="source-control-group-order"
+        settings={settings}
+        updateSettings={updateSettings}
+      />
+    ) : null,
+    gitCherryPickRecordOriginSettingMatchesSearch(searchQuery) ? (
+      <GitCherryPickRecordOriginSetting
+        key="git-cherry-pick-record-origin"
+        settings={settings}
+        updateSettings={updateSettings}
+      />
+    ) : null,
+    gitBranchStatusSettingsMatchSearch(searchQuery) ? (
+      <GitBranchStatusSettings
+        key="git-branch-status"
         settings={settings}
         updateSettings={updateSettings}
       />

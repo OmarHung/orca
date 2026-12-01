@@ -8,6 +8,7 @@ import {
   type SupportedUiLocale
 } from '../../shared/i18n/ui-locale'
 import { UI_LANGUAGE_SYSTEM, type UiLanguage } from '../../shared/i18n/ui-language'
+import { withForkLocaleLoaders } from './fork-locale-overlay'
 
 let languageGeneration = 0
 
@@ -28,7 +29,7 @@ const LAZY_LOCALE_LOADERS: Record<
   'zh-Hant': () => import('../../renderer/src/i18n/locales/zh-Hant.json')
 }
 const LAZY_LOCALE_LOADER_MAP = new Map<string, () => Promise<{ default: Record<string, unknown> }>>(
-  Object.entries(LAZY_LOCALE_LOADERS)
+  Object.entries(withForkLocaleLoaders(LAZY_LOCALE_LOADERS))
 )
 
 // Initializes synchronously, so startup dialogs can translate before settings load.

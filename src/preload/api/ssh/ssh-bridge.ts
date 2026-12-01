@@ -19,6 +19,7 @@ import {
   admitSshDetectedPorts
 } from '../../../shared/remote-runtime/ssh/ssh-retained-payload-admission'
 import type { FilesystemPathFlavor } from '../../../shared/file-access/filesystem-path-flavor'
+import type { SshCredentialSubmitResult } from '../../../shared/ssh-saved-passphrase-types'
 import type { PreloadApi } from '../../api-types'
 
 export const sshApi = {
@@ -185,6 +186,7 @@ export const sshApi = {
       kind: 'passphrase' | 'password' | 'keyboard-interactive'
       detail: string
       echo?: boolean
+      canRemember?: boolean
     }) => void
   ): (() => void) => {
     const listener = (
@@ -195,6 +197,7 @@ export const sshApi = {
         kind: 'passphrase' | 'password' | 'keyboard-interactive'
         detail: string
         echo?: boolean
+        canRemember?: boolean
       }
     ) => callback(data)
     return subscribeToIpc('ssh:credential-request', listener)
@@ -206,6 +209,14 @@ export const sshApi = {
     return subscribeToIpc('ssh:credential-resolved', listener)
   },
 
-  submitCredential: (args: { requestId: string; value: string | null }): Promise<void> =>
-    ipcRenderer.invoke('ssh:submitCredential', args)
+  submitCredential: (args: {
+    requestId: string
+    value: string | null
+    remember?: boolean
+  }): Promise<SshCredentialSubmitResult> => ipcRenderer.invoke('ssh:submitCredential', args),
+
+  listSavedPassphrases: (): Promise<string[]> => ipcRenderer.invoke('ssh:listSavedPassphrases'),
+
+  forgetSavedPassphrase: (args: { keyPath: string }): Promise<void> =>
+    ipcRenderer.invoke('ssh:forgetSavedPassphrase', args)
 } satisfies PreloadApi['ssh']

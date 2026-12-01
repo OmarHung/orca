@@ -6,6 +6,7 @@ import { gitFastForward, gitFetch, gitPull, gitPush } from '../../git/remotes/re
 import { getRemoteCommitUrl, getRemoteFileUrl } from '../../git/remotes/repo-remote-queries'
 import { awaitWindowsHostGitEnvironmentReady } from '../../git/command-runner/host-routing/windows-host-git-environment'
 import { gitExecFileAsync } from '../../git/command-runner/git-exec-file'
+import { runLocalGitBranchAction } from '../../git/git-branch-action'
 import {
   abortMerge,
   abortRebase,
@@ -175,6 +176,7 @@ export function createLocalGitProvider(options: LocalGitProviderOptions = {}): L
       gitFastForward(worktreePath, pushTarget, interactive),
     rebaseFromBase: async (worktreePath, baseRef) =>
       (await remoteRebaseModule()).gitPullRebaseFromBase(worktreePath, baseRef, interactive),
+    runBranchAction: (worktreePath, action) => runLocalGitBranchAction(worktreePath, action, base),
     fetchRemote: (worktreePath, pushTarget, forSync) =>
       gitFetch(worktreePath, pushTarget, interactive, forSync),
     syncForkDefaultBranch: async (worktreePath, expectedUpstream, resolveForkParent) =>

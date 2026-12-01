@@ -10,13 +10,12 @@ import type {
 import { isSpendWithoutLimit } from '../../../../../shared/agent-usage/display/usage-provider-windows'
 import { getBlockedUsageWindows } from '../../../../../shared/agent-usage/rate-limits/rate-limit-spent-windows'
 import {
-  getDisplayedUsagePercentage,
   normalizeUsagePercentageDisplay,
   clampUsedPercent
 } from '../../../../../shared/agent-usage/display/usage-percentage-display'
 import { useResetCountdownClock } from '@/components/status-bar/usage/useResetCountdownClock'
 import { formatCompactExtraUsage } from './format-compact-extra-usage'
-import { usageBarClass } from './usage-health-tone'
+import { UsagePaceBar } from '../UsagePaceBar'
 import { formatWindowLabel } from '../../../../../shared/agent-usage/rate-limits/rate-limit-window-label'
 import { formatResetDuration } from '../../../../../shared/agent-usage/rate-limits/rate-limit-reset-format'
 import { formatBareUsagePercentage, formatUsagePercentageLabel } from './usage-percentage-label'
@@ -146,12 +145,13 @@ export function InlineUsageBars({
             }${blockedReason ? `, ${blockedReason}` : ''}`}
           >
             <span className="truncate">{window.label}</span>
-            <div className="h-1 overflow-hidden rounded-full bg-muted">
-              <div
-                className={`h-full rounded-full ${usageBarClass(window.used, blocker ? 'plain' : 'health')}`}
-                style={{ width: `${getDisplayedUsagePercentage(window.used, display)}%` }}
-              />
-            </div>
+            <UsagePaceBar
+              window={window.source}
+              display={display}
+              now={now}
+              plain={blocker !== undefined}
+              className="h-1 min-w-0"
+            />
             <span className="text-right tabular-nums">
               {formatBareUsagePercentage(window.used, display, t)}
             </span>

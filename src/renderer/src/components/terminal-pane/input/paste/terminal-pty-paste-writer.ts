@@ -1,11 +1,13 @@
 import type { PtyTransport } from '../../pty-transport/pty-transport-types'
 import type { TerminalInputKind } from '../../../../../../shared/terminal/input/terminal-input-kind'
 import { noteTerminalWebglAtlasTyping } from '@/lib/pane-manager/terminal-rendering/terminal-webgl-atlas-rebuild-interaction'
+import { reportTerminalOtherInput } from '../../terminal-pane-manager-registry'
 
 type TerminalPastePtyWriter = Pick<
   PtyTransport,
   'sendInput' | 'sendInputAccepted' | 'sendInputBatchAccepted'
->
+> &
+  Partial<Pick<PtyTransport, 'getPtyId'>>
 
 export function writeTerminalPastePtyInput(
   transport: TerminalPastePtyWriter | undefined,
@@ -19,6 +21,7 @@ export function writeTerminalPastePtyInput(
   if (inputKind === 'driving') {
     noteTerminalWebglAtlasTyping()
   }
+  reportTerminalOtherInput(transport.getPtyId?.(), data)
   // sendInput only queues writes; await sendInputAccepted so paste chunking respects PTY backpressure.
   const accepted = signal
     ? transport.sendInputAccepted?.(data, inputKind, { signal })

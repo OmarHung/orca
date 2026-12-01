@@ -9,6 +9,7 @@ import {
   collectSearchKeywordDiagnostics,
   reportSearchKeywordTranslatorAliases
 } from '../catalog-validation/verify-localization-catalog-search-keywords.mjs'
+import { readForkMergedCatalog } from '../../fork-maintenance/fork-locale-overlay-files.mjs'
 
 const EN_CATALOG_PATH = path.join('src', 'renderer', 'src', 'i18n', 'locales', 'en.json')
 const PLACEHOLDER_RE = /\{\{[^}]+\}\}/g
@@ -229,7 +230,7 @@ export async function main(root = process.cwd()) {
   try {
     const [extractedCatalog, englishCatalog, keyEvidence] = await Promise.all([
       extractToTemporaryCatalog(root, tempDir),
-      fs.readFile(path.join(root, EN_CATALOG_PATH), 'utf8').then(JSON.parse),
+      readForkMergedCatalog(path.join(root, EN_CATALOG_PATH)),
       collectSourceKeyEvidence(root)
     ])
     const result = compareExtraction(extractedCatalog, englishCatalog, keyEvidence.keywordSpecs)

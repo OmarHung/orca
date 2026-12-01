@@ -15,6 +15,7 @@ import {
 import { captureTerminalDropTarget } from './terminal-drop-target'
 import { resolveTerminalDropTargetShell } from './terminal-drop-shell'
 import { writeTerminalDropPathsToCapturedTarget } from './terminal-drop-path-writer'
+import { recordTerminalImageDrops } from '../../terminal-image-paste-history'
 import { resolveInternalTerminalDropPane } from './terminal-drop-pane-resolution'
 import { showTerminalDropWriteFailure } from './terminal-drop-write-failure'
 import type { TerminalDropWriteFailureReason } from './terminal-drop-write-failure'
@@ -146,6 +147,10 @@ export async function handleInternalTerminalFileDrop({
         recordRecentTerminalImage(pane.terminal, paths[index])
       }
     }
+    recordTerminalImageDrops(
+      { tabId, pane, paths, connectionId: runtimeEnvironmentId ? null : connectionId },
+      writeResult.pathsWritten
+    )
   }
   if (writeResult.skippedControlPaths && pathCount === 0 && !writeResult.failureReason) {
     return { status: 'rejected', reason: 'control-characters' }

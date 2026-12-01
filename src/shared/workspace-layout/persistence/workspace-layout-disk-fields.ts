@@ -201,7 +201,8 @@ const FILE = {
   readOnly: own('file', 'readOnly'),
   liveTail: own('file', 'liveTail'),
   isUntitled: own('file', 'isUntitled'),
-  deleteUntouchedOnClose: own('file', 'deleteUntouchedOnClose')
+  deleteUntouchedOnClose: own('file', 'deleteUntouchedOnClose'),
+  staysInOpeningWorkspace: own('file', 'staysInOpeningWorkspace')
 } as const satisfies Record<keyof PersistedOpenFile, DiskFieldWritten>
 
 const BROWSER = {

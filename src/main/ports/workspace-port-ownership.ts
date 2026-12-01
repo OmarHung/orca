@@ -28,7 +28,12 @@ import {
   readPortListener,
   type WorkspacePortProbeSource
 } from './local-workspace-port-scanner'
-import type { WorkspacePortScanOptions } from './local-workspace-port-scan-state'
+import {
+  forwardedContainerListener,
+  isContainerPortForwarder,
+  stopForwardedContainerListener
+} from '../dotnet-container/dotnet-container-ports'
+import type { RawListeningPort, WorkspacePortScanOptions } from './local-workspace-port-scan-state'
 import {
   getCachedStoreWorkspacePortProbeSnapshot,
   type PortProbeStore,
@@ -157,7 +162,6 @@ export async function killWorkspacePort(
   if (pid === process.pid) {
     return { ok: false, reason: 'Orca cannot stop its own process.' }
   }
-
   const deadline = monotonicNow() + STOP_OWNERSHIP_BUDGET_MS
   const timedOut = {
     ok: false,
@@ -217,10 +221,27 @@ export async function killWorkspacePort(
         reason: 'Workspace ownership changed. Rescan before stopping the process.'
       }
     }
-    return monotonicNow() >= deadline ? timedOut : signalPortOwner(pid)
+    return monotonicNow() >= deadline ? timedOut : stopPortOwner(pid, live.listener)
   } finally {
     scan.release()
   }
+}
+
+async function stopPortOwner(
+  pid: number,
+  listener: RawListeningPort
+): Promise<WorkspacePortKillResult> {
+  // Why: this pid is the Docker engine's forwarder (Docker Desktop, OrbStack…); SIGTERM would stop Docker.
+  const containerListener = forwardedContainerListener(pid, listener.port)
+  if (containerListener) {
+    return (await stopForwardedContainerListener(containerListener))
+      ? { ok: true }
+      : { ok: false, reason: "Could not stop the program in Orca's .NET container." }
+  }
+  if (isContainerPortForwarder(listener)) {
+    return { ok: false, reason: 'Docker forwards this port; stop its container instead.' }
+  }
+  return signalPortOwner(pid)
 }
 
 function signalPortOwner(pid: number): WorkspacePortKillResult {

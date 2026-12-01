@@ -5,6 +5,7 @@ import {
 } from '../policy/cookie-import-exclusions'
 import { normalizeCookieImportDomain } from '../policy/cookie-domain'
 import { isExpiredImportRow } from '../browser-cookie-import-write'
+import { isBrowserInternalChromiumPartition } from '../sources/browser-cookie-source-partition'
 import { chromiumTimestampToUnix } from '../sources/chromium-cookie-time'
 import { databaseSameSite } from '../sources/browser-cookie-validation'
 import {
@@ -36,6 +37,7 @@ export function scanChromiumCookieRows(
   context: ChromiumRowScanContext
 ): BrowserCookieImportResult | null {
   const { sourceRows, sourceKey, plannedSourceRows, partitionBySourceRow } = context
+  let browserInternalSkipped = 0
 
   let v11KeyringFailed = 0
   let v12KeyringFailed = 0
@@ -50,6 +52,11 @@ export function scanChromiumCookieRows(
     }
     if (isNonTransplantableCookieDomain(domain)) {
       context.nonTransplantableSkipped++
+      continue
+    }
+    if (isBrowserInternalChromiumPartition(sourceRow, context.sourceColumns)) {
+      browserInternalSkipped++
+      context.skipped++
       continue
     }
 
@@ -153,6 +160,9 @@ export function scanChromiumCookieRows(
   diag(
     `  skipped ${context.integritySkipped} Google integrity cookies (SIDCC/STRP/AEC) and ${context.nonTransplantableSkipped} non-transplantable-domain cookies`
   )
+  if (browserInternalSkipped > 0) {
+    diag(`  skipped ${browserInternalSkipped} cookies partitioned under browser-internal pages`)
+  }
   context.googleCookiesSkipped = context.nonTransplantableSkipped
   const keyringCause =
     sourceKey?.mode === 'aes-128-cbc'

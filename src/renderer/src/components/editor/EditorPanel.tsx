@@ -16,10 +16,12 @@ import {
   EditorCommandOwnerContext
 } from './commands/editor-command-owner-context'
 import { useInvalidateEditorFocusOnOwnershipLoss } from './commands/pending-editor-focus-request'
+import { resolveAdjacentDiffOpener } from './open-adjacent-diff-file'
 import { canUseChangesModeForFile } from './view-mode/editor-panel-file-mode'
 import { repoFileHasGitBaseline } from './view-mode/changes-mode-git-baseline'
 import { useFolderGitMarkerPresent } from './view-mode/folder-git-marker'
 import { getEditorPanelRenderModel } from './panel/editor-panel-render-model'
+import { isChangeMarkersUntrackedPath } from './change-markers/change-markers-baseline'
 import { useEditorCmdSaveRequest } from './save/commands/useEditorCmdSaveRequest'
 import { useEditorPanelContentState } from './loading/useEditorPanelContentState'
 import { useMarkdownPreviewShortcut } from './view-mode/useMarkdownPreviewShortcut'
@@ -43,6 +45,7 @@ import { editorPanelFileActions } from './panel/editor-panel-file-actions'
 import { runAfterEditorFramesFlush } from './save/flush/editor-pending-flush'
 import { useEditorPanelReloadFromDisk } from './external-changes/reload-from-disk/useEditorPanelReloadFromDisk'
 import { appStoreActions } from '@/store/actions'
+import { useRevisionCompareStore } from './revision-compare/revision-compare-store'
 
 function EditorPanelInner({
   activeFileId: activeFileIdProp,
@@ -113,15 +116,21 @@ function EditorPanelInner({
   const activeFileHasGitBaseline =
     useAppStore((s) => !activeFile || repoFileHasGitBaseline(s, activeFile)) &&
     folderGitMarkerPresent !== false
-  const requestedChangesMode =
+  const canUseChangesMode =
     !!activeFile &&
     activeFile.mode === 'edit' &&
     activeFileHasGitBaseline &&
-    canUseChangesModeForFile(activeFile) &&
-    editorViewMode[activeFile.id] === 'changes'
+    canUseChangesModeForFile(activeFile)
+  const requestedChangesMode = canUseChangesMode && editorViewMode[activeFile.id] === 'changes'
+  const changeMarkersEnabled = useAppStore((s) => s.settings?.editorChangeMarkersEnabled !== false)
+  const isUntrackedFile =
+    !!activeFile && isChangeMarkersUntrackedPath(gitStatusEntries, activeFile.relativePath)
+  const wantsChangeMarkers =
+    canUseChangesMode && !requestedChangesMode && changeMarkersEnabled && !isUntrackedFile
   const { fileContents, diffContents, reloadContent } = useEditorPanelContentState({
     activeFile,
-    isChangesMode: requestedChangesMode,
+    // Why: change markers read the same HEAD side of the diff that Changes mode renders.
+    isChangesMode: requestedChangesMode || wantsChangeMarkers,
     openFiles,
     gitStatusEntries,
     editorViewMode,
@@ -133,11 +142,11 @@ function EditorPanelInner({
     reloadContent,
     isVisible
   })
-  const isChangesMode =
-    requestedChangesMode &&
+  const isTextFileLoaded =
     !!activeFile &&
     !fileContents[activeFile.id]?.isBinary &&
     !fileContents[activeFile.id]?.loadError
+  const isChangesMode = requestedChangesMode && isTextFileLoaded
   const {
     renameDialogFile,
     renameError,
@@ -215,6 +224,8 @@ function EditorPanelInner({
     isChangesMode,
     hasGitBaseline: activeFileHasGitBaseline,
     canOpenWorkspaceFileBrowser,
+    changeMarkersEnabled,
+    isChangeMarkersEligible: canUseChangesMode && isTextFileLoaded && !isUntrackedFile,
     ...customEditors
   })
 
@@ -236,6 +247,8 @@ function EditorPanelInner({
   }
   const applyEditorToggle = (next: EditorToggleValue): void => {
     const fileId = activeFile.id
+    // Why: picking a view mode leaves a "Compare with Branch/Revision" diff.
+    useRevisionCompareStore.getState().clearBaseline(fileId)
     if (activeFile.mode === 'diff' && model.isMarkdown && next === 'rich') {
       handleOpenDiffTargetFile('rich')
       return
@@ -297,7 +310,11 @@ function EditorPanelInner({
     <EditorCommandOwnerContext value={isCmdSaveOwner}>
       <EditorAutoFocusOwnerContext value={isCmdSaveOwner}>
         {/* Split panes need independent bridges between diff editors and header controls. */}
-        <DiffNavigationProvider>
+        <DiffNavigationProvider
+          resolveAdjacentFileOpener={(direction) =>
+            activeFile ? resolveAdjacentDiffOpener(activeFile, direction) : null
+          }
+        >
           <EditorPanelShell
             panelRef={setPanelRef}
             activeFile={viewedFile}

@@ -28,6 +28,7 @@ import {
 } from '../../../shared/keybindings/text-input-shortcut-policy'
 import { resolveWindowShortcutDispatch } from '../../../shared/keybindings/window-shortcut-dispatch'
 import { claimChordForPlugin } from '../../plugins/commands/plugin-chord-claims'
+import { codeEditorOwnsShortcut } from '../../code-navigation/code-editor-shortcut-ownership'
 
 export function installMainWindowShortcutRouting(args: {
   focus: MainWindowFocusLifecycle
@@ -204,6 +205,11 @@ export function installMainWindowShortcutRouting(args: {
       (process.platform === 'darwin' ? !input.control : !input.meta) &&
       (input.code === 'KeyB' || keyTokenFromInput(input, process.platform) === 'K')
     ) {
+      return
+    }
+
+    // A focused code editor owns its JetBrains-style navigation chords (Cmd/Ctrl+B …).
+    if (codeEditorOwnsShortcut(mainWindow.webContents.id, input, process.platform, keybindings)) {
       return
     }
 

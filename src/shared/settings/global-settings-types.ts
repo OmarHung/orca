@@ -19,6 +19,7 @@ import type { PersistedNativeChatSessionOptions } from '../native-chat/input/nat
 import type { AgentChatPermissionMode } from '../agent-launch/permissions/agent-chat-permission-mode'
 import type { CommitMessageAiSettings } from '../source-control/ai/generation/commit-message-ai-types'
 import type { HostSettingOverrides } from '../execution-host/host-setting-overrides'
+import type { GitEditorIntegrationSettings } from '../git-editor-integration-settings-types'
 import type {
   ClaudeManagedAccount,
   ClaudeManagedAccountRuntimeSelection,
@@ -481,6 +482,8 @@ export type GlobalSettings = GlobalSettingsBase & {
   experimentalWslHostsDefaultedOn?: boolean
   /** Declined the add-project offer to run a `\\wsl.localhost` project's distro as a host. */
   wslHostOfferDismissed?: boolean
+  /** Fork: run .NET 5-and-older projects in Orca's Docker container (runs, debugging, terminals). */
+  dotnetContainerToolchain?: boolean
   /** Compact worktree cards: hide the metadata row when title and branch say the same thing. */
   compactWorktreeCards: boolean
   /** Legacy persisted key from the Experimental rollout; new writes use compactWorktreeCards. */
@@ -503,4 +506,4 @@ export type GlobalSettings = GlobalSettingsBase & {
   voiceDictationModeDefaultedToAuto?: boolean
   /** Transcript full-text search consent + retention. Absent means off; nothing indexes until the user opts in. */
   aiVaultSearch?: AiVaultSearchSettings
-}
+} & GitEditorIntegrationSettings

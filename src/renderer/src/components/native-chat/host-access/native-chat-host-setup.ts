@@ -33,10 +33,8 @@ import { useNativeChatUnresolvedFailureRows } from './use-native-chat-unresolved
 import { isTuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent-config'
 import { didLatestAutomaticSwitchMoveTo } from '../../../../../shared/agent-session/journal/automatic-switch-note'
 import { rowsBesideStreamedText } from '../../../../../shared/agent-session/view/structured-agent-session-streamed-text-rows'
-import {
-  activeManagedSignInAccountId,
-  activeSignInAccountLabel
-} from './native-chat-sign-in-account'
+import { activeSignInAccountLabel } from './native-chat-sign-in-account'
+import { selectNativeChatSignInAccountId } from './native-chat-project-sign-in-account'
 import { useNativeChatTerminalSignIn } from './native-chat-terminal-sign-in'
 import { nativeChatSignInHostLabel } from '../pane/ownership/use-structured-agent-session-host-label'
 
@@ -266,9 +264,8 @@ export function useNativeChatHostSetup(input: NativeChatHostSetupInput): NativeC
   // Why local only: the hidden sign-in runs on this device, and local chats run on its host.
   // Codex only when the failure names its managed account, as mobile's notice does.
   const t = useTranslate()
-  const accountId = useAppStoreKey('settings', (settings) =>
-    activeManagedSignInAccountId(settings, input)
-  )
+  // Fork: a local Claude chat signs in to its project's own account when the project pins one.
+  const accountId = useAppStore((s) => selectNativeChatSignInAccountId(s, input))
   const rawSignInAccountLabel = useAppStore((s) => activeSignInAccountLabel(s, input, accountId))
   const hostLabel = useAppStore((s) =>
     input.hasSignInNotice ? nativeChatSignInHostLabel(s, input.target, t) : null

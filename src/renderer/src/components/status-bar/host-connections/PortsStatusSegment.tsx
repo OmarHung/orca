@@ -29,6 +29,7 @@ import { RecoverableRenderErrorBoundary } from '@/components/error-boundaries/Re
 import { PortRowSkeleton, WorkspaceGroupRowsSkeleton } from './ports-status-popover-row-skeletons'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
+import { NgrokPopoverSection } from '../../ngrok/NgrokSection'
 
 // Port rows carry the open/kill/browser actions; they load on the trigger's hover, focus or press, not at startup.
 const loadPortRows = () => import('./ports-status-popover-rows')
@@ -312,6 +313,8 @@ export const PortsStatusSegment = React.memo(function PortsStatusSegment(): Reac
                     </div>
                   )}
                 </section>
+
+                <NgrokPopoverSection />
               </div>
             )}
           </SelectedTextCopyMenu>

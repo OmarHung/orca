@@ -26,6 +26,8 @@ import type { WorkspacePort } from '../../../../../shared/workspace/ports/worksp
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
+import { NgrokPublicUrlLine, useNgrokShareAction } from '../../ngrok/NgrokPortActions'
+import { shareTargetForPort } from '../../ngrok/ngrok-port-targets'
 
 function PortAction({
   label,
@@ -98,6 +100,10 @@ export function PortRow({
       ? `PID ${port.pid}`
       : t('auto.components.status.bar.ports.status.popover.rows.unknownProcess', 'Unknown process'))
   const canStop = canStopWorkspacePort(port)
+  // Why local only: Orca's ngrok agent cannot reach another host's loopback.
+  const ngrokAction = useNgrokShareAction(
+    runtimeTarget?.kind === 'local' ? shareTargetForPort(port) : null
+  )
   const openBrowserLabel = t(
     'auto.components.status.bar.ports.status.popover.rows.085f4f0334',
     'Open in Browser'
@@ -262,6 +268,19 @@ export function PortRow({
                   { value0: address }
                 )}
             </span>
+            {ngrokAction && (
+              <PortAction
+                hostLabel={hostLabel}
+                label={ngrokAction.label}
+                disabled={ngrokAction.busy}
+                onClick={(event) => {
+                  event.stopPropagation()
+                  ngrokAction.run()
+                }}
+              >
+                {ngrokAction.icon}
+              </PortAction>
+            )}
             <PortAction
               hostLabel={hostLabel}
               label={t(
@@ -279,6 +298,7 @@ export function PortRow({
           {hostLabel ? `${hostLabel} · ` : null}
           {port.kind === 'workspace' ? address : port.kind}
         </div>
+        {ngrokAction && <NgrokPublicUrlLine port={port.port} />}
       </div>
     </div>
   )

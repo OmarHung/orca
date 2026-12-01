@@ -4,6 +4,7 @@ import { ChevronRight, CircleAlert, CircleSlash, Link, Loader2 } from 'lucide-re
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { cn } from '@/lib/class-names'
 import { FileTypeIcon, FolderIcon } from '@/components/icons/FileTypeIcon'
+import { useRowWidthReporter } from '@/lib/virtual-row-width'
 import {
   writeWorkspaceFileDragPaths,
   writeWorkspaceFileDragSourceIfResolved,
@@ -12,6 +13,7 @@ import {
 import type { GitFileStatus } from '../../../../../../shared/git/status/git-status-types'
 import { STATUS_LABELS } from '../../../../../../shared/git/status/git-status-labels'
 import { fileExplorerIndent } from '../tree/file-explorer-indent'
+import { getFileExplorerRowIndent } from '../tree/file-explorer-row-indent'
 import type { TreeNode } from '../tree/file-explorer-types'
 import { useFileExplorerRowDrag } from '../mutations/useFileExplorerRowDrag'
 import { useTranslate } from '@/i18n/use-translate'
@@ -21,11 +23,18 @@ import { createMultiSelectDragGhost } from '../mutations/file-explorer-multi-dra
 import { isFileExplorerSecondaryClick } from '../selection/file-explorer-selection'
 import { FileExplorerRowContextMenu } from './file-explorer-row-context-menu'
 
+// Keeps the status letter or ignored icon clear of the name when the widest row sets the tree's width.
+const ROW_END_RESERVE_PX = 36
+// Sticky at the row's end padding: one long name widens every row, which would otherwise push status off-screen.
+const ROW_STATUS_CLASS =
+  'file-explorer-row-status sticky right-[calc(var(--card-gutter)+0.5rem)] ml-auto shrink-0 box-content px-1'
+
 export type FileExplorerRowProps = {
   node: TreeNode
   displayDepthOffset?: number
   compactSegment?: { first: boolean; last: boolean; tail: TreeNode; expanded: boolean }
   isDropTarget?: boolean
+  onMeasureWidth?: (path: string, width: number) => void
   isExpanded: boolean
   isLoading: boolean
   /** Distinguish failed reads from empty folders. */
@@ -77,6 +86,7 @@ export function FileExplorerRow({
   displayDepthOffset = 0,
   compactSegment,
   isDropTarget,
+  onMeasureWidth,
   isExpanded,
   isLoading,
   loadError = null,
@@ -121,6 +131,14 @@ export function FileExplorerRow({
   const [menuOpen, setMenuOpen] = React.useState(false)
   const hasOpenedMenu = useLatchedOpen(menuOpen)
   const showLoadError = node.isDirectory && isExpanded && !isLoading && loadError !== null
+  const rowIndent = getFileExplorerRowIndent(node.depth, displayDepthOffset)
+  // Compact folder segments keep truncating inside their chain, so only whole rows set the width.
+  const nameRef = useRowWidthReporter<HTMLSpanElement>(
+    node.path,
+    compactSegment ? undefined : onMeasureWidth,
+    ROW_END_RESERVE_PX,
+    rowIndent
+  )
   const rowDropDir = node.isDirectory ? node.path : targetDir
   const { setRowDragNode, handleDragOver, handleDragEnter, handleDragLeave, handleDrop } =
     useFileExplorerRowDrag({
@@ -261,10 +279,11 @@ export function FileExplorerRow({
             </>
           )}
           <span
+            ref={nameRef}
             className={cn(
-              'truncate',
+              compactSegment ? 'truncate' : 'shrink-0 whitespace-nowrap',
               isSelected && !nodeStatus && !isIgnored && 'text-accent-foreground',
-              // Reserve space for italic overhang so truncation does not clip the final letter.
+              // Reserve space for italic overhang so the row's edge does not clip the final letter.
               isIgnored && 'italic pr-0.5'
             )}
             style={
@@ -284,7 +303,7 @@ export function FileExplorerRow({
           ) : null}
           {compactSegment && !compactSegment.last ? null : nodeStatus ? (
             <span
-              className="ml-auto shrink-0 text-[10px] font-semibold tracking-wide"
+              className={cn(ROW_STATUS_CLASS, 'text-[10px] font-semibold tracking-wide')}
               style={{ color: statusColor ?? undefined }}
             >
               {STATUS_LABELS[nodeStatus]}
@@ -295,7 +314,7 @@ export function FileExplorerRow({
                 'auto.components.right.sidebar.FileExplorerRow.e26010014a',
                 'Ignored by .gitignore'
               )}
-              className="ml-auto size-3 shrink-0"
+              className={cn(ROW_STATUS_CLASS, 'size-3')}
               style={{ color: 'var(--git-decoration-ignored)' }}
             />
           ) : null}

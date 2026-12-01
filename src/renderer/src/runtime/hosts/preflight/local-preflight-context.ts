@@ -1,5 +1,5 @@
-import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { parseWslUncPath } from '../../../../../shared/file-access/wsl-paths'
+import { isLocalSyntheticWorkspaceId } from '../../../../../shared/local-synthetic-workspace'
 import { deriveGlobalWindowsRuntimeDefaultFromLegacySettings } from '../../../../../shared/execution-host/project-runtime-legacy-migration'
 import { getWorkspaceRuntimePreference } from '../../../../../shared/execution-host/project-runtime-preference'
 import { resolveProjectExecutionRuntime } from '../../../../../shared/execution-host/project-execution-runtime'
@@ -62,7 +62,7 @@ export function getLocalProjectExecutionRuntimeContext(
   },
   projectLookup?: LocalRuntimeProjectLookup
 ): ProjectExecutionRuntimeResolution | undefined {
-  if (appPlatform !== 'win32' || worktreeId === FLOATING_TERMINAL_WORKTREE_ID) {
+  if (appPlatform !== 'win32' || isLocalSyntheticWorkspaceId(worktreeId)) {
     return undefined
   }
   const worktree = resolvedTarget?.worktree ?? getLocalProjectRuntimeWorkspace(state, worktreeId)
@@ -186,7 +186,7 @@ export function getLocalAgentPreflightContext(
   worktreeId?: string | null
 ): LocalPreflightContext {
   // Why: Floating owns native host authority and must not inherit any agent runtime fallback.
-  if (worktreeId === FLOATING_TERMINAL_WORKTREE_ID) {
+  if (isLocalSyntheticWorkspaceId(worktreeId)) {
     return undefined
   }
   const projectRuntime = getLocalProjectExecutionRuntimeContext(

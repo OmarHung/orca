@@ -14,6 +14,7 @@ import {
 import { Input } from '../../../ui/input'
 import { Label } from '../../../ui/label'
 import { SshHostAdvancedFields } from '../../../ssh-host-form/SshHostAdvancedFields'
+import { saveSshHostVpnDraft, SshTargetVpnField } from '../../../ssh-vpn/SshTargetVpnField'
 import {
   applyParsedSshHostInput,
   hasAdvancedConnectionValues,
@@ -117,6 +118,9 @@ export function SshTargetForm({
             if (!next.ok) {
               setAttempted(true)
               return
+            }
+            if (editingId) {
+              void saveSshHostVpnDraft(editingId)
             }
             onSave(next.payload)
           }}
@@ -237,6 +241,7 @@ export function SshTargetForm({
                   )}
                 </p>
               </div>
+              <SshTargetVpnField open={open} targetId={editingId} />
               <SshHostAdvancedFields
                 offerProxyConnectionReuse
                 offerReconnectOnLaunch

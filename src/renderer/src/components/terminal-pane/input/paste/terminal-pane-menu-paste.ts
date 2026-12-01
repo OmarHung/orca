@@ -24,6 +24,7 @@ import { useAppStore } from '@/store/index'
 import { recordTerminalUserInputForLeaf } from '../terminal-input-activity'
 import { recordRecentTerminalImage } from '../recent-terminal-images'
 import { requestNativePasteForUnreadWindowsClipboard } from './terminal-unread-clipboard-native-paste'
+import { recordTerminalImagePastesForLeaf } from '../../terminal-image-paste-history'
 
 export type TerminalPaneMenuPasteContext = {
   managerRef: React.RefObject<PaneManager | null>
@@ -133,7 +134,14 @@ export const pasteTerminalPaneMenuClipboard = async (
     pasteText: (text, options) =>
       executeTerminalPaneMenuPasteText(context, pane, source, text, options),
     onTextPasteError: () => onPasteError(formatTerminalPasteExecutionError('payload-too-large')),
-    onImagePasteError: (error) => onPasteError(formatClipboardImagePasteError(error))
+    onImagePasteError: (error) => onPasteError(formatClipboardImagePasteError(error)),
+    onImagePasted: (filePath) =>
+      recordTerminalImagePastesForLeaf({
+        tabId,
+        leafId: pane.leafId,
+        paths: [filePath],
+        connectionId
+      })
   })
   if (result.status !== 'pasted') {
     requestNativePasteForUnreadWindowsClipboard(result, pane)

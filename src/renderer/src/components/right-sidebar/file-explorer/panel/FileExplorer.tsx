@@ -19,12 +19,14 @@ import { useFileExplorerRootNavigation } from '../navigation/use-file-explorer-r
 import { useFileExplorerScopeTransition } from '../navigation/use-file-explorer-scope-transition'
 import { basename } from '@/lib/path'
 import { isGitRepoKind } from '../../../../../../shared/repository/repo-kind'
+import { getFileExplorerLocateTarget } from '../navigation/file-explorer-locate-target'
 import {
   getListeningFileExplorerWorktreePath,
   getVisibleFileExplorerWorktreePath
 } from '../navigation/file-explorer-reset'
 import { FileExplorerBackgroundMenu } from './FileExplorerBackgroundMenu'
 import { FileExplorerFilesTreePane } from '../tree/FileExplorerFilesTreePane'
+import { CodeOutlineSection } from '../../code-outline/CodeOutlineSection'
 import { FileExplorerToolbar } from './FileExplorerToolbar'
 import { folderRelativePathToIncludeGlob } from '../content-search/file-search-include-pattern'
 import {
@@ -148,6 +150,13 @@ function FileExplorerFiles(): React.JSX.Element {
     searchActive,
     isLocalHost
   })
+  const locateTargetPath = useAppStore((s) => getFileExplorerLocateTarget(s, worktreePath))
+  const revealInExplorer = useAppStore((s) => s.revealInExplorer)
+  const handleLocateActiveFile = useCallback(() => {
+    if (activeWorktreeId && locateTargetPath) {
+      revealInExplorer(activeWorktreeId, locateTargetPath)
+    }
+  }, [activeWorktreeId, locateTargetPath, revealInExplorer])
   const repoName = activeRepo?.displayName ?? (worktreePath ? basename(worktreePath) : '')
   const activeRepoSupportsGit = activeRepo ? isGitRepoKind(activeRepo) : false
 
@@ -315,6 +324,8 @@ function FileExplorerFiles(): React.JSX.Element {
           workspaceId={activeWorktreeId}
           hostOnly={readOnly}
           refresh={manualRefresh}
+          canLocateActiveFile={locateTargetPath !== null}
+          onLocateActiveFile={handleLocateActiveFile}
           canCollapseAll={canCollapseAll}
           onCollapseAll={handleCollapseAll}
           showGitIgnoredFilesToggle={activeRepoSupportsGit}
@@ -391,6 +402,7 @@ function FileExplorerFiles(): React.JSX.Element {
             />
           }
         />
+        <CodeOutlineSection />
       </div>
 
       {readOnly ? null : (

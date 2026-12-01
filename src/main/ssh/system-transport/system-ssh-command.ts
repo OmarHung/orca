@@ -63,7 +63,10 @@ export function spawnSystemSshCommand(
   }
 
   const prepared = prepareRemoteCommandForPosixShell(command, options)
-  const proc = spawn(sshPath, [...buildSshArgs(target, options), prepared.remoteCommand], {
+  // Why first: the destination follows `--`, after which `-s` would be part of the remote command.
+  const subsystemFlag = options?.subsystem ? ['-s'] : []
+  const args = [...subsystemFlag, ...buildSshArgs(target, options), prepared.remoteCommand]
+  const proc = spawn(sshPath, args, {
     stdio: ['pipe', 'pipe', 'pipe'],
     windowsHide: true,
     ...(options?.env ? { env: { ...process.env, ...options.env } } : {})

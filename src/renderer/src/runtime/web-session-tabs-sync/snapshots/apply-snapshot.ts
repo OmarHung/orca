@@ -1,8 +1,8 @@
 import { agentSenderPublicationPatch } from '../../native-chat/agent-senders/agent-sender-publication-patch'
 import { isWebSessionTabsWorktreeRemovalFrame } from '../tracking/session-tabs-inventory-absence'
-import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import type { RuntimeMobileSessionTabsResult } from '../../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { LOCAL_STRUCTURED_SESSION_OWNER } from '../../native-chat/local-sessions/local-structured-session-owner'
+import { isLocalSyntheticWorkspaceId } from '../../../../../shared/local-synthetic-workspace'
 import type {
   WebSessionTabsBatchContext,
   WebSessionTabsSnapshotApplyOptions,
@@ -32,7 +32,7 @@ export function applyWebSessionTabsSnapshotWithContext(
   // Why: the floating panel is this machine's own, so only its local chat inventory may write it.
   const isLocalChatInventory =
     environmentId === LOCAL_STRUCTURED_SESSION_OWNER && options?.contentScope === 'agent-session'
-  if (rawSnapshot.worktree === FLOATING_TERMINAL_WORKTREE_ID && !isLocalChatInventory) {
+  if (isLocalSyntheticWorkspaceId(rawSnapshot.worktree) && !isLocalChatInventory) {
     return state
   }
   // Received sender scopes were applied at receipt; a removal is no sender revision, so it drops
@@ -101,7 +101,7 @@ export function syncDrawnWebSessionTabsSnapshotLedgers(
 ): void {
   const isLocalChatInventory =
     environmentId === LOCAL_STRUCTURED_SESSION_OWNER && options?.contentScope === 'agent-session'
-  if (rawSnapshot.worktree === FLOATING_TERMINAL_WORKTREE_ID && !isLocalChatInventory) {
+  if (isLocalSyntheticWorkspaceId(rawSnapshot.worktree) && !isLocalChatInventory) {
     return
   }
   const worktreeId = rawSnapshot.worktree

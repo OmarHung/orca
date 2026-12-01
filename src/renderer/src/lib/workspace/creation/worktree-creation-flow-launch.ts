@@ -87,7 +87,13 @@ export async function launchCreatedWorktreeInWindow(args: {
             result.setup,
             preparedRequest.issueCommand,
             defaultTabs,
-            { ...onCreationHost, ...windowStartup.terminalOptions }
+            {
+              ...onCreationHost,
+              ...windowStartup.terminalOptions,
+              ...(!backendSpawned && preparedRequest.agent === null
+                ? { blankTerminalSelected: true }
+                : {})
+            }
           )
         } catch (recoveryError) {
           console.error('worktree create: recovery seed failed', worktree.id, recoveryError)

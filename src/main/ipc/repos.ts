@@ -6,6 +6,7 @@ import { registerLazyIpcHandleGroup } from './lazy-ipc-handle-group'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import { REPO_CATALOG_IPC_INVOKE_CHANNELS } from '../../shared/backend/backend-worktree-ipc-channels'
 import { registerCatalogHandlers } from '../backend/backend-catalog-ipc-registration'
+import { registerRepoRelocateHandler } from './repos/repo-relocate-handler'
 
 const REPO_FOLDER_PICKER_CHANNELS = [
   'repos:pickFolder',
@@ -22,6 +23,7 @@ export function registerRepoHandlers(
   for (const channel of [...REPO_CATALOG_IPC_INVOKE_CHANNELS, ...REPO_FOLDER_PICKER_CHANNELS]) {
     ipcMain.removeHandler(channel)
   }
+  ipcMain.removeHandler('repos:relocate')
   registerCatalogHandlers(
     mainWindow,
     store,
@@ -30,6 +32,7 @@ export function registerRepoHandlers(
     registerLazyIpcHandleGroup,
     broadcastWhenWslDistroRunning
   )
+  registerRepoRelocateHandler(mainWindow, store, runtime)
   registerLazyIpcHandleGroup(REPO_FOLDER_PICKER_CHANNELS, async (ipc) => {
     const { registerRepoFolderPickerHandlers, newestLocalProjectParent } =
       await import('./repos/repo-folder-picker-handlers')

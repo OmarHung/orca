@@ -1,3 +1,4 @@
+import { publishClaudeProjectAccount } from '../../claude-accounts/profiles/routing/claude-profile-installed-router'
 import { isFolderRepo } from '../../../shared/repository/repo-kind'
 import { isRepoHidden } from '../../../shared/project/catalog/hidden-projects'
 import type { Repo } from '../../../shared/repository/repo-types'
@@ -46,6 +47,7 @@ type RepositoryUpdates = Partial<
     | 'dictationTerms'
     | 'issueSourcePreference'
     | 'defaultJiraProject'
+    | 'initialTab'
     | 'externalWorktreeVisibility'
     | 'externalWorktreeVisibilityPromptDismissedAt'
     | 'externalWorktreeInboxBaselinePaths'
@@ -68,6 +70,7 @@ type RepositoryUpdates = Partial<
   setupAgentStartupPolicy?: SetupAgentStartupPolicy
   importedExternalWorktreePathsBase?: string[]
   forgottenWorktreePathsRestore?: string[]
+  claudeAccountId?: string | null
 }
 
 // Main computes each row's `visible` from these over cached raw Git scans, so re-list without rescanning.
@@ -183,6 +186,9 @@ export class RuntimeRepositorySettingsController {
     this.deps.invalidateResolvedWorktrees()
     if ('worktreeBasePath' in updates) {
       this.deps.invalidateWorktreeScan(repo.id)
+    }
+    if ('claudeAccountId' in updates) {
+      publishClaudeProjectAccount(updated)
     }
     this.deps.notifyReposChanged()
     if (WORKTREE_VISIBILITY_INPUTS.some((key) => key in updates)) {

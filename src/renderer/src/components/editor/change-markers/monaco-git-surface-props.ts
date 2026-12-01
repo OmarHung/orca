@@ -3,15 +3,28 @@ import type { GitDiffResult } from '../../../../../shared/git/diff/git-diff-comp
 import { canUseChangesModeForFile } from '../view-mode/editor-panel-file-mode'
 import { getChangeMarkersBaseline } from './change-markers-baseline'
 
+export type MonacoGitSurface = {
+  fileId: string
+  worktreeId: string | undefined
+  // Why: HEAD text for the change-marker gutter; null leaves the gutter plain.
+  changeMarkersBaseline: string | null
+  // Why: worktree-relative path for git features (compare); null turns them off.
+  gitRelativePath: string | null
+}
+
 /** The git inputs the Edit view's Monaco reads: its change-marker baseline and the path revision compare reads. */
 export function monacoGitSurfaceProps(
   file: OpenFile,
   diff: GitDiffResult | undefined,
   showChangeMarkers: boolean
-): { changeMarkersBaseline: string | null; gitRelativePath: string | null } {
+): { git: MonacoGitSurface } {
   return {
-    changeMarkersBaseline: showChangeMarkers ? getChangeMarkersBaseline(diff) : null,
-    gitRelativePath:
-      canUseChangesModeForFile(file) && file.readOnly !== true ? file.relativePath : null
+    git: {
+      fileId: file.id,
+      worktreeId: file.worktreeId,
+      changeMarkersBaseline: showChangeMarkers ? getChangeMarkersBaseline(diff) : null,
+      gitRelativePath:
+        canUseChangesModeForFile(file) && file.readOnly !== true ? file.relativePath : null
+    }
   }
 }

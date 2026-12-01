@@ -92,6 +92,37 @@ export const getSourceControlGroupOrderSearchEntry = createLocalizedCatalog(
   })
 )
 
+// Fork: cherry-pick source and branch status settings.
+export const getGitCherryPickRecordOriginSearchEntry = createLocalizedCatalog(
+  (): SettingsSearchEntry => ({
+    title: translate('gitCherryPick.settings.title', 'Record Cherry-Pick Source'),
+    description: translate(
+      'gitCherryPick.settings.description',
+      'When you cherry-pick from the Git Log or the Git Graph, add a "(cherry picked from commit …)" line naming the original commit to the message (git cherry-pick -x). Highlight commits already cherry-picked can then also recognize picks whose conflicts you resolved.'
+    ),
+    keywords: [
+      ...translateSearchKeyword('gitCherryPick.settings.keywordCherryPick', 'cherry-pick'),
+      ...translateSearchKeyword('gitCherryPick.settings.keywordGitLog', 'git log'),
+      ...translateSearchKeyword('gitCherryPick.settings.keywordSource', 'source commit')
+    ]
+  })
+)
+
+export const getGitBranchStatusSearchEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
+  title: translate('gitBranchStatus.settings.title', 'Branch Status & Auto Fetch'),
+  description: translate(
+    'gitBranchStatus.settings.description',
+    "Show the active workspace's branch, commits to push or pull, and uncommitted files in the status bar, and keep its remote branches current with a background fetch."
+  ),
+  keywords: [
+    ...translateSearchKeyword('gitBranchStatus.settings.keywordStatusBar', 'status bar'),
+    ...translateSearchKeyword('gitBranchStatus.settings.keywordAhead', 'ahead'),
+    ...translateSearchKeyword('gitBranchStatus.settings.keywordBehind', 'behind'),
+    ...translateSearchKeyword('gitBranchStatus.settings.keywordAutoFetch', 'auto fetch'),
+    ...translateSearchKeyword('gitBranchStatus.settings.keywordGitFetch', 'git fetch')
+  ]
+}))
+
 export const getDefaultCompareBaseSearchEntry = createLocalizedCatalog((): SettingsSearchEntry => ({
   title: translate('auto.components.settings.git.search.1ad8060ddc', 'Default comparison base'),
   description: translate(
@@ -137,6 +168,8 @@ export const getGitPaneSearchEntries = createLocalizedCatalog((): SettingsSearch
   getJiraIssueKeyCasingSearchEntry(),
   getKeepLocalMainUpToDateSearchEntry(),
   getSourceControlGroupOrderSearchEntry(),
+  getGitCherryPickRecordOriginSearchEntry(),
+  getGitBranchStatusSearchEntry(),
   getDefaultCompareBaseSearchEntry(),
   ...getAutoRenameBranchSearchEntries()
 ])

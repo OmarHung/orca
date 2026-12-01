@@ -1,6 +1,6 @@
 import type { AppState } from '@/store/types'
 import type { ExecutionHostId } from '../../../shared/execution-host/execution-host'
-import { enqueueTrustPrompt } from '../runtime/repo-hooks/ensure-hooks-confirmed'
+import { enqueueTrustPrompt } from '../runtime/repo-hooks/hook-trust-prompt-queue'
 import { confirmScriptContent } from '../runtime/repo-hooks/hook-script-confirmation'
 
 /** Asks once per content change before any orca.yaml run configuration may execute. */

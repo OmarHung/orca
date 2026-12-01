@@ -15,6 +15,7 @@ import {
   unreadableArgvName,
   type ProcessTableRow
 } from '../../../shared/process-observation/tables/process-table-snapshot'
+import { paneHoldsOnlyItsShell } from '../../../shared/pane-process-occupancy'
 import type {
   BatchedForegroundProcessRequest,
   BatchedForegroundProcessResult,
@@ -125,7 +126,8 @@ export function resolveRemoteForegroundEvidenceFromRows(
     ...metadata,
     verdict: 'live',
     processName: candidate?.name.processName ?? null,
-    fence
+    fence,
+    shellOwnsEveryTtyProcessGroup: paneHoldsOnlyItsShell(rows, root)
   }
 }
 

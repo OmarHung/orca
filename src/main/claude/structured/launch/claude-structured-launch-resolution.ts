@@ -242,7 +242,13 @@ export function claudeStructuredLaunchPart(
     const baseEnv = bound ? claudeTargetEnv(invocationEnv, bound) : invocationEnv
     const accountRecipe =
       bound ??
-      (await prepareClaudeLaunchAccount(router, baseEnv, accountHome.path, followDesktopSelection))
+      (await prepareClaudeLaunchAccount(
+        router,
+        baseEnv,
+        accountHome.path,
+        followDesktopSelection,
+        record.location
+      ))
     const launchHome = accountRecipe.home
     // Read the config of the account directory the spawn pins, as session acquisition does.
     const launchEnv = { ...baseEnv, ...claudeConfigDirEnvPatch(launchHome, { env: baseEnv }) }

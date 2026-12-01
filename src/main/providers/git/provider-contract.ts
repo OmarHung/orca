@@ -44,6 +44,10 @@ import type {
   BulkDiscardResult,
   DiscardStagedResult
 } from '../../../shared/source-control/listing/source-control-discard-all-sequence'
+import type {
+  GitBranchAction,
+  GitBranchActionResult
+} from '../../../shared/git-branch-action/git-branch-action-types'
 
 export type IGitProvider = {
   getStatus(worktreePath: string, options?: GitProviderStatusOptions): Promise<GitStatusResult>
@@ -139,6 +143,7 @@ export type IGitProvider = {
   ): Promise<GitPullResult>
   fastForwardBranch(worktreePath: string, pushTarget?: GitPushTarget): Promise<GitPullResult>
   rebaseFromBase(worktreePath: string, baseRef: string): Promise<RebaseFromBaseResult>
+  runBranchAction(worktreePath: string, action: GitBranchAction): Promise<GitBranchActionResult>
   fetchRemote(worktreePath: string, pushTarget?: GitPushTarget, forSync?: boolean): Promise<void>
   syncForkDefaultBranch(
     worktreePath: string,

@@ -11,6 +11,8 @@ import type { PortForwardEntry } from '../../../../../shared/remote-runtime/ssh/
 import { useTranslate } from '@/i18n/use-translate'
 import { copyPortText } from './copy-port-text'
 import { removePortForward, type PortForwardOwner } from './port-forward-owner'
+import { NgrokPublicUrlLine, NgrokShareButton } from '../../ngrok/NgrokPortActions'
+import { shareTargetForForward } from '../../ngrok/ngrok-port-targets'
 
 export function SshForwardedPortRow({
   owner,
@@ -91,6 +93,8 @@ export function SshForwardedPortRow({
   )
 
   const advertisedBrowserUrl = advertisedBrowserUrlForForwardedRow(entry)
+  // Why: the forward's local end is on this machine, where Orca's ngrok agent can reach it.
+  const ngrokTarget = shareTargetForForward(entry)
   const openBrowserLabel = t(
     'auto.components.right.sidebar.PortsPanel.b22b128b2a',
     'Open in Browser'
@@ -126,6 +130,7 @@ export function SshForwardedPortRow({
             })}
           </div>
         )}
+        <NgrokPublicUrlLine port={ngrokTarget.port} />
       </div>
       <div className="flex items-center gap-0.5 can-hover:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
         <button
@@ -146,6 +151,7 @@ export function SshForwardedPortRow({
         >
           <Copy size={13} />
         </button>
+        <NgrokShareButton target={ngrokTarget} muted />
         <button
           type="button"
           className="p-1 rounded hover:bg-accent transition-colors text-muted-foreground hover:text-foreground"

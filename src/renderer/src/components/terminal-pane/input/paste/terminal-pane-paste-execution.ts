@@ -28,6 +28,7 @@ import type {
   ReadClipboardPasteContentOptions
 } from '../../../../../../shared/clipboard/clipboard-paste-content'
 import type { TerminalPaneCloseController } from '../../layout/close/use-terminal-pane-close-actions'
+import { recordTerminalImagePastesForLeaf } from '../../terminal-image-paste-history'
 import {
   reportUnpastedClipboardEventFiles,
   requestNativePasteForUnreadWindowsClipboard
@@ -133,6 +134,16 @@ export function createTerminalPanePasteExecution(
       pane
     })
 
+  const recordImagePaste =
+    (pane: ManagedPane, connectionId: string | null) =>
+    (filePath: string): void =>
+      recordTerminalImagePastesForLeaf({
+        tabId,
+        leafId: pane.leafId,
+        paths: [filePath],
+        connectionId
+      })
+
   const pasteFromClipboard = (
     pane: ManagedPane,
     source: Extract<TerminalPasteSource, 'keyboard' | 'paste-event'>,
@@ -170,7 +181,8 @@ export function createTerminalPanePasteExecution(
         executePanePasteText(pane, source, activeElementAtDispatch, text, options),
       onTextPasteError: () =>
         setTerminalError(formatTerminalPasteExecutionError('payload-too-large')),
-      onImagePasteError: (error) => setTerminalError(formatClipboardImagePasteError(error))
+      onImagePasteError: (error) => setTerminalError(formatClipboardImagePasteError(error)),
+      onImagePasted: recordImagePaste(pane, connectionId)
     })
       .then((result) => {
         // The paste event this may trigger must not fall back again.
@@ -193,6 +205,7 @@ export function createTerminalPanePasteExecution(
     createPaneClipboardCopiedFiles,
     executePanePasteText,
     pasteFromClipboard,
-    resolvePaneProtectedMultilinePasteOptions
+    resolvePaneProtectedMultilinePasteOptions,
+    recordImagePaste
   }
 }

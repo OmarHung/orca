@@ -30,6 +30,7 @@ import { useStatusAnnouncement } from '@/hooks/use-status-announcement'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
+import { SshHostVpnBadge } from '../../../ssh-vpn/SshHostVpnMenu'
 
 export const STATUS_LABELS: Record<SshConnectionStatus, string> = {
   get disconnected() {
@@ -229,6 +230,7 @@ export function SshTargetCard({
           <span className="min-w-0 max-w-full text-sm font-medium">
             <TruncatedSidebarLabel text={target.label} tooltipSide="top" tooltipSideOffset={4} />
           </span>
+          <SshHostVpnBadge targetId={target.id} />
           {servedByOrcaServer ? (
             <Badge variant="hostContext" className="self-center">
               {t('auto.components.settings.SshTargetCard.orcaServer', 'Orca server')}

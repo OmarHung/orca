@@ -51,6 +51,8 @@ import {
 import { copyFileToOsClipboard, downloadRemoteFile } from './file-explorer-row-file-transfer'
 import { fileExplorerNodeTabRelativePath } from '../tree/file-explorer-directory-listing'
 import { appStoreActions } from '@/store/actions'
+import { DebugFileContextMenuItems } from '../../../debug/DebugFileContextMenuItems'
+import { ProjectRunContextMenuItems } from '../../../run/ProjectRunContextMenuItems'
 
 const isMac = navigator.userAgent.includes('Mac')
 
@@ -151,6 +153,12 @@ export function FileExplorerRowContextMenu({
       onPointerUpCapture={preventSecondaryMenuSelection}
       onCloseAutoFocus={(e) => e.preventDefault()}
     >
+      <DebugFileContextMenuItems path={node.path} name={node.name} isDirectory={node.isDirectory} />
+      <ProjectRunContextMenuItems
+        path={node.path}
+        name={node.name}
+        isDirectory={node.isDirectory}
+      />
       <ContextMenuItem
         disabled={writesBlocked}
         onSelect={() => onStartNew('file', targetDir, targetDepth)}

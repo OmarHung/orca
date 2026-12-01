@@ -36,6 +36,8 @@ type PasteTerminalClipboardDeps = {
   onTextPasteError?: (error: unknown) => void
   onImagePasteError?: (error: unknown) => void
   onLocalImagePasted?: (filePath: string) => void
+  /** Receives the saved image path once it reached the terminal. */
+  onImagePasted?: (filePath: string) => void
 }
 
 export type TerminalClipboardPasteResult =
@@ -62,7 +64,8 @@ export async function pasteTerminalClipboard({
   protectedMultilineTextPasteOptions,
   onTextPasteError,
   onImagePasteError,
-  onLocalImagePasted
+  onLocalImagePasted,
+  onImagePasted
 }: PasteTerminalClipboardDeps): Promise<TerminalClipboardPasteResult> {
   // File-manager copies carry the file names as text; one read returns the file list beside it.
   let content: ClipboardPasteContent = {
@@ -128,6 +131,7 @@ export async function pasteTerminalClipboard({
     if (isLocal) {
       onLocalImagePasted?.(filePath)
     }
+    onImagePasted?.(filePath)
     return { status: 'pasted', kind: 'image-path' }
   } catch (error) {
     onImagePasteError?.(error)

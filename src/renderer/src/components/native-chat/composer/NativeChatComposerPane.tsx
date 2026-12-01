@@ -25,6 +25,7 @@ import { useNativeChatComposerSessionOptions } from './controls/use-native-chat-
 import * as Dictation from './editor/use-native-chat-dictation'
 import { useNativeChatPtyComposerSend } from './submit/use-native-chat-pty-composer-send'
 import { useNativeChatStructuredComposerSend } from './submit/use-native-chat-structured-composer-send'
+import { useNativeChatShortcutOnlyAlternateSend } from './submit/use-native-chat-shortcut-only-alternate-send'
 import { useImeEnterGestureOwnership } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import { useNativeChatComposerAppMenuSelection } from './focus/use-native-chat-composer-app-menu-selection'
 import { useNativeChatComposerSubmit } from './submit/use-native-chat-composer-submit'
@@ -324,6 +325,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
 
     const open = mentions.autocomplete.mode !== 'none'
     const steerChord = useNativeChatSteerChordPreview(root, sendButton, steerHead, send, open)
+    const alternateSend = useNativeChatShortcutOnlyAlternateSend(sendButton.alternateSend)
 
     const sendDraft: typeof send = (intent) => (up.clearRefusals(), send(intent))
     const handleKeyDown = useNativeChatComposerKeyDown({
@@ -395,7 +397,14 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
             attachmentEnvironmentId={structuredTransport?.runtimeEnvironmentId ?? undefined}
             terminalHost={structuredTransport ? undefined : imageOwner?.runtimeContext}
             {...sendButton}
-            {...{ isWorking, isStopping, afterStop, attachDisabled, imeEnterGesture }}
+            {...{
+              isWorking,
+              alternateSend,
+              isStopping,
+              afterStop,
+              attachDisabled,
+              imeEnterGesture
+            }}
             {...Dictation.nativeChatDictationFieldProps(dict)}
             {...draftEvents}
             onKeyDown={handleKeyDown}

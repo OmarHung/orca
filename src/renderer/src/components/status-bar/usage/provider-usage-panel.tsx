@@ -32,7 +32,8 @@ import {
   ProviderIcon
 } from './provider-usage-labels'
 import { formatResetsInCaption } from './usage-reset-caption'
-import { UsageBar, UsageValue } from './usage-meter'
+import { UsageValue } from './usage-meter'
+import { UsagePaceBar } from '../UsagePaceBar'
 import { formatBlockedUsageReason } from './usage-blocked-reason'
 import { getBlockedUsageWindows } from '../../../../../shared/agent-usage/rate-limits/rate-limit-spent-windows'
 
@@ -43,7 +44,7 @@ function ProviderRateLimitWindowSection({
   label,
   textClass,
   mutedClass,
-  emptyBarClass,
+  inverted,
   usagePercentageDisplay,
   now,
   blockedReason
@@ -52,7 +53,7 @@ function ProviderRateLimitWindowSection({
   label: string
   textClass: string
   mutedClass: string
-  emptyBarClass: string
+  inverted: boolean
   usagePercentageDisplay: UsagePercentageDisplay
   now: number
   /** Set while a spent window blocks this one; null once that window's known reset has passed. */
@@ -84,13 +85,15 @@ function ProviderRateLimitWindowSection({
           className={`shrink-0 font-semibold ${textClass}`}
         />
       </div>
-      {/* Why: fill follows the selected percentage; only this card colors it by consumption. */}
-      <UsageBar
-        usedPercent={window.usedPercent}
+      {/* Fork: the pace bar marks even-pace usage and colors the fill by severity. */}
+      <UsagePaceBar
+        window={window}
         display={usagePercentageDisplay}
-        tone={blockedReason !== undefined ? 'plain' : 'health'}
+        now={now}
+        inverted={inverted}
+        animated
+        plain={blockedReason !== undefined}
         className="h-[6px] w-full"
-        trackClassName={emptyBarClass}
       />
     </div>
   )
@@ -249,7 +252,7 @@ export function ProviderPanel({
           label={s.label}
           textClass={textClass}
           mutedClass={mutedClass}
-          emptyBarClass={emptyBarClass}
+          inverted={inverted}
           usagePercentageDisplay={usagePercentageDisplay}
           now={now}
           blockedReason={

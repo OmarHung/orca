@@ -32,6 +32,8 @@ import { installTerminalLinkifierClickPriming } from './gestures/terminal-linkif
 import { installTerminalLinkPointerGesture } from './gestures/terminal-link-pointer-gesture'
 import { terminalUrlHovers } from './http/terminal-url-hover'
 import { installHttpLinkClickFallback } from './http/terminal-url-link-hit-testing'
+import { createClaudeImageMarkerLinkProvider } from '../claude-image-marker-links'
+import { makePaneKey } from '../../../../../shared/workspace-layout/stable-pane-id'
 import { handleOscLink } from './terminal-osc-link-routing'
 import { resolveTerminalOscLinkText } from '../../../../../shared/terminal/links/recover-truncated-osc-link'
 import { refreshLocalHostnameForLink } from './terminal-local-hostname'
@@ -49,12 +51,14 @@ import { seedStartupSessionRestoredBanner } from '../session-restore/session-res
 
 type PaneLinkContext = {
   pane: ManagedPane
+  tabId: string
   managerRef: React.RefObject<PaneManager | null>
   settingsRef: React.RefObject<GlobalSettings | null | undefined>
   refs: Pick<
     TerminalPaneLifecycleRefs,
     | 'linkProviderDisposablesRef'
     | 'terminalHandleLinkDisposablesRef'
+    | 'imageMarkerLinkDisposablesRef'
     | 'linkifierClickPrimingDisposablesRef'
     | 'linkPointerGesturesRef'
     | 'fileLinkClickFallbackDisposablesRef'
@@ -79,9 +83,18 @@ type PaneLinkContext = {
   ptyStartup: Parameters<typeof seedStartupSessionRestoredBanner>[0]
 }
 
+function paneKeyForLinks(tabId: string, leafId: string): string | null {
+  try {
+    return makePaneKey(tabId, leafId)
+  } catch {
+    return null
+  }
+}
+
 export function installTerminalPaneLinkHandling(context: PaneLinkContext): void {
   const {
     pane,
+    tabId,
     managerRef,
     settingsRef,
     refs,
@@ -123,6 +136,20 @@ export function installTerminalPaneLinkHandling(context: PaneLinkContext): void 
           managerRef.current?.getPanes().find((candidate) => candidate.id === pane.id)?.terminal ??
           null,
         getRuntimeEnvironmentId: () => linkDeps.getRuntimeEnvironmentIdForPane?.(pane.id) ?? null,
+        linkTooltip: pane.linkTooltip,
+        getLinkActionContext: () => getLinkActionContext(pane.id)
+      })
+    )
+  )
+  refs.imageMarkerLinkDisposablesRef.current.set(
+    pane.id,
+    pane.terminal.registerLinkProvider(
+      createClaudeImageMarkerLinkProvider({
+        getTerminal: () =>
+          managerRef.current?.getPanes().find((candidate) => candidate.id === pane.id)?.terminal ??
+          null,
+        getPaneKey: () => paneKeyForLinks(tabId, pane.leafId),
+        isRuntimeOwned: () => getHttpLinkSourceOwnerForPane(pane.id).kind === 'runtime',
         linkTooltip: pane.linkTooltip,
         getLinkActionContext: () => getLinkActionContext(pane.id)
       })

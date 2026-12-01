@@ -66,6 +66,7 @@ export type RepoUpdate = Partial<
     | 'defaultJiraProject'
     | 'forkSyncMode'
     | 'agentWorkspaceTrust'
+    | 'initialTab'
     | 'externalWorktreeVisibilityPromptDismissedAt'
     | 'externalWorktreeInboxBaselinePaths'
     | 'importedExternalWorktreePaths'
@@ -87,6 +88,7 @@ export type RepoUpdate = Partial<
   importedExternalWorktreePathsBase?: string[]
   /** Forgotten paths a rolled-back import released, forgotten again if it un-imports them. */
   forgottenWorktreePathsRestore?: string[]
+  claudeAccountId?: string | null
 }
 
 export type ProjectUpdate = ProjectUpdateArgs['updates']

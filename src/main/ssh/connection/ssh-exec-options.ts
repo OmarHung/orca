@@ -5,6 +5,10 @@ export type SshExecOptions = {
   /** execCommand-only: a long closed-stdin POSIX command rides stdin instead of the exec request. */
   commandOverStdin?: boolean
   signal?: AbortSignal
+  /** System ssh only: the command names a subsystem (`ssh -s`), with no shell or wrapping. */
+  subsystem?: boolean
+  /** System ssh only: keeps a stalled long-lived channel from hanging when no shared master watches it. */
+  keepAlive?: boolean
 }
 
 export function createSshOperationAbortError(): Error & { name: string } {

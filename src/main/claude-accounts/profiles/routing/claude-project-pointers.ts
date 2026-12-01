@@ -34,6 +34,16 @@ export class ClaudeProfilePointers {
     this.projectDir = join(dataRoot, 'claude-profiles', 'projects')
   }
 
+  /** A project's pinned account replaces the Accounts selection; a null pin is System default. */
+  static accountIdFor(
+    project: ClaudeLaunchProject | undefined,
+    getProjectAccount: ((repoId: string) => { accountId: string | null } | null) | undefined,
+    accountsSelection: () => string | null
+  ): string | null {
+    const pinned = project && getProjectAccount?.(project.repoId)
+    return pinned ? pinned.accountId : accountsSelection()
+  }
+
   /** Hex keeps any repo id a safe, case-insensitive-filesystem-proof name that maps back to it. */
   path(project?: ClaudeLaunchProject): string {
     return project

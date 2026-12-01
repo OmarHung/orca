@@ -73,6 +73,7 @@ import { registerLazyRareIpcHandlers } from './lazy-rare-ipc-handlers'
 import { registerLazyAccountAndDiagnosticIpcHandlers } from './lazy-account-and-diagnostic-ipc-handlers'
 import { registerLazySecondaryIpcHandlers } from './lazy-secondary-ipc-handlers'
 import { registerLazySetupIpcHandlers } from './lazy-setup-ipc-handlers'
+import { registerForkHandlers } from './register-fork-handlers'
 
 let registration: Promise<void> | null = null
 
@@ -185,6 +186,7 @@ export async function registerCoreHandlers(
       hub.setAgentBrowserBridgeRef(runtime.getAgentBrowserBridge())
       hub.registerBrowserHandlers(store, registrar)
     })
+    registerForkHandlers(store)
     registerSessionHandlers(store, runtime, ipcMain, (event: IpcMainInvokeEvent) => {
       const sender = event?.sender ? windowOfSender(event.sender) : null
       if (sender) {

@@ -27,6 +27,7 @@ import {
   type RawListeningPort,
   type WorkspacePortScanOptions
 } from './local-workspace-port-scan-state'
+import { resolveDotnetContainerListeners } from '../dotnet-container/dotnet-container-ports'
 
 const MAX_PORTS = 200
 const MAX_CATALOG_ATTEMPTS = 3
@@ -68,7 +69,8 @@ async function observeWorkspaceListeners(
   }
 
   try {
-    const result = await scanPlatformListeningPorts(options)
+    const scanned = await scanPlatformListeningPorts(options)
+    const result = { ...scanned, ports: await resolveDotnetContainerListeners(scanned.ports) }
     recordWorkspacePortScanSuccess()
     return result
   } catch (error) {

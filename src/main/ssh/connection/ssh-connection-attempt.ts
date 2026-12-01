@@ -8,6 +8,7 @@ import {
 import { collectKeyboardInteractiveResponses } from '../authentication/ssh-keyboard-interactive'
 import { resolveEffectiveProxy, spawnProxyCommand } from '../system-transport/ssh-proxy-command'
 import { resolveWithSshG, type SshResolvedConfig } from '../config/ssh-g-config-resolution'
+import { prepareSshVpnRoute } from '../../ssh-vpn/ssh-vpn-route'
 import { createCancelledConnectAttemptError } from './reconnect/ssh-connect-attempt-cancellation'
 import {
   requiresSystemSshForSecurityKey,
@@ -97,6 +98,11 @@ export abstract class SshConnectionAttempt extends SshConnectionSystemTransport 
       throw createCancelledConnectAttemptError()
     }
     this.hostKeyResolvedConfig = resolved
+    // Why before transport selection: whichever transport runs below must leave through the host's VPN.
+    const vpnProxy = await prepareSshVpnRoute(this.target, resolved)
+    if (!this.isCurrentConnectAttempt(connectGeneration)) {
+      throw createCancelledConnectAttemptError()
+    }
     const usesConfiguredSystemTransport = shouldUseSystemSshTransport(this.target, resolved)
     const requiresSecurityKeyTransport = await requiresSystemSshForSecurityKey(
       this.target,
@@ -143,7 +149,7 @@ export abstract class SshConnectionAttempt extends SshConnectionSystemTransport 
     const config = buildConnectConfig(this.target, resolved, { skippedIdentityFiles })
 
     // ssh2 needs resolved ProxyCommand/ProxyJump spawned as config.sock.
-    const effectiveProxy = resolveEffectiveProxy(this.target, resolved)
+    const effectiveProxy = vpnProxy ?? resolveEffectiveProxy(this.target, resolved)
     if (effectiveProxy) {
       const proxy = spawnProxyCommand(effectiveProxy, config.host!, config.port!, config.username!)
       this.proxyProcess = proxy.process

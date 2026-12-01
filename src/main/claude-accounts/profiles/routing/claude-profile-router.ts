@@ -7,9 +7,8 @@ import {
 import { claudeSystemDefaultRunsAnotherAccount } from './claude-profile-routed-home'
 import { claudeProfileSelectionHomes } from './claude-profile-selection-homes'
 import * as profileLifecycle from './claude-profile-launch-preparation'
-import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { dirname, join } from 'node:path'
 import {
   CLAUDE_PROFILE_POINTER_ENV,
   CLAUDE_PROFILE_SETUP_FAILED_MESSAGE,
@@ -18,7 +17,7 @@ import {
 import { claudeProfileMissing } from './claude-profile-launch-errors'
 import type { GlobalSettings } from '../../../../shared/settings/global-settings-types'
 import type { ClaudeManagedAccount } from '../../../../shared/agent-accounts/managed-account-types'
-import { writeFileAtomically } from '../../../filesystem/atomic-file-publication'
+import { ClaudeProfilePointers, type LaunchProject } from './claude-project-pointers'
 import {
   describeClaudeProfile,
   type ClaudeProfileDescriptor,
@@ -63,6 +62,7 @@ export type ClaudeProfileRouterSettings = Pick<
 /** Mirror the settings selection to a pointer file for Claude in existing terminals. */
 export class ClaudeProfileRouter {
   readonly pointerPath: string
+  private readonly pointers: ClaudeProfilePointers
   private readonly setup: profileLifecycle.ClaudeProfileSetup
   private readonly homesCache: ClaudeProfileHomesCache
   private env: NodeJS.ProcessEnv
@@ -77,10 +77,13 @@ export class ClaudeProfileRouter {
       env?: NodeJS.ProcessEnv
       runSetup?: profileLifecycle.ClaudeSetupRunner
       refreshWaitMs?: number
+      /** A project's pinned account on this host (null id: System default); null follows Accounts. */
+      getProjectAccount?: (repoId: string) => { accountId: string | null } | null
     }
   ) {
     this.homesCache = new ClaudeProfileHomesCache(args.dataRoot)
-    this.pointerPath = join(args.dataRoot, 'claude-profiles', 'selected-host')
+    this.pointers = new ClaudeProfilePointers(args.dataRoot, (p) => this.routedProfile(p)?.home)
+    this.pointerPath = this.pointers.globalPath
     this.env = args.env ?? process.env
     // Dock launches lack CLAUDE_CONFIG_DIR exported by shell startup files.
     this.envResolved = Boolean(args.env)
@@ -127,13 +130,16 @@ export class ClaudeProfileRouter {
     return this.args.userHome ?? homedir()
   }
 
-  selectedProfile(): ClaudeProfileDescriptor | null {
-    const id = getSelectedClaudeAccountIdForTarget(this.args.getSettings(), { runtime: 'host' })
+  /** A launch's project replaces the Accounts selection when it pins its own account. */
+  selectedProfile(project?: LaunchProject): ClaudeProfileDescriptor | null {
+    const id = ClaudeProfilePointers.accountIdFor(project, this.args.getProjectAccount, () =>
+      getSelectedClaudeAccountIdForTarget(this.args.getSettings(), { runtime: 'host' })
+    )
     return id ? this.describe(id) : null
   }
 
-  private routedProfile(): ClaudeProfileDescriptor | null {
-    const profile = this.selectedProfile()
+  private routedProfile(project?: LaunchProject): ClaudeProfileDescriptor | null {
+    const profile = this.selectedProfile(project)
     return profile && !this.coveredBySystemDefault(profile.accountId) ? profile : null
   }
 
@@ -174,54 +180,52 @@ export class ClaudeProfileRouter {
 
   /** Never fall back from a missing folder: that would run the wrong account. `identity` names
    *  the selected route before its folder exists; launches and reads still check availability. */
-  routedHome(availability: 'checked' | 'identity' = 'checked'): string | null {
-    const home = this.routedProfile()?.home ?? null
+  routedHome(
+    availability: 'checked' | 'identity' = 'checked',
+    project?: LaunchProject
+  ): string | null {
+    const home = this.routedProfile(project)?.home ?? null
     if (availability === 'checked' && home !== null && !isDirectory(home)) {
       throw claudeProfileMissing()
     }
     return home
   }
 
-  /** Publish the pointer before starting background setup. */
-  publish(): void {
-    if (!this.writePointer()) {
+  /** Publish the pointer before starting background setup; with a project, after its pick changes. */
+  publish(project?: LaunchProject): void {
+    if (!this.writePointer(project)) {
       return
     }
     // Create missing or covered folders without a login so they can sign in separately.
-    const profile = this.selectedProfile()
+    const profile = this.selectedProfile(project)
     if (profile) {
       this.setup.setUpInBackground(profile)
     }
   }
 
-  private writePointer(): boolean {
+  private writePointer(project?: LaunchProject): boolean {
     if (this.args.getSettings().claudeManagedAccounts.length === 0) {
-      rmSync(this.pointerPath, { force: true })
+      this.pointers.clear()
       return false
     }
-    const home = this.routedProfile()?.home ?? ''
-    // Avoid rewriting the pointer on every launch.
-    if (!existsSync(this.pointerPath) || readFileSync(this.pointerPath, 'utf8') !== home) {
-      mkdirSync(dirname(this.pointerPath), { recursive: true, mode: 0o700 })
-      writeFileAtomically(this.pointerPath, home, { mode: 0o600 })
-    }
+    this.pointers.sync(project)
     return true
   }
 
   /** Initial setup must succeed; later refreshes may time out without blocking launch. */
-  async prepareLaunch(): Promise<ClaudeRuntimeAuthPreparation> {
-    const selected = this.selectedProfile()
+  async prepareLaunch(project?: LaunchProject): Promise<ClaudeRuntimeAuthPreparation> {
+    const selected = this.selectedProfile(project)
     // Only fallback routing needs the shell env; account setup waits for it separately.
     if (!selected || !this.accountLogin(selected.accountId)) {
       await this.envReady
     }
     // Login changes since publication can change the route.
-    this.writePointer()
-    let profile = this.routedProfile()
+    this.writePointer(project)
+    let profile = this.routedProfile(project)
     while (profile) {
       const id = profile.accountId
       const error = await this.prepareManagedLaunch(profile).catch((error: unknown) => error)
-      profile = this.routedProfile()
+      profile = this.routedProfile(project)
       if (profile?.accountId === id) {
         if (error) {
           throw error
@@ -229,7 +233,7 @@ export class ClaudeProfileRouter {
         break
       }
     }
-    return this.preparation()
+    return this.preparation(project)
   }
 
   private prepareManagedLaunch(profile: ClaudeProfileDescriptor, explicit = false) {
@@ -290,12 +294,12 @@ export class ClaudeProfileRouter {
     this.setup.resumeDeferredHooks()
   }
 
-  launchEnv(): ClaudeEnvPatch {
-    return claudeHostLaunchEnv(this.pointerPath, this.routedHome())
+  launchEnv(project?: LaunchProject): ClaudeEnvPatch {
+    return claudeHostLaunchEnv(this.pointers.path(project), this.routedHome('checked', project))
   }
 
   /** A broken account selection must not prevent opening a terminal. */
-  terminalEnv(target?: ClaudeAccountSelectionTarget): ClaudeEnvPatch {
+  terminalEnv(target?: ClaudeAccountSelectionTarget, project?: LaunchProject): ClaudeEnvPatch {
     // Pass the pointer without waiting on the guest.
     if (target?.runtime === 'wsl') {
       return { [CLAUDE_PROFILE_POINTER_ENV]: `~/${wslClaudeProfilePointer(this.args.dataRoot)}` }
@@ -303,28 +307,29 @@ export class ClaudeProfileRouter {
     // Save the user's value so the shell function can restore it on System default.
     const userConfigDir = readUserClaudeConfigDirAsSet(this.env)
     const base: ClaudeEnvPatch = {
-      [CLAUDE_PROFILE_POINTER_ENV]: this.pointerPath,
+      [CLAUDE_PROFILE_POINTER_ENV]: this.pointers.path(project),
       ...(userConfigDir ? { [CLAUDE_USER_CONFIG_DIR_ENV]: userConfigDir } : {})
     }
     // Defer routing until the shell env resolves; the shell function will read the updated pointer.
     if (!this.envResolved) {
+      this.pointers.tryWrite(project)
       return base
     }
     try {
-      this.writePointer()
+      this.writePointer(project)
       // Refresh without delaying terminal creation.
-      const profile = this.routedProfile()
+      const profile = this.routedProfile(project)
       if (profile) {
         this.setup.setUpInBackground(profile)
       }
-      return { ...base, ...this.launchEnv() }
+      return { ...base, ...this.launchEnv(project) }
     } catch {
       return base
     }
   }
 
-  preparation(): ClaudeRuntimeAuthPreparation {
-    return claudeHostLaunchPreparation(this, this.routedProfile())
+  preparation(project?: LaunchProject): ClaudeRuntimeAuthPreparation {
+    return claudeHostLaunchPreparation(this, this.routedProfile(project), project)
   }
 
   /** Compare pre-routing terminals against the selection; null means no account is selected. */

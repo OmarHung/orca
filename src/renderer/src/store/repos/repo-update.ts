@@ -1,3 +1,4 @@
+import * as forkRepoFields from './repo-nullable-field'
 import type { StateCreator } from 'zustand'
 import type { AppState } from '../types'
 import type { Repo } from '../../../../shared/repository/repo-types'
@@ -63,6 +64,7 @@ export function sanitizeRepoUpdate(updates: RepoUpdate): RepoUpdate {
   ) {
     delete sanitized.agentWorkspaceTrust
   }
+  forkRepoFields.dropInvalidInitialTab(sanitized)
   if ('ghAccount' in sanitized && sanitized.ghAccount != null) {
     const normalized = normalizeGhAccountBinding(sanitized.ghAccount)
     if (!normalized) {
@@ -180,6 +182,9 @@ export function createRepoUpdateActions(
           ) {
             return false
           }
+          if (forkRepoFields.isClaudeAccountUpdateDropped(sanitizedUpdates, updatedRepo)) {
+            return false
+          }
           set((s) => {
             const nextRepos = s.repos.map((r) => {
               const matchesOwner = ownerHasExplicitHost
@@ -209,6 +214,7 @@ export function createRepoUpdateActions(
                 agentWorktreeVisibility,
                 workspaceCleanupPolicy,
                 browserProfileId,
+                claudeAccountId,
                 ...updatesWithoutClearSentinels
               } = sanitizedUpdates
               mergedRepo = { ...mergedRepo, ...updatesWithoutClearSentinels }
@@ -267,6 +273,7 @@ export function createRepoUpdateActions(
               } else if (browserProfileId !== undefined) {
                 mergedRepo = { ...mergedRepo, browserProfileId }
               }
+              mergedRepo = forkRepoFields.applyClaudeAccountUpdate(mergedRepo, claudeAccountId)
               return s.githubSourceCollections?.adopt(mergedRepo) ?? mergedRepo
             })
             return {

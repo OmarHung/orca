@@ -1,5 +1,6 @@
 import { useSubmitAttempt, useFieldError } from '@/components/ui/field-error'
 import React, { useCallback, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -15,6 +16,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { appStoreActions } from '@/store/actions'
+import { SshPassphraseRememberControls } from './SshPassphraseRememberControls'
 
 export function SshPassphraseDialog(): React.JSX.Element | null {
   const t = useTranslate()
@@ -26,6 +28,8 @@ export function SshPassphraseDialog(): React.JSX.Element | null {
   const removeRequest = appStoreActions.removeSshCredentialRequest
   const [value, setValue] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [remember, setRemember] = useState(false)
+  const [wrongPassphrase, setWrongPassphrase] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const focusFrameRef = useRef<number | null>(null)
 
@@ -42,6 +46,8 @@ export function SshPassphraseDialog(): React.JSX.Element | null {
     if (requestId) {
       setValue('')
       setSubmitting(false)
+      setRemember(false)
+      setWrongPassphrase(false)
     }
   }
 
@@ -73,9 +79,32 @@ export function SshPassphraseDialog(): React.JSX.Element | null {
       return
     }
     setSubmitting(true)
+    const wantsRemember = remember && request.canRemember === true
     try {
-      await window.api.ssh.submitCredential({ requestId: request.requestId, value })
+      const result = await window.api.ssh.submitCredential({
+        requestId: request.requestId,
+        value,
+        remember: wantsRemember
+      })
+      if (result.status === 'wrong-passphrase') {
+        // Why flushSync: the input was disabled while submitting, so it must be re-enabled before it can take focus.
+        flushSync(() => {
+          setWrongPassphrase(true)
+          setSubmitting(false)
+        })
+        inputRef.current?.focus()
+        inputRef.current?.select()
+        return
+      }
       removeRequest(request.requestId)
+      if (wantsRemember && !result.remembered) {
+        toast.error(
+          translate(
+            'sshSavedPassphrases.dialog.notSaved',
+            "The passphrase couldn't be saved, so Orca will ask for it next time."
+          )
+        )
+      }
     } catch (err) {
       toast.error(
         err instanceof Error
@@ -87,7 +116,7 @@ export function SshPassphraseDialog(): React.JSX.Element | null {
       )
       setSubmitting(false)
     }
-  }, [request, value, removeRequest, submitting, setAttempted])
+  }, [request, value, remember, removeRequest, submitting, setAttempted])
 
   const handleCancel = useCallback(async () => {
     if (request) {
@@ -192,7 +221,10 @@ export function SshPassphraseDialog(): React.JSX.Element | null {
             type={isKeyboardInteractive && request.echo ? 'text' : 'password'}
             {...credentialError.props}
             value={value}
-            onChange={(e) => setValue(e.target.value)}
+            onChange={(e) => {
+              setValue(e.target.value)
+              setWrongPassphrase(false)
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault()
@@ -208,9 +240,17 @@ export function SshPassphraseDialog(): React.JSX.Element | null {
             }
             className="h-8 text-sm"
             disabled={submitting}
+            aria-invalid={wrongPassphrase}
           />
           {credentialError.hint}
         </div>
+        <SshPassphraseRememberControls
+          wrongPassphrase={wrongPassphrase}
+          canRemember={request.kind === 'passphrase' && request.canRemember === true}
+          remember={remember}
+          disabled={submitting}
+          onRememberChange={setRemember}
+        />
         <DialogFooter className="mt-1">
           <Button
             variant="outline"

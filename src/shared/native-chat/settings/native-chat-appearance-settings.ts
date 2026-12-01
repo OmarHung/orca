@@ -47,6 +47,8 @@ export type NativeChatGlobalSettings = {
   nativeChatComposerDetails?: boolean
   /** The chat header's Continue in terminal button; off for new profiles, on for older ones. */
   nativeChatContinueInTerminalButton?: boolean
+  /** Only Cmd/Ctrl+Enter sends from the composer; Enter adds a line, or picks from a menu without sending. Off, Enter sends. */
+  nativeChatSendWithShortcutOnly?: boolean
 }
 
 /** Not written into default settings, so flipping this reaches everyone who never chose. */

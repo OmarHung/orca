@@ -6,7 +6,17 @@ import {
   getDisplayedUsagePercentage,
   type UsagePercentageDisplay
 } from '../../../../shared/agent-usage/display/usage-percentage-display'
-import { getUsagePacePercent, getUsageSeverity } from './usage-pace'
+import { getUsagePacePercent, getUsageSeverity, type UsageSeverity } from './usage-pace'
+import { PLAIN_USAGE_BAR_CLASS } from './usage/usage-health-tone'
+
+/** Roster percentages share the pace bar's severity color. */
+export function usageSeverityTextClass(severity: UsageSeverity): string {
+  return cn(
+    severity === 'normal' && 'text-status-success',
+    severity === 'warning' && 'text-status-warning',
+    severity === 'critical' && 'text-destructive'
+  )
+}
 
 /**
  * Usage bar with a tick at the even-pace position (share of the window elapsed)
@@ -18,7 +28,8 @@ export function UsagePaceBar({
   now,
   className,
   inverted = false,
-  animated = false
+  animated = false,
+  plain = false
 }: {
   window: RateLimitWindow
   display: UsagePercentageDisplay
@@ -26,6 +37,8 @@ export function UsagePaceBar({
   className?: string
   inverted?: boolean
   animated?: boolean
+  /** Grey fill for a window another spent window blocks, as upstream's plain tone. */
+  plain?: boolean
 }): React.JSX.Element {
   const used = clampUsedPercent(window.usedPercent)
   const pace = getUsagePacePercent(window, now)
@@ -46,9 +59,10 @@ export function UsagePaceBar({
           className={cn(
             'h-full rounded-full',
             animated && 'transition-all duration-300',
-            severity === 'normal' && 'bg-status-success',
-            severity === 'warning' && 'bg-status-warning',
-            severity === 'critical' && 'bg-destructive'
+            plain && PLAIN_USAGE_BAR_CLASS,
+            !plain && severity === 'normal' && 'bg-status-success',
+            !plain && severity === 'warning' && 'bg-status-warning',
+            !plain && severity === 'critical' && 'bg-destructive'
           )}
           style={{ width: `${getDisplayedUsagePercentage(used, display)}%` }}
         />

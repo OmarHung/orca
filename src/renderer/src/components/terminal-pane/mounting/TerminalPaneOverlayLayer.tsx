@@ -16,6 +16,11 @@ import {
 } from '../../terminal/workspace-mounting/background-terminal-worktree-mount'
 import { useNativeChatToggleShortcut } from '../../native-chat/pane/routing/use-native-chat-toggle-shortcut'
 import { RetainedPaneHost } from '../../tab-group/retained-pane/RetainedPaneHost'
+import {
+  runPanelHostFor,
+  runPanelOverlayAssignment,
+  useRunPanelTerminalPlacement
+} from '../../run/run-panel-terminal-placement'
 import { TerminalOverlaySlot } from './TerminalOverlaySlot'
 import { captureWorkspaceEmptiedReaction } from '../../../lib/workspace/tabs/close/workspace-emptied-reaction'
 import { TerminalRestoringPlaceholder } from './TerminalRestoringPlaceholder'
@@ -87,6 +92,8 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
   )
   const focusGroup = appStoreActions.focusGroup
   const consumeSuppressedPtyExit = appStoreActions.consumeSuppressedPtyExit
+  // Fork: run configurations' terminals render in the Run panel instead of their tab group.
+  const runPanel = useRunPanelTerminalPlacement(worktreeId)
 
   useNativeChatToggleShortcut(worktreeId, isWorktreeActive && ownsNativeChatToggleShortcut)
 
@@ -114,14 +121,19 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
       if (tab.contentType !== 'terminal') {
         continue
       }
-      entries.set(tab.entityId, {
-        unifiedTabId: tab.id,
-        groupId: tab.groupId,
-        isActiveInGroup: groupActiveTabById[tab.groupId] === tab.id
-      })
+      entries.set(
+        tab.entityId,
+        runPanel.tabIds.has(tab.entityId)
+          ? runPanelOverlayAssignment(runPanel, tab.id, tab.entityId)
+          : {
+              unifiedTabId: tab.id,
+              groupId: tab.groupId,
+              isActiveInGroup: groupActiveTabById[tab.groupId] === tab.id
+            }
+      )
     }
     return entries
-  }, [groupActiveTabById, unifiedTabs])
+  }, [groupActiveTabById, runPanel, unifiedTabs])
 
   const activeTerminalTabId = useMemo(() => {
     if (!activeGroupId) {
@@ -203,9 +215,11 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
       {terminalTabs.map((terminalTab) => {
         const assignment = assignments.get(terminalTab.id)
         const isVisible = Boolean(isWorktreeActive && assignment?.isActiveInGroup)
+        const runPanelHost = runPanelHostFor(runPanel, terminalTab.id)
         if (!shouldMountBackgroundWorktreeTab(backgroundMountTabIds, terminalTab.id)) {
           // Only startup holds remain visible here; other visible deferred tabs are admitted in this render.
-          return isVisible ? (
+          // Fork: a Run panel terminal has no tab-group anchor for the placeholder to sit on.
+          return isVisible && !runPanelHost ? (
             <RetainedPaneHost
               key={terminalTab.id}
               worktreeId={worktreeId}
@@ -218,7 +232,9 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
             </RetainedPaneHost>
           ) : null
         }
-        const isActive = Boolean(isVisible && assignment?.groupId === activeGroupId)
+        const isActive = Boolean(
+          isVisible && (runPanelHost ? runPanel.focused : assignment?.groupId === activeGroupId)
+        )
         const activityTerminalPortal = findActivityTerminalPortal(activityTerminalPortals, {
           worktreeId,
           tabId: terminalTab.id
@@ -241,6 +257,7 @@ const TerminalPaneOverlayLayer = memo(function TerminalPaneOverlayLayer({
             hiddenPrewarm={prewarmTabIds?.has(terminalTab.id) ? prewarm : null}
             unfocusedSplitGroup={groups.length > 1 && assignment?.groupId !== activeGroupId}
             activityTerminalPortal={activityTerminalPortal}
+            runPanelHost={runPanelHost}
             onFocusOwningGroup={focusOwningGroup}
             consumeSuppressedPtyExit={consumeSuppressedPtyExit}
             captureEmptiedReaction={captureEmptiedReaction}

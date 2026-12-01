@@ -4,6 +4,7 @@ import React, { useCallback, useEffect } from 'react'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { Minimize2 } from 'lucide-react'
 import { stripLeadingAgentTitleDecoration } from '../../../../../shared/agent-status/title/agent-title-decoration'
+import { isTuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent-config'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import { basename } from '@/lib/path'
 import { TabRenameInput } from '../strip/TabRenameInput'
@@ -24,6 +25,7 @@ import { useTabStripSlotProps } from '../strip/use-tab-strip-slot-props'
 import { useTabStripActivation } from '../strip/tab-strip-activation'
 import { useTabContextMenuOpening } from '../strip/tab-context-menu-opening'
 import { TabLeadingIcon, type TabLeadingIconSpec } from '../strip/TabLeadingIcon'
+import { AgentTabClearButton } from '../AgentTabClearButton'
 import {
   isTerminalTabActivityLive,
   terminalTabHasUnreadActivity
@@ -296,6 +298,16 @@ export default function SortableTab({
         >
           <Minimize2 className="w-3 h-3" />
         </button>
+      )}
+      {/* Why the guard: a recognized-only agent (e.g. dsb) has no known /clear command. */}
+      {isTuiAgent(tabAgent) && !isEditing && (
+        <AgentTabClearButton
+          tabId={tab.id}
+          tabTitle={tabTitle}
+          agent={tabAgent}
+          isActive={isActive}
+          isBusy={isTerminalTabActivityLive(activityStatus)}
+        />
       )}
       {!isEditing && closable && (
         <SortableTabCloseButton

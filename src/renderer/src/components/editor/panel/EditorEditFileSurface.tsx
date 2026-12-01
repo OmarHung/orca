@@ -4,7 +4,6 @@ import type { MarkdownViewMode, OpenFile } from '@/store/slices/editor/types/ope
 import type { PendingEditorReveal } from '@/store/slices/editor/types/pending-editor-reveal'
 import type { GitDiffResult } from '../../../../../shared/git/diff/git-diff-compare-types'
 import type { GitStatusEntry } from '../../../../../shared/git/status/git-status-types'
-import { ChangesModeView } from './ChangesModeView'
 import { ConflictBanner, ConflictPlaceholderView } from '../conflict-review/ConflictComponents'
 import {
   CsvViewer,
@@ -36,6 +35,9 @@ import PluginCustomEditorFrame from '../plugin-editors/PluginCustomEditorFrame'
 import PluginBytesCustomEditorSurface from '../plugin-editors/PluginBytesCustomEditorSurface'
 import { ExternalFileChangeBanner } from '../external-changes/ExternalFileChangeBanner'
 import { isEditorWritableView } from '../save/queue/editor-save-writer-view'
+import { EditorDiffModeSurface } from '../revision-compare/EditorDiffModeSurface'
+import { useRevisionCompareStore } from '../revision-compare/revision-compare-store'
+import { monacoGitSurfaceProps } from '../change-markers/monaco-git-surface-props'
 
 // Retry is a user act: it may start a stopped WSL distro.
 
@@ -65,6 +67,7 @@ export function EditorEditFileSurface({
   mdViewMode,
   inlineMarkdownRenderState,
   isChangesMode,
+  showChangeMarkers = false,
   sideBySide,
   showMarkdownTableOfContents,
   showMarkdownFrontmatter,
@@ -99,6 +102,7 @@ export function EditorEditFileSurface({
   mdViewMode: MarkdownViewMode
   inlineMarkdownRenderState: MarkdownRenderState | null
   isChangesMode: boolean
+  showChangeMarkers?: boolean
   sideBySide: boolean
   showMarkdownTableOfContents: boolean
   showMarkdownFrontmatter: boolean
@@ -118,6 +122,8 @@ export function EditorEditFileSurface({
     () => ({ fileId: activeFile.id, tabId: viewStateScopeId }),
     [activeFile.id, viewStateScopeId]
   )
+  // Why before the early returns: hooks must run on every render.
+  const revisionBaseline = useRevisionCompareStore((s) => s.baselineByFileId[activeFile.id])
   if (activeFile.conflict?.kind === 'conflict-placeholder') {
     return <ConflictPlaceholderView file={activeFile} />
   }
@@ -230,9 +236,11 @@ export function EditorEditFileSurface({
       />
     ) : null
 
-  if (isChangesMode) {
-    const changesView = (
-      <ChangesModeView
+  if (revisionBaseline || isChangesMode) {
+    return (
+      <EditorDiffModeSurface
+        banner={externalChangeBanner}
+        revisionBaseline={revisionBaseline}
         activeFile={activeFile}
         dc={diffContent}
         modifiedContent={currentContent}
@@ -245,15 +253,6 @@ export function EditorEditFileSurface({
         onContentChange={handleContentChange}
         onSave={isMarkdown ? markdownDocuments.mdSave : handleSave}
       />
-    )
-    // ChangesModeView sizes itself with flex-1, which a block parent ignores.
-    return externalChangeBanner ? (
-      <div className="flex flex-1 min-h-0 flex-col">
-        {externalChangeBanner}
-        <div className="flex min-h-0 flex-1 flex-col">{changesView}</div>
-      </div>
-    ) : (
-      changesView
     )
   }
 
@@ -300,6 +299,7 @@ export function EditorEditFileSurface({
         revealColumn={matchedReveal?.column}
         revealMatchLength={matchedReveal?.matchLength}
         markdownDocuments={isMarkdown ? markdownDocuments.markdownDocuments : undefined}
+        {...monacoGitSurfaceProps(activeFile, diffContent, showChangeMarkers)}
       />
     </RecoverableRenderErrorBoundary>
   )

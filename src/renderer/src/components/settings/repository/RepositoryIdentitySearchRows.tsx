@@ -11,6 +11,8 @@ import { searchKeywords } from '../search/settings-search-keywords'
 import type { RepositoryPaneRepoUpdate } from './repository-pane-repo-update'
 import { getRepositoryIconSectionId } from './repository-settings-targets'
 import { RepositoryIconPicker } from './identity/RepositoryIconPicker'
+import { RepositoryInitialTabSetting } from './RepositoryInitialTabSetting'
+import { RepositoryFolderLocationSetting } from './RepositoryFolderLocationSetting'
 import { RepoSettingsDraftInput } from './RepositorySettingsDraftInput'
 import { RepositoryJiraProjectSection } from './RepositoryJiraProjectSection'
 import { RepositoryAgentTrustSection } from './RepositoryAgentTrustSection'
@@ -87,6 +89,8 @@ export function RepositoryIdentitySearchRows(
         />
       </SearchableSetting>
 
+      <RepositoryFolderLocationSetting repo={repo} forceVisible={forceVisible} />
+
       <SearchableSetting
         title={t('auto.components.settings.RepositoryPane.e856e61455', 'Project icon')}
         description={t(
@@ -131,6 +135,11 @@ export function RepositoryIdentitySearchRows(
         forceVisible={forceVisible}
       />
       <RepositoryBrowserProfileSection
+        repo={repo}
+        updateRepo={updateSelectedRepo}
+        forceVisible={forceVisible}
+      />
+      <RepositoryInitialTabSetting
         repo={repo}
         updateRepo={updateSelectedRepo}
         forceVisible={forceVisible}

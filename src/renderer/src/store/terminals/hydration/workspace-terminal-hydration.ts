@@ -3,7 +3,7 @@ import {
   selectDetectedWorktreesByRepo,
   selectFolderWorkspaces
 } from '@/store/workspaces/catalog/workspace-record-fields'
-import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
+import { addLocalSyntheticWorkspaceIds } from '../../../../../shared/local-synthetic-workspace'
 import {
   type WorkspaceKey,
   folderWorkspaceKey,
@@ -75,8 +75,8 @@ export function createWorkspaceTerminalHydrationActions(
           persistedWorktreeIds
         )
         const knownRepoIds = new Set(runtimeSessionPlaceholders.repos.map((r) => r.id))
-        // Floating Workspace uses session hydration despite being repo-less so daemon PTYs survive restart.
-        validWorktreeIds.add(FLOATING_TERMINAL_WORKTREE_ID)
+        // Synthetic workspaces (floating, SSH sessions) use session hydration despite being repo-less so daemon PTYs survive restart.
+        addLocalSyntheticWorkspaceIds(validWorktreeIds)
         for (const workspace of s.folderWorkspaces) {
           validWorktreeIds.add(folderWorkspaceKey(workspace.id))
         }

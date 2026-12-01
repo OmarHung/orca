@@ -173,6 +173,7 @@ export function buildHydratedEditorSessionState(
         ...(pf.isUntitled === true
           ? { isUntitled: true, deleteUntouchedOnClose: pf.deleteUntouchedOnClose }
           : {}),
+        ...(pf.staysInOpeningWorkspace === true ? { staysInOpeningWorkspace: true } : {}),
         lastKnownDiskSignature: isReadOnly ? undefined : pf.lastKnownDiskSignature,
         mode: 'edit'
       })

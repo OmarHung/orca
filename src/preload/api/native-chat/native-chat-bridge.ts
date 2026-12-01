@@ -12,6 +12,10 @@ import {
   NATIVE_CHAT_VISUAL_GUEST_THEME_PUBLISH,
   type NativeChatVisualTheme
 } from '../../../shared/native-chat/visuals/native-chat-visual-shell'
+import type {
+  ClaudePastedImageLookupArgs,
+  ClaudePastedImageLookupResult
+} from '../../../shared/claude-pasted-image'
 
 const nativeChatAppendedListeners = new Map<string, (frame: NativeChatSubscriptionFrame) => void>()
 
@@ -83,5 +87,9 @@ export const nativeChatApi = {
   }): Promise<{ png: Uint8Array; width: number; height: number }> =>
     ipcRenderer.invoke('nativeChat:captureFrame', rect),
   getConversationNameFailureOutput: (sessionId: string): Promise<string | null> =>
-    ipcRenderer.invoke('nativeChat:conversationNameFailureOutput', sessionId)
+    ipcRenderer.invoke('nativeChat:conversationNameFailureOutput', sessionId),
+  findClaudePastedImage: (
+    args: ClaudePastedImageLookupArgs
+  ): Promise<ClaudePastedImageLookupResult> =>
+    ipcRenderer.invoke('nativeChat:findClaudePastedImage', args)
 } satisfies PreloadApi['nativeChat']

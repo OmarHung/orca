@@ -94,11 +94,13 @@ async function resolveRoute(
   if (!resolved) {
     return { key: '' }
   }
+  const proxy = resolveEffectiveProxy(target, resolved)
   const ssh2Key = sshRouteKey(
     {
       alias,
       ...resolveEffectiveSshEndpoint(target, resolved),
-      proxy: resolveEffectiveProxy(target, resolved)
+      // Why: only an SSH VPN route is argv, and it never comes from a target's config.
+      proxy: proxy?.kind === 'argv' ? undefined : proxy
     },
     'ssh2'
   )

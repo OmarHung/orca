@@ -24,6 +24,7 @@ import {
   getUpdateCheckHint
 } from '@/app-shell/updates/update-check-click-options'
 import { openHelpLink } from './help-link-open'
+import { ForkUpdateChangelogMenuItem } from '../../fork-update-changelog/ForkUpdateChangelogMenuItem'
 import type { HelpMenuDividers, SetupMilestones } from './help-menu-controller'
 import { appStoreActions } from '@/store/actions'
 
@@ -187,6 +188,7 @@ export function HelpMenuItems({
         url={CHANGELOG_URL}
         icon={<ScrollText className="size-3.5" />}
       />
+      <ForkUpdateChangelogMenuItem />
       {innerSeparator}
       <ExternalMenuItem
         label={t('auto.components.sidebar.SidebarSettingsHelpMenu.5687ab246a', 'GitHub')}
