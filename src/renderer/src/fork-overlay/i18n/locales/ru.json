@@ -1,0 +1,16 @@
+{
+  "auto": {
+    "components": {
+      "right": {
+        "sidebar": {
+          "FileExplorer": {
+            "revealHiddenFile": "Этот файл скрыт в проводнике. Чтобы увидеть его, включите «Показывать скрытые файлы» или «Показывать файлы, игнорируемые Git» в меню ⋯."
+          },
+          "FileExplorerToolbar": {
+            "locateActiveFile": "Показать активный файл"
+          }
+        }
+      }
+    }
+  }
+}

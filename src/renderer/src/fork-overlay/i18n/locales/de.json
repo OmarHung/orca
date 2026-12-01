@@ -1,0 +1,16 @@
+{
+  "auto": {
+    "components": {
+      "right": {
+        "sidebar": {
+          "FileExplorer": {
+            "revealHiddenFile": "Diese Datei ist im Explorer ausgeblendet. Aktiviere im ⋯-Menü „Dateien mit Punktpräfix anzeigen“ oder „Von Git ignorierte Dateien anzeigen“, um sie zu sehen."
+          },
+          "FileExplorerToolbar": {
+            "locateActiveFile": "Aktive Datei anzeigen"
+          }
+        }
+      }
+    }
+  }
+}
