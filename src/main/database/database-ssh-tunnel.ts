@@ -1,6 +1,8 @@
 import { createServer } from 'node:net'
 import type { SshConnection } from '../ssh/connection/ssh-connection'
 import { SshPortForwardManager } from '../ssh/port-forwarding/ssh-port-forward'
+import { Ssh2PortForwardProvider } from '../ssh/port-forwarding/ssh2-port-forward-provider'
+import { SystemSshPortForwardProvider } from '../ssh/port-forwarding/system-ssh-port-forward-provider'
 import {
   getSshProviderAuthority,
   registerSshProviderRequestAbort
@@ -58,7 +60,12 @@ const DEFAULT_DEPS: DatabaseTunnelDeps = {
     }
   },
   freeLoopbackPort,
-  createForwards: (callbacks) => new SshPortForwardManager(callbacks)
+  // Same providers as the SSH page, so a host on either transport can carry the tunnel.
+  createForwards: (callbacks) =>
+    new SshPortForwardManager(callbacks, [
+      new Ssh2PortForwardProvider(),
+      new SystemSshPortForwardProvider()
+    ])
 }
 
 // Why probe: an ssh2 forward drops a refused channel silently, which the driver would only
