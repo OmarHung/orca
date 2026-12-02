@@ -6,7 +6,7 @@ import {
   GIT_HISTORY_MAX_LIMIT,
   type GitHistoryBranchList
 } from '../../../../../shared/git/history/git-history-types'
-import type { GitHistoryPanelState } from '../../right-sidebar/source-control/sync/git-history-panel'
+import type { GitHistoryPanelState } from '../../right-sidebar/source-control/sync/use-git-history'
 import { gitLogScopeKey, gitLogScopeToHistoryOptions, type GitLogScope } from './git-log-scope'
 import { finishGitLogLoad, isSameGitLogPayload, startGitLogLoad } from './git-log-history-state'
 import { useGitLogAutoRefresh } from './use-git-log-auto-refresh'
