@@ -27,10 +27,7 @@ import type {
   GitHistoryResult
 } from '../../../shared/git/history/git-history-types'
 import type { PreloadApi } from '../../api-types'
-import type {
-  GitBranchAction,
-  GitBranchActionResult
-} from '../../../shared/git-branch-action/git-branch-action-types'
+import type { forkGitApi } from './fork-git-bridge'
 
 type AbortArgs = { worktreePath: string; connectionId?: string } & GitAbortOperationRequest
 
@@ -158,11 +155,6 @@ export const gitApi = {
     baseRef: string
     connectionId?: string
   }): Promise<RebaseFromBaseResult> => ipcRenderer.invoke('git:rebaseFromBase', args),
-  branchAction: (args: {
-    worktreePath: string
-    action: GitBranchAction
-    connectionId?: string
-  }): Promise<GitBranchActionResult> => ipcRenderer.invoke('git:branchAction', args),
   branchDiff: (args: {
     worktreePath: string
     compare: { baseRef: string; baseOid: string; headOid: string; mergeBase: string }
@@ -307,4 +299,4 @@ export const gitApi = {
     knownHeadOid?: string
     connectionId?: string
   }): Promise<GitBlameResult> => ipcRenderer.invoke('git:blame', args)
-} satisfies PreloadApi['git']
+} satisfies Omit<PreloadApi['git'], keyof typeof forkGitApi>

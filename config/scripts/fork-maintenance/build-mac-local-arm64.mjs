@@ -4,7 +4,7 @@
 //   node config/scripts/fork-maintenance/build-mac-local-arm64.mjs
 //
 // Differs from `pnpm build:mac` in three ways, each for this machine's setup:
-// - native Swift helpers build --single-arch (the Command Line Tools here ship arm64-only
+// - native Swift helpers (the ones `pnpm build:native` builds) build --single-arch (the Command Line Tools here ship arm64-only
 //   Swift libraries, so the default arm64+x86_64 universal link fails);
 // - packages only `--mac zip --arm64` (no DMG, no x64 slice, no install:release needed); the zip +
 //   latest-mac.yml are what Orca's in-app local-build installer consumes;
@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process'
 import { chmodSync, lstatSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { getLocalBuildIdentity } from '../desktop-distribution/macos/build-mac-local.mjs'
+import { buildMenuBarApp } from '../native-build/macos/build-menu-bar-macos.mjs'
 
 const repoRoot = path.resolve(import.meta.dirname, '..', '..', '..')
 
@@ -37,6 +38,10 @@ run('node', [
   'config/scripts/native-build/macos/build-notification-status-macos.mjs',
   '--single-arch'
 ])
+run('node', ['config/scripts/native-build/macos/build-socket-owner-macos.mjs', '--single-arch'])
+// Why imported: its CLI entry takes no flags, and afterPack rejects an app without this helper.
+console.log('\n$ buildMenuBarApp({ singleArch: true })')
+buildMenuBarApp({ singleArch: true })
 run('pnpm', ['run', 'ensure:electron-runtime'])
 
 const electronDist = path.join(repoRoot, 'node_modules', 'electron', 'dist')

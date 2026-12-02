@@ -35,6 +35,9 @@
           },
           "FileExplorerToolbar": {
             "locateActiveFile": "定位当前文件"
+          },
+          "GitHistoryCommitFiles": {
+            "c3d4e5f6a7": "打开所有更改"
           }
         }
       },

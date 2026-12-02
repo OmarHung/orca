@@ -4,7 +4,8 @@ import { registerLazyIpcHandleGroup } from './lazy-ipc-handle-group'
 
 const NATIVE_CHAT_HANDLE_CHANNELS = [
   'nativeChat:readSession',
-  'nativeChat:conversationNameFailureOutput'
+  'nativeChat:conversationNameFailureOutput',
+  'nativeChat:findClaudePastedImage'
 ] as const
 
 export function registerLazyNativeChatHandlers(): void {
