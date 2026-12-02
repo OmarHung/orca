@@ -287,7 +287,7 @@ export function registerNativeChatHandleChannels(ipc: IpcHandleRegistrar = ipcMa
     const naming = getStructuredAgentSessionHost()?.deps.conversationNaming
     return typeof sessionId === 'string' ? (naming?.failureOutput(sessionId) ?? null) : null
   })
-  registerClaudePastedImageHandler()
+  registerClaudePastedImageHandler(ipc)
 }
 
 export function handleNativeChatSubscribeEvent(

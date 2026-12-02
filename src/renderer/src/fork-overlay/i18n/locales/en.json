@@ -52,6 +52,9 @@
           },
           "FileExplorerToolbar": {
             "locateActiveFile": "Locate Active File"
+          },
+          "GitHistoryCommitFiles": {
+            "c3d4e5f6a7": "Open all changes"
           }
         }
       },

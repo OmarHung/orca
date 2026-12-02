@@ -7,12 +7,16 @@ import { getConnectionExecutionHostId } from '../../../../shared/execution-host/
 import { resolveRegisteredWorktreePath } from '../../worktrees/removal/registered-worktree-roots-cache'
 import { getLocalGitOptionsForRegisteredWorktree } from '../../worktrees/local-worktree-runtime-options'
 import type { FilesystemHandlerContext } from '../filesystem-handler-context'
+import type { IpcHandleRegistrar } from '../../lazy-ipc-handle-group'
 
 /** Git Log branch/commit actions (checkout, merge, rebase, reset…) on this host's worktrees. */
-export function registerGitBranchActionHandlers(context: FilesystemHandlerContext): void {
+export function registerGitBranchActionHandlers(
+  context: FilesystemHandlerContext,
+  ipc: IpcHandleRegistrar = ipcMain
+): void {
   const { store } = context
 
-  ipcMain.handle(
+  ipc.handle(
     'git:branchAction',
     async (
       _event,
