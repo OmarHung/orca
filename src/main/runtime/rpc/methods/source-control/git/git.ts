@@ -5,8 +5,7 @@ import { GIT_LOCAL_BASE_BRANCH_SYNC_METHODS } from './git-local-base-branch-sync
 import { GIT_COMMIT_MESSAGE_GENERATION_METHODS } from './git-commit-message-generation-methods'
 import { GIT_BRANCH_METHODS } from './git-branch-methods'
 import { GIT_DIFF_METHODS } from './git-diff-methods'
-import { GitBranchActionParams } from '../../../../../../shared/rpc-contract/git-branch-action-params'
-import { GIT_REVISION_COMPARE_METHODS } from './git-revision-compare-methods'
+import { GIT_LOG_PANEL_METHODS } from './git-log-panel-methods'
 import {
   GitAbortOperation,
   GitBranchCompare,
@@ -20,7 +19,6 @@ import {
   GitFilePath,
   GitResolveConflict,
   GitForkSync,
-  GitHistory,
   GitRefs,
   GitPush,
   GitRebaseFromBase,
@@ -48,28 +46,7 @@ export const GIT_METHODS = [
     params: GitRefs,
     handler: async (params, { runtime }) => runtime.getRuntimeGitRefs(params.worktree, params.query)
   }),
-  defineMethod({
-    name: 'git.history',
-    permission: 'workspace',
-    share: 'not-shared',
-    params: GitHistory,
-    handler: async (params, { runtime }) =>
-      runtime.getRuntimeGitHistory(params.worktree, {
-        limit: params.limit,
-        baseRef: params.baseRef,
-        branchOnly: params.branchOnly,
-        branchListOnly: params.branchListOnly,
-        refs: params.refs,
-        historyToken: params.historyToken,
-        skip: params.skip,
-        revision: params.revision,
-        allBranches: params.allBranches,
-        includeRefs: params.includeRefs,
-        path: params.path,
-        markCherryPicks: params.markCherryPicks,
-        markUnpushed: params.markUnpushed
-      })
-  }),
+  ...GIT_LOG_PANEL_METHODS,
   defineMethod({
     name: 'git.mutationInFlight',
     permission: 'workspace',
@@ -224,14 +201,6 @@ export const GIT_METHODS = [
         params.forceWithLease
       )
   }),
-  defineMethod({
-    name: 'git.branchAction',
-    permission: 'workspace',
-    params: GitBranchActionParams,
-    handler: async (params, { runtime }) =>
-      runtime.runRuntimeGitBranchAction(params.worktree, params.action)
-  }),
-  ...GIT_REVISION_COMPARE_METHODS,
   defineMethod({
     name: 'git.commit',
     permission: 'workspace',

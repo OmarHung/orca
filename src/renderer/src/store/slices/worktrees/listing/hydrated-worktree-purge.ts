@@ -14,7 +14,6 @@ import {
 } from '../../../../../../shared/worktree/id'
 import { isFolderRepo } from '../../../../../../shared/repository/repo-kind'
 import { addLocalSyntheticWorkspaceIds } from '../../../../../../shared/local-synthetic-workspace'
-import { getRepoIdFromWorktreeId } from '../../../../../../shared/worktree/id'
 import { findWslMovedProjectForWorkspace } from '../../../repos/wsl-moved-projects'
 import {
   selectDetectedWorktreesByRepo,

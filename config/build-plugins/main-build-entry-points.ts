@@ -117,3 +117,9 @@ export const MAIN_BUILD_ENTRY_POINTS: Record<string, string> = {
     CLI_MAIN_ENTRY_NAMES.map((module) => [module, resolve(`src/main/${module}.ts`)])
   )
 }
+
+/** Fork entries loaded outside app.asar; main-chunk-entry-groups lists them as unpacked. */
+export const FORK_UNPACKED_ENTRY_NAMES = [
+  'database-worker-entry',
+  'sftp-local-writer-entry'
+] as const
