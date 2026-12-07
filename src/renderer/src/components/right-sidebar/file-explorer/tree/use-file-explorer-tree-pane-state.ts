@@ -243,7 +243,7 @@ export function useFileExplorerTreePaneState({
     inlineInputIndex,
     renamePath: inlineInput?.existingPath,
     rowProjection,
-    hasNameFilter,
+    hasNameFilter: hasNameFilterQuery,
     scrollRef,
     activeWorktreeId,
     worktreePath: visibleFilesWorktreePath,

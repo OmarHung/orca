@@ -22,6 +22,7 @@ export {
   PACKED_BACKEND_LAZY_DOMAIN_CHUNKS,
   PACKED_LAZY_CHUNK_PREFIX
 } from './main-lazy-chunk-classification'
+import { FORK_UNPACKED_ENTRY_NAMES } from './main-build-entry-points'
 
 // Explicit non-CLI entries unpacked in config/electron-builder.config.cjs.
 export const UNPACKED_MAIN_WORKER_ENTRY_NAMES = [
@@ -41,7 +42,8 @@ export const UNPACKED_MAIN_WORKER_ENTRY_NAMES = [
   'browser-extension-native-host-supervisor-entry',
   'computer-sidecar',
   'parcel-watcher-process-entry',
-  'orcad/orcad-local-serve-selection-entry'
+  'orcad/orcad-local-serve-selection-entry',
+  ...FORK_UNPACKED_ENTRY_NAMES
 ] as const
 
 export const UNPACKED_MAIN_ENTRY_NAMES = [
