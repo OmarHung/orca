@@ -21,6 +21,8 @@ import {
   openGitLogCompareResult,
   type GitLogCompareContext
 } from './open-git-log-compare'
+import { useActiveCommitDiffPath } from '../use-active-commit-diff-path'
+import { GitLogLocateFileButton, useGitLogFileLocate } from '../git-log-file-locate'
 
 type RangeState =
   | { key: string; status: 'loading' }
@@ -76,6 +78,11 @@ export function GitLogRangeDetails({
   const state = useRangeCompare(context, range)
   const viewMode = useBottomPanelLayout((s) => s.commitFilesViewMode)
   const setViewMode = useBottomPanelLayout((s) => s.setCommitFilesViewMode)
+  const activePath = useActiveCommitDiffPath(
+    context?.worktreeId ?? null,
+    range ? { commitOid: range.target.oid, parentOid: range.base.oid } : null
+  )
+  const { filesRef, locateRequest, locate } = useGitLogFileLocate()
   if (!range || !context) {
     return null
   }
@@ -121,6 +128,10 @@ export function GitLogRangeDetails({
                 commits: items.length
               })}
         </span>
+        <GitLogLocateFileButton
+          canLocate={activePath !== null && files.status === 'ready'}
+          onLocate={locate}
+        />
         <Button
           variant="ghost"
           size="icon-xs"
@@ -132,11 +143,13 @@ export function GitLogRangeDetails({
           {viewMode === 'tree' ? <List /> : <ListTree />}
         </Button>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto scrollbar-sleek py-1">
+      <div ref={filesRef} className="min-h-0 flex-1 overflow-y-auto scrollbar-sleek py-1">
         <GitHistoryCommitFiles
           state={files}
           viewMode={viewMode}
           onOpenFile={openFile}
+          activePath={activePath}
+          locateRequest={locateRequest}
           onOpenAll={() => {
             if (state?.status === 'ready') {
               openGitLogCompareResult(context, range.base, range.target, state.result)

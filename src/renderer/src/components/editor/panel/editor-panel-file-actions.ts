@@ -3,13 +3,18 @@ import { editorViewPlacement } from '@/store/slices/editor/tabs/editor-view-plac
 import { detectLanguage } from '../../../../../shared/editor-language/editor-language-detect'
 import type { OpenFile } from '@/store/slices/editor/types/open-file'
 import type { getEditorPanelRenderModel } from './editor-panel-render-model'
+import type { DiffCursor } from '../diff/review/diff-cursor-position'
+import { revealDiffCursorInFileTab } from '../diff/review/diff-cursor-file-reveal'
 
 export function editorPanelFileActions(
   file: OpenFile,
   viewStateId: string | null,
   model: Pick<ReturnType<typeof getEditorPanelRenderModel>, 'openFileState' | 'resolvedLanguage'>
 ) {
-  const handleOpenDiffTargetFile = (preferredMarkdownViewMode?: 'rich'): void => {
+  const handleOpenDiffTargetFile = (
+    preferredMarkdownViewMode?: 'rich',
+    cursor?: DiffCursor | null
+  ): void => {
     if (!model.openFileState.canOpen) {
       return
     }
@@ -28,6 +33,8 @@ export function editorPanelFileActions(
     if (preferredMarkdownViewMode) {
       setEditorViewMode(openedFileId, 'edit')
       setMarkdownViewMode(openedFileId, preferredMarkdownViewMode)
+    } else if (cursor) {
+      void revealDiffCursorInFileTab(file, cursor, openedFileId)
     }
   }
   const handleOpenMarkdownPreview = (): void => {
