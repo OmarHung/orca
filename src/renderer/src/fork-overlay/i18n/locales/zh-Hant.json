@@ -1,14 +1,68 @@
 {
   "settings": {
+    "appearance": {
+      "statusBar": {
+        "deepseekToggleDescription": "顯示 DeepSeek API 預付餘額",
+        "copilotToggleDescription": "顯示你的 GitHub Copilot CLI 帳戶剩餘的 AI 額度"
+      },
+      "worktreeCardStyle": {
+        "prFocused": "PR 優先",
+        "minimal": "極簡"
+      }
+    },
     "bots": {
       "connectorRequests_one": "{{count}} 個請求",
       "skills": {
         "count_one": "{{count}} 個技能"
-      }
+      },
+      "askRemoveAccess": "移除訪問許可權前詢問",
+      "askRemoveAccessDescription": "在與你共享 bot 的人失去訪問許可權之前進行確認"
+    },
+    "artifacts": {
+      "hostReadFailed": "無法從 {{host}} 載入產物釋出設定",
+      "hostUnsupported": "{{host}} 上的產物釋出不可用"
     }
   },
   "auto": {
+    "lib": {
+      "rateLimits": {
+        "errors": {
+          "geminiCredentialsNotFound": "未找到 Gemini CLI 憑據",
+          "geminiOauthDisabled": "設定中已停用 Gemini CLI OAuth",
+          "geminiProjectIdLoadFailed": "載入 Gemini 專案 ID 失敗 (HTTP {{status}})",
+          "geminiProjectIdMissingInResponse": "API 回應中未找到 Gemini 專案 ID",
+          "geminiProjectIdNotFound": "未找到 Gemini 專案 ID",
+          "quotaFetchFailed": "配額取得失敗 ({{status}})",
+          "tokenRefreshFailed": "Token 重新整理失敗"
+        }
+      }
+    },
     "components": {
+      "status": {
+        "bar": {
+          "StatusBar": {
+            "deepseekUsageMenu": "DeepSeek 餘額",
+            "copilotUsageMenu": "Copilot 用量"
+          },
+          "tooltip": {
+            "deepseek": {
+              "expired": {
+                "apiKey": "DeepSeek API 金鑰被拒絕，請在“設定”中替換"
+              }
+            }
+          },
+          "prepaidBalance": {
+            "balanceTitle": "餘額",
+            "noBalanceEntries": "未返回餘額資訊",
+            "insufficientBalance": "餘額不足，無法呼叫 API",
+            "currencyBalance": "餘額（{{currency}}）",
+            "toppedUp": "充值餘額 {{amount}}",
+            "granted": "贈金餘額 {{amount}}",
+            "splitShort": "（充值 {{toppedUp}} · 贈金 {{granted}}）",
+            "insufficientShort": "餘額不足"
+          }
+        }
+      },
       "sidebar": {
         "OrcaYamlTrustDialog": {
           "runConfigurationsChangedTitle": "{{repo}} 的共享執行設定已更改 — 執行新版本？",
@@ -17,38 +71,47 @@
           "runConfigurationsRunBody": "此儲存庫的 <code>orca.yaml</code> 會在你啟動其中某個執行設定時在你的機器上執行。僅在你信任 <repo/> 時才執行。",
           "newRunConfigurations": "新的共享執行設定",
           "runConfigurations": "共享執行設定"
+        },
+        "WorktreeList": {
+          "groupCreateFailed": "無法建立專案組",
+          "groupCreateFailedDesc": "Orca 無法向專案所在的主機確認新專案組。請在重新連線後先核對專案組，再重試"
         }
       },
       "settings": {
-        "ExperimentalPane": {
-          "activityCenter": {
-            "title": "活動中心",
-            "description": "應用欄上的統一收件箱，彙集需要你關注的代理和 bot",
-            "copy": "在應用欄中新增“活動”收件箱，彙集等待你處理的代理、未讀的完成通知和 bot 請求。需要啟用應用欄",
-            "toggleLabel": "切換活動中心",
-            "confirmAppRailTitle": "要為活動中心開啟應用欄嗎？",
-            "confirmAppRailDescription": "活動中心位於應用欄上。開啟它會同時開啟“應用欄”實驗性功能",
-            "confirmAppRailCancel": "取消",
-            "confirmAppRailConfirm": "同時開啟"
-          }
-        },
         "RepositoryPane": {
           "initialTab": "初始分頁",
           "initialTabDescription": "此專案的工作區沒有任何分頁時要開啟的內容。",
           "initialTabHelp": "此專案的工作區沒有任何分頁時開啟。若選擇的代理已停用，則改為開啟終端機。",
           "initialTabTerminal": "終端機"
         },
-        "experimental": {
+        "accounts": {
           "search": {
-            "activityCenter": {
-              "title": "活動中心",
-              "description": "應用欄上的統一收件箱，彙集需要你關注的代理和 bot",
-              "activity": "活動",
-              "activityCenter": "活動中心",
-              "inbox": "收件箱",
-              "notifications": "通知",
-              "agents": "代理",
-              "bots": "bot"
+            "deepseek": {
+              "description": "在狀態列和手機上檢視你的 DeepSeek API 預付餘額",
+              "kw": {
+                "balance": "餘額"
+              }
+            },
+            "copilot": {
+              "title": "GitHub Copilot 用量",
+              "description": "從此電腦上的 Copilot CLI 登入資訊讀取的 AI 額度",
+              "kw": {
+                "credits": "AI 額度"
+              }
+            }
+          }
+        },
+        "appearance": {
+          "search": {
+            "deepseekTitle": "DeepSeek 餘額",
+            "deepseekDescription": "在狀態列中顯示你的 DeepSeek API 預付餘額",
+            "balance": "餘額",
+            "copilot": {
+              "title": "GitHub Copilot 用量",
+              "description": "在狀態列中顯示 GitHub Copilot CLI 的 AI 額度",
+              "kw": {
+                "aic": "AI 額度"
+              }
             }
           }
         },
@@ -60,6 +123,58 @@
             "initialTabAgent": "代理",
             "initialTabClaude": "claude"
           }
+        },
+        "DeepSeekAccountsSection": {
+          "subtitle": "在狀態列和手機上檢視你的 DeepSeek API 預付餘額",
+          "consoleLink": "取得 API 金鑰",
+          "detailsUnavailable": "DeepSeek API 金鑰詳情僅可在執行 Orca 的電腦上讀取",
+          "keyStored": "API 金鑰已儲存",
+          "keyStoredHelp": "儲存在本地，只會傳送到 api.deepseek.com 用於查詢餘額，優先順序高於 DEEPSEEK_API_KEY",
+          "keyStoredOnHostHelp": "儲存在 {{host}} 上，只會從該主機發送到 api.deepseek.com 用於查詢餘額，優先順序高於 DEEPSEEK_API_KEY",
+          "usingEnv": "正在使用環境變數中的 DEEPSEEK_API_KEY",
+          "usingEnvHelp": "Orca 從此電腦的環境變數讀取 DEEPSEEK_API_KEY。在下方儲存金鑰即可覆蓋它",
+          "usingEnvOnHostHelp": "Orca 從 {{host}} 的環境變數讀取 DEEPSEEK_API_KEY。在下方儲存金鑰即可覆蓋它",
+          "notConfigured": "尚未關聯 DeepSeek API 金鑰",
+          "notConfiguredHelp": "在下方儲存 DeepSeek API 金鑰，或在環境變數中設定 DEEPSEEK_API_KEY",
+          "notConfiguredOnHostHelp": "在下方儲存 DeepSeek API 金鑰，或在 {{host}} 上設定 DEEPSEEK_API_KEY",
+          "refreshBalance": "刷新余額",
+          "hostOnly": "請在執行 Orca 的電腦上的桌面應用中更改 DeepSeek API 金鑰",
+          "keyTitle": "API 金鑰",
+          "saved": "已儲存",
+          "notSaved": "未儲存",
+          "keyPlaceholder": "貼上你的 DeepSeek API 金鑰（sk-...）",
+          "replace": "替換",
+          "save": "儲存",
+          "forgetKey": "忘記金鑰",
+          "keyHelp": "僅以唯讀方式請求 GET api.deepseek.com/user/balance，用於顯示你剩餘的美元或人民幣餘額",
+          "balanceTitle": "帳戶餘額",
+          "balanceDescription": "已關聯 DeepSeek API 帳戶的即時預付餘額",
+          "keyDescription": "貼上來自 platform.deepseek.com 的 API 金鑰。金鑰儲存在本地（系統支援時加密），只會傳送到 api.deepseek.com 用於查詢餘額",
+          "keyOnHostDescription": "貼上來自 platform.deepseek.com 的 API 金鑰。金鑰儲存在 {{host}} 上，只會從該主機發送到 api.deepseek.com 用於查詢餘額",
+          "keySaved": "DeepSeek API 金鑰已儲存",
+          "keySaveFailed": "DeepSeek API 金鑰更新失敗"
+        },
+        "CopilotAccountsSection": {
+          "source": {
+            "cliCache": "Copilot CLI 快取"
+          },
+          "subtitle": "顯示此電腦上 Copilot CLI 登入帳戶的 AI 額度用量。Orca 絕不會使用或儲存你的 GitHub 令牌",
+          "settingsLink": "Copilot 設定",
+          "loading": "載入中…",
+          "signedIn": "已登入",
+          "signedInFrom": "已登入。Orca 從 {{source}} 讀取 AI 額度",
+          "signedInGeneric": "已通過此電腦上的 Copilot CLI 登入",
+          "ghMismatch": "GitHub CLI 已以 @{{ghLogin}} 身份登入；目前使用 @{{copilotLogin}} 的 Copilot CLI 快取",
+          "signedOut": "在此電腦上未找到 GitHub Copilot CLI 登入資訊",
+          "signedOutHelp": "請在終端機中執行 copilot login，然後點選此處的“重新整理用量”",
+          "refreshUsage": "重新整理用量",
+          "usageTitle": "AI 額度",
+          "usageDescription": "狀態列顯示你剩餘的 AI 額度。Chat 和 Completions 會顯示在用量詳情中",
+          "aicRemaining": "剩餘 AI 額度",
+          "resets": "{{when}} 重置",
+          "staleUsage": "上次已知用量 — 最近一次重新整理失敗：{{reason}}",
+          "usageLabel": "用量",
+          "noAllowance": "Copilot 報告此帳戶沒有 AI 額度"
         }
       },
       "right": {
@@ -89,6 +204,13 @@
           "toggle": "展開或摺疊結構區塊",
           "resize": "調整結構區塊高度"
         }
+      },
+      "web": {
+        "preloadApi": {
+          "copilotAccounts": {
+            "hostOnly": "Copilot CLI 登入詳情僅可在執行 Orca 的電腦上讀取"
+          }
+        }
       }
     }
   },
@@ -97,6 +219,10 @@
       "composerWorkspace": {
         "claudeAccount": "Claude 帳戶：{{account}}",
         "claudeAccountHint": "此專案的 Claude 帳戶。新聊天和終端機會立即使用；正在執行的聊天會在下次啟動時切換。"
+      },
+      "botCreateOffer": {
+        "pairedComputer": "已配對的電腦",
+        "recover": "檢查建立結果"
       }
     },
     "terminalPane": {
@@ -118,6 +244,9 @@
         "sendSearchEnter": "Enter",
         "sendSearchShortcut": "快捷鍵",
         "sendSearchNewLine": "換行"
+      },
+      "hostScope": {
+        "loadFailed": "無法載入此主機的設定"
       }
     },
     "RepositoryClaudeAccountSection": {
@@ -131,6 +260,43 @@
       "noAccounts": "請先在 設定 → 帳戶 中新增 Claude 帳戶，再為此專案選擇。",
       "removed": "為此專案選擇的帳戶已被移除，Claude 將跟隨帳戶設定。",
       "saveFailed": "無法儲存此專案的 Claude 帳戶。"
+    }
+  },
+  "browser": {
+    "annotateSelection": {
+      "multiPlaceholder": "描述代理應如何修改這 {{count}} 個元素..."
+    }
+  },
+  "sidebar": {
+    "worktreeCardsIntroNotice": {
+      "classicTitle": "試用極簡卡片",
+      "v1Title": "瞭解極簡卡片",
+      "minimalTitle": "自定義工作區卡片",
+      "classicBody": "側邊欄正在預覽極簡卡片。你可以與經典樣式對比，也可以選擇每張卡片顯示哪些資訊。",
+      "v1Body": "側邊欄正在預覽比 PR 優先樣式更簡潔的佈局。你可以對比兩種樣式，也可以調整卡片顯示的內容。",
+      "minimalBodyGit": "選擇要在工作區卡片上顯示的資訊，例如代理狀態、PR 或分支名稱。",
+      "minimalBodyFolder": "選擇要在工作區卡片上顯示的資訊，例如代理狀態、資料夾路徑、埠或筆記。",
+      "minimalBodyMixed": "選擇要在工作區卡片上顯示的資訊，例如代理狀態、PR 或路徑。",
+      "showOnCards": "卡片上顯示",
+      "elements": {
+        "agents": "代理狀態",
+        "pr": "PR / MR",
+        "branch": "分支",
+        "folderPath": "資料夾路徑",
+        "branchOrPath": "分支 / 路徑",
+        "issues": "議題",
+        "ports": "埠",
+        "notes": "筆記"
+      },
+      "keepMinimal": "保留極簡樣式",
+      "keepClassic": "保留經典樣式",
+      "keepPrFocused": "保留 PR 優先樣式",
+      "gotIt": "知道了",
+      "minimalLaterToast": "你可以隨時在“工作區選項 › 卡片顯示”中自定義卡片",
+      "keptTitleMinimal": "已啟用極簡卡片",
+      "keptTitleDisplay": "隨時自定義卡片",
+      "keptBodyWithStyle": "你可以隨時在這裡更改卡片樣式或顯示內容。",
+      "keptBodyDisplayOnly": "在這裡開啟“卡片顯示”，選擇要顯示的內容。"
     }
   },
   "keybindings": {
@@ -158,6 +324,16 @@
     }
   },
   "bots": {
+    "connectorBrowser": {
+      "openIn": "開啟方式…",
+      "regularBrowser": "此電腦的預設瀏覽器",
+      "regularSignIn": "使用預設瀏覽器中的 {{service}} 登入狀態。",
+      "defaultBrowser": "預設",
+      "localOrcaBrowser": "此電腦上的 Orca 瀏覽器",
+      "localOrcaSignIn": "使用此電腦的 Orca 瀏覽器中的 {{service}} 登入狀態。",
+      "pairedOrcaBrowser": "{{host}} 上的 Orca 瀏覽器",
+      "pairedOrcaSignIn": "使用 {{host}} 的 Orca 瀏覽器中的 {{service}} 登入狀態。"
+    },
     "connectors": {
       "needYou_one": "{{count}} 個需要你"
     },
@@ -558,6 +734,10 @@
         }
       }
     },
+    "new": {
+      "offerUnavailable": "無法在 {{host}} 上接受該提議。請在該主機上檢查其名稱、代理和帳戶",
+      "staysBehind": "留在發起提議的主機上"
+    },
     "panel": {
       "showNeedYou_one": "顯示面板 · {{count}} 個需要你"
     },
@@ -607,6 +787,10 @@
         "workspace-hygiene": "工作區何時算已完成或已廢棄，以及移除前要檢查什麼"
       }
     },
+    "tabs": {
+      "teammateHomeDetail": "主聊天：你與此代理的主要對話。你的請求和它給你的回覆都會彙集到這裡",
+      "personHomeDetail": "{{name}} 的 Home：他們與此代理的主要對話"
+    },
     "upNext": {
       "newSuggestions_one": "{{count}} 條新增議 · 點選檢視"
     },
@@ -621,7 +805,8 @@
       }
     },
     "options": {
-      "activeFilters_one": "Bot 選項（已啟用 {{count}} 個篩選條件）"
+      "activeFilters_one": "Bot 選項（已啟用 {{count}} 個篩選條件）",
+      "hideSleepingBotsAria": "隱藏沒有執行中任務、沒有待你處理事項、也沒有未讀內容的 bots"
     },
     "github": {
       "pill": {
