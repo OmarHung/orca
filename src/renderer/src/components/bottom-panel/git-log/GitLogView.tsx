@@ -349,6 +349,7 @@ export function GitLogView(): React.JSX.Element {
               ) : (
                 <GitLogCommitDetails
                   item={selectedItem}
+                  worktreeId={worktree.worktreeId}
                   loadCommitFiles={commitActions.loadCommitFiles}
                   onOpenFile={commitActions.openCommitFile}
                   onOpenAll={(item) => void commitActions.openHistoryCommitDiff(item)}
