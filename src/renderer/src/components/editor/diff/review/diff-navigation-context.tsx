@@ -17,6 +17,7 @@ import {
   type DiffChangeCursorEditor,
   type DiffChangeDirection
 } from '../../diff-change-step'
+import { readDiffCursor, trackDiffCursorSide, type DiffCursor } from './diff-cursor-position'
 
 // Why: the change-marker gutter drives the same header controls without a diff editor.
 export type DiffNavigationTarget = Pick<
@@ -38,6 +39,8 @@ export type DiffNavigationContextValue = {
   goToPreviousDiff: () => void
   goToNextDiff: () => void
   changeCount: number
+  /** The diff's cursor, where its "Open file" lands. */
+  getCursor: () => DiffCursor | null
 }
 
 const noop = (): void => {}
@@ -51,7 +54,8 @@ const DiffEditorRegistrationContext = createContext<DiffEditorRegistrationContex
 const DiffNavigationContext = createContext<DiffNavigationContextValue>({
   goToPreviousDiff: noop,
   goToNextDiff: noop,
-  changeCount: 0
+  changeCount: 0,
+  getCursor: () => null
 })
 
 function countChanges(diffEditor: DiffNavigationTarget): number {
@@ -127,6 +131,7 @@ export function DiffNavigationProvider({
   const registerDiffEditor = useCallback(
     (diffEditor: DiffNavigationTarget) => {
       editorRef.current = diffEditor
+      trackDiffCursorSide(diffEditor)
       updateSubRef.current?.dispose()
       updateSubRef.current = diffEditor.onDidUpdateDiff(() => {
         // Ignore stale editor callbacks after a fast registration swap.
@@ -165,6 +170,11 @@ export function DiffNavigationProvider({
     navigateDiffChange('next')
   }, [navigateDiffChange])
 
+  const getCursor = useCallback(
+    () => (editorRef.current ? readDiffCursor(editorRef.current) : null),
+    []
+  )
+
   useEffect(() => {
     return () => {
       updateSubRef.current?.dispose()
@@ -182,9 +192,10 @@ export function DiffNavigationProvider({
     () => ({
       goToPreviousDiff,
       goToNextDiff,
-      changeCount
+      changeCount,
+      getCursor
     }),
-    [goToPreviousDiff, goToNextDiff, changeCount]
+    [goToPreviousDiff, goToNextDiff, changeCount, getCursor]
   )
 
   return (

@@ -15,9 +15,12 @@ import {
 } from '../../right-sidebar/source-control/sync/git-history-commit-files'
 import type { SourceControlRowOpenEvent } from '../../right-sidebar/source-control/listing/split-open'
 import { formatGitLogFullDate } from './git-log-format'
+import { useActiveCommitDiffPath } from './use-active-commit-diff-path'
+import { GitLogLocateFileButton, useGitLogFileLocate } from './git-log-file-locate'
 
 type GitLogCommitDetailsProps = {
   item: GitHistoryItem | null
+  worktreeId: string | null
   loadCommitFiles: (item: GitHistoryItem) => Promise<GitBranchChangeEntry[]>
   onOpenFile: (
     item: GitHistoryItem,
@@ -69,6 +72,7 @@ function useCommitFiles(
 
 export function GitLogCommitDetails({
   item,
+  worktreeId,
   loadCommitFiles,
   onOpenFile,
   onOpenAll
@@ -77,6 +81,12 @@ export function GitLogCommitDetails({
   const viewMode = useBottomPanelLayout((s) => s.commitFilesViewMode)
   const setViewMode = useBottomPanelLayout((s) => s.setCommitFilesViewMode)
   const rootRef = useRef<HTMLDivElement | null>(null)
+  // Why: commit diffs compare against the first parent, so that pair names this commit's tabs.
+  const activePath = useActiveCommitDiffPath(
+    worktreeId,
+    item ? { commitOid: item.id, parentOid: item.parentIds[0] ?? null } : null
+  )
+  const { filesRef, locateRequest, locate } = useGitLogFileLocate()
   const messageResize = useBottomPanelRegionResize(
     'messageHeight',
     'y',
@@ -110,6 +120,10 @@ export function GitLogCommitDetails({
               })
             : translate('bottomPanel.gitLog.changedFilesPending', 'Changed files')}
         </span>
+        <GitLogLocateFileButton
+          canLocate={activePath !== null && files.status === 'ready'}
+          onLocate={locate}
+        />
         <Button
           variant="ghost"
           size="icon-xs"
@@ -122,12 +136,14 @@ export function GitLogCommitDetails({
           {viewMode === 'tree' ? <List /> : <ListTree />}
         </Button>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto scrollbar-sleek py-1">
+      <div ref={filesRef} className="min-h-0 flex-1 overflow-y-auto scrollbar-sleek py-1">
         <GitHistoryCommitFiles
           state={files}
           viewMode={viewMode}
           onOpenFile={(entry, event) => onOpenFile(item, entry, event)}
           onOpenAll={() => onOpenAll(item)}
+          activePath={activePath}
+          locateRequest={locateRequest}
         />
       </div>
       <div

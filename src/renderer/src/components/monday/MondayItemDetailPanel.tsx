@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react'
 import { ExternalLink, Loader2, RotateCw, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { translate } from '@/i18n/i18n'
 import type { MondayBoardSchedule, MondayItemDetail } from '../../../../shared/monday/monday-types'
 import { openMondayLinkInWindow } from './monday-browser-actions'
@@ -17,6 +16,7 @@ import { MondayLinkedItemRows } from './MondayLinkedItems'
 import { MondayItemStatusSelect } from './MondayItemStatusSelect'
 import { MondayTaskAgentMenu } from './MondayTaskAgentMenu'
 import { MondayDueFlag, MondayLabelBadge, mondayDueNeedsAttention } from './MondayScheduleVisuals'
+import { MondayIconAction, MondayItemLinkIconActions } from './MondayItemLinkActions'
 
 export const MONDAY_DETAIL_PANEL_WIDTH = 440
 
@@ -218,25 +218,6 @@ function DetailBody({
   return <ItemActivity detail={state.detail} board={board} />
 }
 
-function IconAction(props: {
-  label: string
-  onClick: (event: React.MouseEvent) => void
-  children: React.ReactNode
-}): React.JSX.Element {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button variant="ghost" size="icon-sm" aria-label={props.label} onClick={props.onClick}>
-          {props.children}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent side="top" sideOffset={4}>
-        {props.label}
-      </TooltipContent>
-    </Tooltip>
-  )
-}
-
 export function MondayItemDetailPanel(props: {
   itemId: string
   entry: MondayCalendarEntry | null
@@ -288,19 +269,24 @@ export function MondayItemDetailPanel(props: {
           <MondayTaskAgentMenu task={agentTask} promptInput={agentPromptInput} />
         </div>
         {url ? (
-          <IconAction
-            label={translate('monday.detail.openInMonday', 'Open in monday')}
-            onClick={(event) => void openMondayLinkInWindow(url, { systemBrowser: event.shiftKey })}
-          >
-            <ExternalLink />
-          </IconAction>
+          <>
+            <MondayItemLinkIconActions url={url} />
+            <MondayIconAction
+              label={translate('monday.detail.openInMonday', 'Open in monday')}
+              onClick={(event) =>
+                void openMondayLinkInWindow(url, { systemBrowser: event.shiftKey })
+              }
+            >
+              <ExternalLink />
+            </MondayIconAction>
+          </>
         ) : null}
-        <IconAction
+        <MondayIconAction
           label={translate('monday.detail.close', 'Close')}
           onClick={() => selectMondayItem(null)}
         >
           <X />
-        </IconAction>
+        </MondayIconAction>
       </header>
       <div className="scrollbar-sleek min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-3">
         {entry || (detail?.relations.length ?? 0) > 0 ? (

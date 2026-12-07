@@ -9,6 +9,7 @@ import { UntitledFileRenameDialog } from './untitled-rename/UntitledFileRenameDi
 import type { getEditorPanelRenderModel } from './editor-panel-render-model'
 import type { DiffContent, FileContent } from '../loading/editor-panel-content-types'
 import type { EditorToggleValue } from '../view-mode/EditorViewToggle'
+import type { DiffCursor } from '../diff/review/diff-cursor-position'
 import { shouldShowEditorPanelHeader } from './header/editor-header'
 import { getUntitledFileRoot } from './untitled-rename/untitled-file-rename-path'
 import { useTranslate } from '@/i18n/use-translate'
@@ -37,7 +38,7 @@ type EditorPanelShellProps = {
   renameError: string | null
   disableRenameBrowse: boolean
   onCopyPath: () => void
-  onOpenDiffTargetFile: (preferredMarkdownViewMode?: 'rich') => void
+  onOpenDiffTargetFile: (preferredMarkdownViewMode?: 'rich', cursor?: DiffCursor | null) => void
   onOpenPreview: () => void
   onOpenMarkdownPreview: () => void
   onToggleSideBySide: () => void

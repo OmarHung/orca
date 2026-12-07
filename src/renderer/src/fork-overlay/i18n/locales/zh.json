@@ -168,6 +168,7 @@
       "scopeUnsupported": "此主机运行的是较旧版本的 Orca，只能显示当前分支。",
       "showFilesAsList": "以列表显示文件",
       "showFilesAsTree": "以树状显示文件",
+      "locateCurrentFile": "定位当前文件",
       "changedFiles": "{{value0}} 个已更改的文件",
       "changedFilesPending": "已更改的文件",
       "resizeBranches": "调整分支树宽度",
@@ -1701,7 +1702,10 @@
       "status": "状态",
       "subitems": "子任务（{{value0}}）",
       "timeline": "时程",
-      "updates": "Updates（{{value0}}）"
+      "updates": "Updates（{{value0}}）",
+      "copyLink": "复制链接",
+      "linkCopied": "已复制链接",
+      "copyLinkFailed": "无法复制链接"
     },
     "empty": {
       "noBoards": "选择要查看时程的 monday board。"

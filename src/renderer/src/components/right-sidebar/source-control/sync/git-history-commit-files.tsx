@@ -1,4 +1,4 @@
-import { createElement, useMemo, useState } from 'react'
+import { createElement, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type React from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { STATUS_COLORS } from '../../../../lib/source-control/paths/git-path-decoration'
@@ -17,13 +17,16 @@ import type { GitFileStatus } from '../../../../../../shared/git/status/git-stat
 import {
   buildSourceControlTree,
   compactSourceControlTree,
-  flattenSourceControlTree
+  flattenSourceControlTree,
+  type SourceControlTreeNode
 } from '../../../../../../shared/source-control/listing/source-control-tree'
 import { SourceControlBranchTreeDirectoryRow } from '../listing/tree-directory-rows'
 import {
+  getSourceControlRowHighlightClass,
   SOURCE_CONTROL_TREE_FILE_PADDING_PX,
   SOURCE_CONTROL_TREE_INDENT_PX
 } from '../listing/row-layout'
+import { cn } from '@/lib/class-names'
 
 export type GitHistoryCommitFilesState =
   | { status: 'loading' }
@@ -32,19 +35,40 @@ export type GitHistoryCommitFilesState =
 
 export type GitHistoryCommitFilesViewMode = 'list' | 'tree'
 
+/** The file whose diff is showing, and a counter whose change reveals it inside collapsed folders. */
+type ActiveCommitFile = { activePath?: string | null; locateRequest?: number }
+
+type CommitTreeNodes = readonly SourceControlTreeNode<GitBranchChangeEntry, string>[]
+
+function ancestorDirectoryKeys(nodes: CommitTreeNodes, path: string): Set<string> {
+  const keys = new Set<string>()
+  const visit = (list: CommitTreeNodes): void => {
+    for (const node of list) {
+      if (node.type === 'directory' && path.startsWith(`${node.path}/`)) {
+        keys.add(node.key)
+        visit(node.children)
+      }
+    }
+  }
+  visit(nodes)
+  return keys
+}
+
 const LIST_ROW_PADDING_PX = 36
 
 function CommitFileRow({
   entry,
   onOpen,
   paddingLeft = LIST_ROW_PADDING_PX,
-  showDirectory = true
+  showDirectory = true,
+  isOpenFile = false
 }: {
   entry: GitBranchChangeEntry
   onOpen: (entry: GitBranchChangeEntry, event: SourceControlRowOpenEvent) => void
   paddingLeft?: number
   /** Tree rows already show their folder, so the path hint would repeat it. */
   showDirectory?: boolean
+  isOpenFile?: boolean
 }): React.JSX.Element {
   const status = entry.status as GitFileStatus
   const fileName = basename(entry.path)
@@ -54,10 +78,14 @@ function CommitFileRow({
   return (
     <button
       type="button"
-      className="group flex w-full min-w-0 cursor-pointer items-center gap-1 py-1 pr-3 text-left text-xs transition-colors hover:bg-accent/40"
+      className={cn(
+        'group flex w-full min-w-0 cursor-pointer items-center gap-1 py-1 pr-3 text-left text-xs transition-colors',
+        getSourceControlRowHighlightClass(isOpenFile)
+      )}
       style={{ paddingLeft }}
       title={entry.path}
       data-testid="git-history-commit-file"
+      data-current={isOpenFile ? 'true' : undefined}
       onClick={(event) => onOpen(entry, toSourceControlRowOpenEvent(event))}
       onDoubleClick={(event) => onOpen(entry, toPermanentSourceControlRowOpenEvent(event))}
     >
@@ -97,16 +125,30 @@ function CommitFileRow({
 
 function CommitFilesTree({
   entries,
-  onOpenFile
+  onOpenFile,
+  activePath,
+  locateRequest
 }: {
   entries: GitBranchChangeEntry[]
   onOpenFile: (entry: GitBranchChangeEntry, event: SourceControlRowOpenEvent) => void
-}): React.JSX.Element {
+} & ActiveCommitFile): React.JSX.Element {
   const [collapsedKeys, setCollapsedKeys] = useState<ReadonlySet<string>>(() => new Set())
   const roots = useMemo(
     () => compactSourceControlTree(buildSourceControlTree('branch', entries)),
     [entries]
   )
+  const handledLocateRef = useRef(locateRequest)
+  // Why: a layout effect re-renders before paint, so a locate scheduled for the next frame finds the row.
+  useLayoutEffect(() => {
+    if (locateRequest === handledLocateRef.current) {
+      return
+    }
+    handledLocateRef.current = locateRequest
+    if (activePath) {
+      const ancestors = ancestorDirectoryKeys(roots, activePath)
+      setCollapsedKeys((prev) => new Set([...prev].filter((key) => !ancestors.has(key))))
+    }
+  }, [locateRequest, activePath, roots])
   const rows = useMemo(() => flattenSourceControlTree(roots, collapsedKeys), [roots, collapsedKeys])
   const toggle = (key: string): void => {
     setCollapsedKeys((prev) => {
@@ -138,6 +180,7 @@ function CommitFilesTree({
               node.depth * SOURCE_CONTROL_TREE_INDENT_PX + SOURCE_CONTROL_TREE_FILE_PADDING_PX
             }
             showDirectory={false}
+            isOpenFile={node.entry.path === activePath}
           />
         )
       )}
@@ -149,13 +192,15 @@ function CommitFilesBody({
   state,
   viewMode,
   onOpenFile,
-  onOpenAll
+  onOpenAll,
+  activePath,
+  locateRequest
 }: {
   state: GitHistoryCommitFilesState
   viewMode: GitHistoryCommitFilesViewMode
   onOpenFile: (entry: GitBranchChangeEntry, event: SourceControlRowOpenEvent) => void
   onOpenAll?: () => void
-}): React.JSX.Element {
+} & ActiveCommitFile): React.JSX.Element {
   const t = useTranslate()
   if (state.status === 'loading') {
     return <div className="h-6" />
@@ -183,10 +228,20 @@ function CommitFilesBody({
   return (
     <>
       {viewMode === 'tree' ? (
-        <CommitFilesTree entries={state.entries} onOpenFile={onOpenFile} />
+        <CommitFilesTree
+          entries={state.entries}
+          onOpenFile={onOpenFile}
+          activePath={activePath}
+          locateRequest={locateRequest}
+        />
       ) : (
         state.entries.map((entry) => (
-          <CommitFileRow key={entry.path} entry={entry} onOpen={onOpenFile} />
+          <CommitFileRow
+            key={entry.path}
+            entry={entry}
+            onOpen={onOpenFile}
+            isOpenFile={entry.path === activePath}
+          />
         ))
       )}
       {onOpenAll && (
@@ -214,7 +269,9 @@ export function GitHistoryCommitFiles({
   timestamp,
   viewMode = 'list',
   onOpenFile,
-  onOpenAll
+  onOpenAll,
+  activePath,
+  locateRequest
 }: {
   state: GitHistoryCommitFilesState
   author?: string
@@ -222,7 +279,7 @@ export function GitHistoryCommitFiles({
   viewMode?: GitHistoryCommitFilesViewMode
   onOpenFile: (entry: GitBranchChangeEntry, event: SourceControlRowOpenEvent) => void
   onOpenAll?: () => void
-}): React.JSX.Element {
+} & ActiveCommitFile): React.JSX.Element {
   const intlLocale = useIntlLocale()
   const meta = [author, formatGitHistoryTimestamp(timestamp, intlLocale)]
     .filter(Boolean)
@@ -235,6 +292,8 @@ export function GitHistoryCommitFiles({
         viewMode={viewMode}
         onOpenFile={onOpenFile}
         onOpenAll={onOpenAll}
+        activePath={activePath}
+        locateRequest={locateRequest}
       />
     </div>
   )
