@@ -35,7 +35,8 @@ import { seedStartupSessionRestoredBanner } from '../session-restore/session-res
 
 type PaneLinkContext = {
   pane: ManagedPane
-  tabId: string
+  /** Fork: Claude image markers key their pane by tab; without one they stay plain text. */
+  tabId?: string
   managerRef: React.RefObject<PaneManager | null>
   settingsRef: React.RefObject<GlobalSettings | null | undefined>
   refs: Pick<
@@ -67,9 +68,9 @@ type PaneLinkContext = {
   ptyStartup: Parameters<typeof seedStartupSessionRestoredBanner>[0]
 }
 
-function paneKeyForLinks(tabId: string, leafId: string): string | null {
+function paneKeyForLinks(tabId: string | undefined, leafId: string): string | null {
   try {
-    return makePaneKey(tabId, leafId)
+    return tabId ? makePaneKey(tabId, leafId) : null
   } catch {
     return null
   }
