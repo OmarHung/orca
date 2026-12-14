@@ -7,5 +7,3 @@ export type ForkKeybindingActionId =
   | 'editor.goToTypeDeclaration'
   | 'editor.findUsages'
   | 'editor.quickDocumentation'
-  | 'editor.navigateBack'
-  | 'editor.navigateForward'

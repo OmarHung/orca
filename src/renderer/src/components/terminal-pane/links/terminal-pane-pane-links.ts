@@ -32,8 +32,10 @@ import { installTerminalLinkifierClickPriming } from './gestures/terminal-linkif
 import { installTerminalLinkPointerGesture } from './gestures/terminal-link-pointer-gesture'
 import { terminalUrlHovers } from './http/terminal-url-hover'
 import { installHttpLinkClickFallback } from './http/terminal-url-link-hit-testing'
-import { createClaudeImageMarkerLinkProvider } from '../claude-image-marker-links'
-import { makePaneKey } from '../../../../../shared/workspace-layout/stable-pane-id'
+import {
+  claudeImageMarkerPaneKey,
+  createClaudeImageMarkerLinkProvider
+} from '../claude-image-marker-links'
 import { handleOscLink } from './terminal-osc-link-routing'
 import { resolveTerminalOscLinkText } from '../../../../../shared/terminal/links/recover-truncated-osc-link'
 import { refreshLocalHostnameForLink } from './terminal-local-hostname'
@@ -82,14 +84,6 @@ type PaneLinkContext = {
   getUrlOpenLinkHint: (paneId: number) => string
   onShowSessionRestoredBanner: (paneId: number) => void
   ptyStartup: Parameters<typeof seedStartupSessionRestoredBanner>[0]
-}
-
-function paneKeyForLinks(tabId: string | undefined, leafId: string): string | null {
-  try {
-    return tabId ? makePaneKey(tabId, leafId) : null
-  } catch {
-    return null
-  }
 }
 
 export function installTerminalPaneLinkHandling(context: PaneLinkContext): void {
@@ -149,7 +143,7 @@ export function installTerminalPaneLinkHandling(context: PaneLinkContext): void 
         getTerminal: () =>
           managerRef.current?.getPanes().find((candidate) => candidate.id === pane.id)?.terminal ??
           null,
-        getPaneKey: () => paneKeyForLinks(tabId, pane.leafId),
+        getPaneKey: () => claudeImageMarkerPaneKey(tabId, pane.leafId),
         isRuntimeOwned: () => getHttpLinkSourceOwnerForPane(pane.id).kind === 'runtime',
         linkTooltip: pane.linkTooltip,
         getLinkActionContext: () => getLinkActionContext(pane.id)

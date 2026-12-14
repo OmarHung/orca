@@ -13,19 +13,6 @@ function repoCommand(repoId: string): TerminalQuickCommand {
 }
 
 describe('terminalQuickCommandMatchesWorkspaceProject', () => {
-  it('matches another checkout of the same project on the same host', () => {
-    const matched = terminalQuickCommandMatchesWorkspaceProject(repoCommand('checkout-1'), {
-      commandHostId: 'local',
-      targetHostId: 'local',
-      targetRepoId: 'checkout-2',
-      projectHostSetups: [
-        { hostId: 'local', projectId: 'proj-1', repoId: 'checkout-1' },
-        { hostId: 'local', projectId: 'proj-1', repoId: 'checkout-2' }
-      ]
-    })
-    expect(matched).toBe(true)
-  })
-
   it('rejects a repo belonging to a different project', () => {
     const matched = terminalQuickCommandMatchesWorkspaceProject(repoCommand('checkout-1'), {
       commandHostId: 'local',

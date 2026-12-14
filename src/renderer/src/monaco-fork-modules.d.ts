@@ -24,14 +24,10 @@ declare module 'monaco-editor/esm/vs/language/typescript/lib/typescriptServices.
   }
 }
 
-// The class Monaco's JSON worker runs; outline tests drive it in-process.
+// The JSON worker method outline tests drive in-process; upstream declares the class, this merges into it.
 declare module 'monaco-editor/esm/vs/language/json/jsonWorker.js' {
-  type MirrorModel = { uri: { toString(): string }; version: number; getValue(): string }
-  export class JSONWorker {
-    constructor(
-      ctx: { getMirrorModels(): MirrorModel[] },
-      createData: { languageId: string; languageSettings: object; enableSchemaRequest: boolean }
-    )
+  // oxlint-disable-next-line typescript/consistent-type-definitions -- only an interface merges into a class
+  export interface JSONWorker {
     // oxlint-disable-next-line typescript/consistent-type-imports
     parseJSONDocument(uri: string): Promise<import('monaco-editor').json.JSONDocument | null>
   }

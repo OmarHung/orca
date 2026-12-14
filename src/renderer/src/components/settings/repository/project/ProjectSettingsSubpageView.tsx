@@ -26,6 +26,8 @@ import { RepositoryFormatterSection } from '../RepositoryFormatterSection'
 import { RepositoryWindowsRuntimeSection } from '../runtime/RepositoryWindowsRuntimeSection'
 import { RepositoryAgentTrustSection } from '../RepositoryAgentTrustSection'
 import { RepositoryBrowserProfileSection } from '../RepositoryBrowserProfileSection'
+import { RepositoryFolderLocationSetting } from '../RepositoryFolderLocationSetting'
+import { RepositoryInitialTabSetting } from '../RepositoryInitialTabSetting'
 import { RepositoryMcpSection } from '../mcp/RepositoryMcpSection'
 import { RepositoryForkSyncSection } from '../source-control/RepositoryForkSyncSection'
 import { RepositoryGitHubAccountSection } from '../source-control/RepositoryGitHubAccountSection'
@@ -100,6 +102,7 @@ export function ProjectSettingsSubpageView(
                 className="h-9 text-sm"
               />
             </div>
+            <RepositoryFolderLocationSetting repo={repo} forceVisible />
             <div
               data-settings-row=""
               className="space-y-2 py-3.5"
@@ -228,6 +231,7 @@ export function ProjectSettingsSubpageView(
             updateRepo={updateSelectedRepo}
             forceVisible
           />
+          <RepositoryInitialTabSetting repo={repo} updateRepo={updateSelectedRepo} forceVisible />
         </SettingsGroup>
       )
       break

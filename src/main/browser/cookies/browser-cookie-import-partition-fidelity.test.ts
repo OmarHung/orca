@@ -98,7 +98,7 @@ describe('native Chromium import partition fidelity', () => {
     appGetPathMock.mockReset().mockReturnValue(join(tmpDir, 'userData'))
     copyFileSyncMock.mockClear()
     setPendingCookieImportMock.mockClear()
-    clearPendingCookieImportMock.mockClear()
+    clearPendingCookieImportMock.mockReset().mockResolvedValue(undefined)
     execFileSyncMock.mockReset().mockImplementation(() => {
       throw new Error('OS credential commands are unavailable in this test')
     })

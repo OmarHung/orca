@@ -49,32 +49,12 @@ export const KEYBINDING_DEFINITION_CODE_NAVIGATION: readonly KeybindingDefinitio
     // Why macOS only: JetBrains' Ctrl+Q elsewhere is the native Quit accelerator.
     defaultBindings: { darwin: ['F1'], linux: [], win32: [] },
     allowBareKeybindings: true
-  },
-  {
-    id: 'editor.navigateBack',
-    title: 'Navigate Back',
-    group: 'Editors',
-    scope: 'editor',
-    searchKeywords: keywords('back', 'history', 'previous', 'location'),
-    defaultBindings: {
-      darwin: ['Mod+BracketLeft'],
-      linux: ['Mod+Alt+ArrowLeft'],
-      win32: ['Mod+Alt+ArrowLeft']
-    }
-  },
-  {
-    id: 'editor.navigateForward',
-    title: 'Navigate Forward',
-    group: 'Editors',
-    scope: 'editor',
-    searchKeywords: keywords('forward', 'history', 'next', 'location'),
-    defaultBindings: {
-      darwin: ['Mod+BracketRight'],
-      linux: ['Mod+Alt+ArrowRight'],
-      win32: ['Mod+Alt+ArrowRight']
-    }
   }
 ]
 
-export const CODE_NAVIGATION_KEYBINDING_ACTION_IDS: readonly KeybindingActionId[] =
-  KEYBINDING_DEFINITION_CODE_NAVIGATION.map((definition) => definition.id)
+// Why: upstream defines Navigate Back/Forward; editor tabs still step the fork's location history.
+export const CODE_NAVIGATION_KEYBINDING_ACTION_IDS: readonly KeybindingActionId[] = [
+  ...KEYBINDING_DEFINITION_CODE_NAVIGATION.map((definition) => definition.id),
+  'editor.navigateBack',
+  'editor.navigateForward'
+]
