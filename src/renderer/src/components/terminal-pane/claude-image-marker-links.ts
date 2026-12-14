@@ -17,6 +17,7 @@ import {
   isTerminalLinkDirectActivation
 } from './links/gestures/terminal-link-activation'
 import { isMacPlatform } from './links/terminal-link-open-hints'
+import { makePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
 import {
   requestTerminalLinkAction,
   type TerminalLinkActionContext
@@ -97,6 +98,15 @@ function previewHint(showActions: boolean): string {
     : translate('components.terminalPane.imagePreview.linkHint', '{{shortcut}} to preview', {
         shortcut
       })
+}
+
+/** The pane key a terminal's Claude image markers resolve against; null without a tab or a valid key. */
+export function claudeImageMarkerPaneKey(tabId: string | undefined, leafId: string): string | null {
+  try {
+    return tabId ? makePaneKey(tabId, leafId) : null
+  } catch {
+    return null
+  }
 }
 
 export function createClaudeImageMarkerLinkProvider(

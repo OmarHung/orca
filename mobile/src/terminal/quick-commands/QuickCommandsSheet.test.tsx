@@ -156,27 +156,6 @@ function repoCommandIds(listProps: ReturnType<typeof props>): string[] {
   return listProps.repoCommands.map((command: TerminalQuickCommand) => command.id)
 }
 
-it('shows a repo-scoped command from another checkout of the same project', async () => {
-  const client = createProjectScopeHost({
-    commands: [repoQuickCommand('qc-1', 'checkout-1')],
-    setupsResponse: async () => ({
-      id: 'rpc-setups',
-      ok: true,
-      result: {
-        setups: [
-          { hostId: 'local', projectId: 'proj-1', repoId: 'checkout-1' },
-          { hostId: 'local', projectId: 'proj-1', repoId: 'checkout-2' }
-        ]
-      },
-      _meta: { runtimeId: 'runtime-1' }
-    })
-  })
-
-  const list = await renderSheet({ client, repoId: 'checkout-2' })
-  expect(repoCommandIds(list)).toEqual(['qc-1'])
-  expect(list.error).toBeNull()
-})
-
 it('matches an SSH workspace against a project command using executionHostId', async () => {
   const client = createProjectScopeHost({
     commands: [repoQuickCommand('qc-local', 'local-checkout')],
@@ -229,9 +208,11 @@ it('reopening after a failed setups read stays loading until the retry settles',
     }
   })
 
-  expect(repoCommandIds(await renderSheet({ client, repoId: 'checkout-2' }))).toEqual([])
-  await renderSheet({ client, repoId: 'checkout-2', visible: false })
-  const reopened = await renderSheet({ client, repoId: 'checkout-2' })
+  // Fork: sibling clones on one host keep their own commands, so the project match spans hosts.
+  const target = { client, repoId: 'checkout-2', executionHostId: 'ssh:box' }
+  expect(repoCommandIds(await renderSheet(target))).toEqual([])
+  await renderSheet({ ...target, visible: false })
+  const reopened = await renderSheet(target)
   expect(reopened.loading).toBe(true)
 
   await act(async () =>
@@ -241,7 +222,7 @@ it('reopening after a failed setups read stays loading until the retry settles',
       result: {
         setups: [
           { hostId: 'local', projectId: 'proj-1', repoId: 'checkout-1' },
-          { hostId: 'local', projectId: 'proj-1', repoId: 'checkout-2' }
+          { hostId: 'ssh:box', projectId: 'proj-1', repoId: 'checkout-2' }
         ]
       },
       _meta: { runtimeId: 'runtime-1' }

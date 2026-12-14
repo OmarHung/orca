@@ -183,10 +183,7 @@ const STATIC_TITLE_COPY = {
     translate('keybindings.title.editorGoToTypeDeclaration', 'Go to Type Declaration'),
   'editor.findUsages': () => translate('keybindings.title.editorFindUsages', 'Find Usages'),
   'editor.quickDocumentation': () =>
-    translate('keybindings.title.editorQuickDocumentation', 'Quick Documentation'),
-  'editor.navigateBack': () => translate('keybindings.title.editorNavigateBack', 'Navigate Back'),
-  'editor.navigateForward': () =>
-    translate('keybindings.title.editorNavigateForward', 'Navigate Forward')
+    translate('keybindings.title.editorQuickDocumentation', 'Quick Documentation')
 } satisfies Record<StaticKeybindingActionId, () => string>
 
 const GROUP_COPY = {

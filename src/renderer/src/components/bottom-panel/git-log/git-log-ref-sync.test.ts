@@ -3,7 +3,7 @@ import type {
   GitHistoryItemRef,
   GitHistoryRefCategory
 } from '../../../../../shared/git/history/git-history-types'
-import { dedupeRemoteTrackingRefs } from '../../../../../shared/git/history/git-history-ref-display'
+import { dedupeRemoteTrackingRefs } from './git-log-ref-dedupe'
 import { collectFoldedRemoteRefs } from './git-log-ref-sync'
 
 const ref = (id: string, name: string, category: GitHistoryRefCategory): GitHistoryItemRef => ({

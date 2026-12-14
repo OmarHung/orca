@@ -93,10 +93,10 @@ const BROWSER_INTERNAL_PARTITION_SCHEMES = new Set([
 
 export function isBrowserInternalChromiumPartition(
   sourceRow: Record<string, unknown>,
-  sourceColumns: ReadonlySet<string>
+  sourceColumns: ReadonlySet<string> | undefined
 ): boolean {
   const rawSite = sourceRow[CHROMIUM_PARTITION_SITE_COLUMN]
-  if (!sourceColumns.has(CHROMIUM_PARTITION_SITE_COLUMN) || typeof rawSite !== 'string') {
+  if (!sourceColumns?.has(CHROMIUM_PARTITION_SITE_COLUMN) || typeof rawSite !== 'string') {
     return false
   }
   try {
