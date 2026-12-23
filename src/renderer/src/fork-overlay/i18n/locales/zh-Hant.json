@@ -1,6 +1,16 @@
 {
   "auto": {
     "components": {
+      "TaskPage": {
+        "blockedByOpenIssues_one": "被 {{count}} 個未關閉的議題阻塞"
+      },
+      "tab": {
+        "bar": {
+          "nativeChatCliFork": {
+            "queuedPromptsDescription_one": "此聊天有 {{count}} 條排隊中的提示詞。終端機會話無法帶走 Orca 的提示詞佇列，這些提示詞會留在聊天中，之後仍可能在聊天中執行。"
+          }
+        }
+      },
       "sidebar": {
         "OrcaYamlTrustDialog": {
           "runConfigurationsChangedTitle": "{{repo}} 的共享執行設定已更改 — 執行新版本？",
@@ -38,6 +48,14 @@
           },
           "GitHistoryCommitFiles": {
             "c3d4e5f6a7": "開啟所有更改"
+          }
+        }
+      },
+      "browser": {
+        "pane": {
+          "BrowserToolbarMenu": {
+            "c5f0e4d3b2a1_one": "已從 {{value1}} ({{value2}}) 匯入 {{value0}} 個 Cookie",
+            "d6a1f5e4c3b2_one": "已從 {{value1}} 匯入 {{value0}} 個 Cookie"
           }
         }
       },
@@ -99,6 +117,21 @@
       "saveFailed": "無法儲存此專案的 Claude 帳戶。"
     }
   },
+  "browser": {
+    "import": {
+      "fileImported_one": "已從檔案匯入 {{count}} 個 Cookie",
+      "cookieWarning": {
+        "undecryptable_one": "無法解密 {{count}} 個 Cookie。請嘗試關閉瀏覽器或匯入 Cookie 檔案。",
+        "partitionSkipped_one": "有 {{count}} 個 Cookie 的站點分割槽無法讀取。",
+        "writeRejected_one": "無法將 {{count}} 個 Cookie 寫入會話。"
+      },
+      "cookiesAppBound_one": "{{count}} 個 Cookie 使用了應用繫結加密，無法解密。",
+      "cookiesKeyringUnavailable_one": "系統鑰匙串不可用，{{count}} 個 Cookie 無法解密。",
+      "cookiesPartitionSkipped_one": "{{count}} 個 Cookie 的站點分割槽無法讀取，已跳過。",
+      "cookiesUndecryptable_one": "{{count}} 個 Cookie 無法解密。請確保瀏覽器已完全關閉。",
+      "passwordsUndecryptableCsvHint_one": "{{count}} 條已儲存的密碼無法解密。請從 {{browser}} 匯出 CSV 檔案後再匯入。"
+    }
+  },
   "keybindings": {
     "title": {
       "databasePageToggle": "切換資料庫頁面",
@@ -108,6 +141,11 @@
       "editorGoToTypeDeclaration": "轉到型別宣告",
       "editorFindUsages": "查詢用法",
       "editorQuickDocumentation": "快速文件"
+    }
+  },
+  "bots": {
+    "folders": {
+      "size_one": "{{count}} 個機器人"
     }
   },
   "settings.agents.environmentName": "環境變數名稱",
