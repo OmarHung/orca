@@ -25,7 +25,6 @@ import { scheduleCodexHookReconcile } from '../../../codex/hooks/reconciliation/
 import { buildConfiguredProxyEnv } from '../../../../shared/network/network-proxy'
 import { isTuiAgentEnabled } from '../../../../shared/agent-launch/catalog/tui-agent-selection'
 import type { PtyHookSelection } from '../../../agent-hooks/installation/agent-hook-host-settings'
-import { applyDotnetContainerLauncherEnv } from './dotnet-container-env'
 import type { BuildPtyHostEnvOptions } from './types'
 import { stripInheritedOrcaCodexHomeOverride } from './codex-home'
 import {
@@ -309,7 +308,6 @@ export function buildPtyHostEnv(
   appendAgentFallbackDirsToChildPath(baseEnv, process.platform, {
     includeCodexAppFallback: !opts.isWsl
   })
-  applyDotnetContainerLauncherEnv(baseEnv, opts)
 
   if (
     opts.routeBrowserOpensToClient === true &&

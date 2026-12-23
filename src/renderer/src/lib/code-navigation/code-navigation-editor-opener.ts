@@ -78,7 +78,7 @@ export function openNavigationTarget(
     // Orca owns these cached sources; edits would corrupt the installed server or be regenerated.
     ...(isOrcaLanguageServerFilePath(targetPath) ? { readOnly: true } : {})
   }
-  const fileId = store.openFile(
+  const opened = store.openFile(
     {
       filePath: targetPath,
       // Why the absolute path outside the root: that is how external files are opened elsewhere.
@@ -91,23 +91,34 @@ export function openNavigationTarget(
     },
     { suppressActiveRuntimeFallback: runtimeEnvironmentId === null }
   )
-  applyMissingTabFlags(fileId, flags)
-  if (!position) {
-    return
-  }
-  store.setPendingEditorReveal(null)
-  // Why two frames: the target tab mounts Monaco asynchronously, as in terminal link navigation.
-  requestAnimationFrame(() =>
+  const revealOpened = (fileId: string | undefined): void => {
+    if (!fileId) {
+      return
+    }
+    applyMissingTabFlags(fileId, flags)
+    if (!position) {
+      return
+    }
+    store.setPendingEditorReveal(null)
+    // Why two frames: the target tab mounts Monaco asynchronously, as in terminal link navigation.
     requestAnimationFrame(() =>
-      useAppStore.getState().setPendingEditorReveal({
-        filePath: targetPath,
-        fileId,
-        line: position.lineNumber,
-        column: position.column,
-        matchLength: 0
-      })
+      requestAnimationFrame(() =>
+        useAppStore.getState().setPendingEditorReveal({
+          filePath: targetPath,
+          fileId,
+          line: position.lineNumber,
+          column: position.column,
+          matchLength: 0
+        })
+      )
     )
-  )
+  }
+  // Why: openFile resolves later when the file's identity needs a check first.
+  if (typeof opened === 'string') {
+    revealOpened(opened)
+  } else {
+    void opened.then(revealOpened)
+  }
 }
 
 /**

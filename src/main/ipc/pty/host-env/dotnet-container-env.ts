@@ -6,6 +6,13 @@ import { readInheritedPath } from './path'
 
 export const DOTNET_LAUNCHER_DIR_ENV = 'ORCA_DOTNET_LAUNCHER_DIR'
 
+let isToolchainEnabled: () => boolean = () => false
+
+/** The settings reader terminal launches consult; the .NET container handlers set it at startup. */
+export function configureDotnetContainerLauncherEnv(isEnabled: () => boolean): void {
+  isToolchainEnabled = isEnabled
+}
+
 /**
  * Puts the .NET container launcher first on a local terminal's PATH and names its folder, so the
  * shell-ready wrappers can put it back after rc files that prepend ~/.dotnet. The launcher sends
@@ -23,7 +30,8 @@ export function applyDotnetContainerLauncherEnv(
     return
   }
   const { binDir, launcherPath } = dotnetContainerPaths(options.userDataPath)
-  const enabled = options.dotnetContainerToolchain === true && existsSync(launcherPath)
+  const enabled =
+    (options.dotnetContainerToolchain ?? isToolchainEnabled()) && existsSync(launcherPath)
   const pathKey = resolvePathEnvKey(env, platform)
   const entries = readInheritedPath(env, platform).split(delimiter)
   const kept = entries.filter(

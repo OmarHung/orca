@@ -1,4 +1,4 @@
-import { clearNullRepoFields } from './repo-nullable-field-clear'
+import { clearNullRepoFields, type ForkRepoUpdateFields } from './repo-nullable-field-clear'
 import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
 import type { Repo } from '../../../shared/repository/repo-types'
 import {
@@ -114,7 +114,6 @@ export class RepoUpdatePersistenceOperations {
         | 'defaultJiraProject'
         | 'forkSyncMode'
         | 'agentWorkspaceTrust'
-        | 'initialTab'
         | 'externalWorktreeVisibilityPromptDismissedAt'
         | 'externalWorktreeInboxBaselinePaths'
         | 'importedExternalWorktreePaths'
@@ -135,8 +134,8 @@ export class RepoUpdatePersistenceOperations {
       hiddenAt?: Repo['hiddenAt'] | null
       ghAccount?: GhAccountBinding | null
       browserProfileId?: string | null
-      claudeAccountId?: string | null
-    } & ExternalWorktreeImportBase
+    } & ExternalWorktreeImportBase &
+      ForkRepoUpdateFields
   ): Repo | null {
     const repo = findRepoRowForHostScopedWrite(
       this.state.repos,
@@ -312,25 +311,6 @@ export class RepoUpdatePersistenceOperations {
     this.bumpLocalWorktreeScanGeneration(repo.id)
     this.syncProjectHostSetupCompatibilityState()
     this.scheduleSave(preservesRoutingCatalog ? { preservesRoutingCatalog: true } : undefined)
-    return this.hydrateRepo(repo)
-  }
-
-  /** Points the project at its folder's new location; callers validate the path and re-key worktree ids. */
-  relocateRepo(target: RepoHostTarget, path: string): Repo | null {
-    const repo = findRepoRowForHostScopedWrite(
-      this.state.repos,
-      target.id,
-      getRepoExecutionHostId(target)
-    )
-    if (!repo) {
-      return null
-    }
-    repo.path = path
-    // A folder project's proven Git root named the old location.
-    delete repo.folderUpgradeGitRootPath
-    this.bumpLocalWorktreeScanGeneration(repo.id)
-    this.syncProjectHostSetupCompatibilityState()
-    this.scheduleSave()
     return this.hydrateRepo(repo)
   }
 }

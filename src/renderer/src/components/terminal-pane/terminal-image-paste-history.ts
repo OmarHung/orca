@@ -71,9 +71,11 @@ export function recordTerminalImageDrops(
     /** SSH target the paths live on; absent or null for local drops. */
     connectionId?: string | null
   },
-  pathsWritten: number
+  writtenIndices: readonly number[]
 ): void {
-  const paths = drop.paths.slice(0, pathsWritten).filter(isImageDropPath)
+  const paths = writtenIndices
+    .map((index) => drop.paths[index])
+    .filter((path): path is string => path !== undefined && isImageDropPath(path))
   if (paths.length > 0) {
     recordTerminalImagePastesForLeaf({
       tabId: drop.tabId,

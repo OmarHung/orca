@@ -1,5 +1,5 @@
-import { publishClaudeProjectAccount } from '../../claude-accounts/profiles/routing/claude-profile-installed-router'
 import type { BrowserWindow } from 'electron'
+import * as forkRepoUpdates from './repo-update-fork-fields'
 import type { IpcHandleRegistrar } from '../lazy-ipc-handle-group'
 import type { Store } from '../../persistence/loading-store/store'
 import type { Repo } from '../../../shared/repository/repo-types'
@@ -17,7 +17,6 @@ import {
   normalizeGhAccountBinding,
   type GhAccountBinding
 } from '../../../shared/github/accounts/account-binding'
-import { isRepoInitialTab } from '../../../shared/repo-initial-tab'
 
 import { normalizeRepoSourceControlAiOverrides } from '../../../shared/source-control/ai/settings/source-control-ai-repo-settings'
 import {
@@ -63,7 +62,6 @@ export function registerRepoUpdateHandler(
             | 'issueSourcePreference'
             | 'forkSyncMode'
             | 'agentWorkspaceTrust'
-            | 'initialTab'
             | 'externalWorktreeVisibilityPromptDismissedAt'
             | 'externalWorktreeInboxBaselinePaths'
             | 'importedExternalWorktreePaths'
@@ -85,8 +83,7 @@ export function registerRepoUpdateHandler(
           browserProfileId?: string | null
           importedExternalWorktreePathsBase?: string[]
           forgottenWorktreePathsRestore?: string[]
-          claudeAccountId?: string | null
-        }
+        } & forkRepoUpdates.Fields
       }
     ): Promise<Repo | null> => {
       if (isWslMoveSourceHost(args.hostId)) {
@@ -112,9 +109,7 @@ export function registerRepoUpdateHandler(
       ) {
         delete updates.forkSyncMode
       }
-      if ('initialTab' in updates && !isRepoInitialTab(updates.initialTab)) {
-        delete updates.initialTab
-      }
+      forkRepoUpdates.sanitize(updates)
       // Null clears the binding; malformed values must not become account selections.
       if ('ghAccount' in updates) {
         if (updates.ghAccount == null) {
@@ -305,9 +300,7 @@ export function registerRepoUpdateHandler(
           void prepareLocalWorktreeRootForRepo(store, updated)
           invalidateAuthorizedRootsCache()
         }
-        if ('claudeAccountId' in updates) {
-          publishClaudeProjectAccount(updated)
-        }
+        forkRepoUpdates.publish(updates, updated)
         notifyReposChanged(mainWindow)
       }
       return updated

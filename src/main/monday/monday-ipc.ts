@@ -13,7 +13,7 @@ import {
 } from '../../shared/monday/monday-types'
 import { browserSessionRegistry } from '../browser/sessions/profiles/browser-session-registry'
 import { openStandaloneBrowserWindow } from '../browser/standalone-browser-window'
-import { isTrustedUIRenderer } from '../ipc/ui'
+import { isFullTrustUIRenderer } from '../ipc/ui'
 import { MondayApiError } from './monday-graphql-client'
 import { MondayService } from './monday-service'
 
@@ -80,7 +80,7 @@ export function registerMondayHandlers(): void {
   })
   ipcMain.handle('monday:openBrowserWindow', (event, input: unknown): boolean => {
     const parsed = mondayOpenBrowserWindowSchema.safeParse(input)
-    if (!parsed.success || !isTrustedUIRenderer(event.sender)) {
+    if (!parsed.success || !isFullTrustUIRenderer(event.sender)) {
       return false
     }
     const partition = browserSessionRegistry.resolveKnownPartition(parsed.data.profileId)

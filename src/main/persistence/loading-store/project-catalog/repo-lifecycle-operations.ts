@@ -41,6 +41,7 @@ import {
   withoutWslRuntimeRetiredNotices
 } from '../../../wsl/filesystem/wsl-drive-project-new-default'
 import { trackNewDriveProjectPin } from '../../../wsl/filesystem/wsl-drive-project-pending-pin'
+import { relocateRepoRow } from './repo-relocation-operation'
 import {
   getRepoOrderOperations,
   getRepoUpdateOperations,
@@ -245,7 +246,7 @@ export class RepoLifecycleOperations {
   }
 
   relocateRepo(target: RepoHostTarget, path: string): Repo | null {
-    return getRepoUpdateOperations(this).relocateRepo(target, path)
+    return relocateRepoRow(this, target, path)
   }
 }
 

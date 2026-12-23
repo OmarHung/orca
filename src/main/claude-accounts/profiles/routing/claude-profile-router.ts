@@ -29,7 +29,6 @@ import type { ClaudeEnvPatch } from '../../runtime-auth/environment'
 import type { ClaudeRuntimeAuthPreparation } from '../../runtime-auth/runtime-auth-types'
 import {
   findClaudeAccount,
-  getSelectedClaudeAccountIdForTarget,
   type ClaudeAccountSelectionTarget
 } from '../../selection/runtime-selection'
 import { wslClaudeProfilePointer } from '../wsl/claude-profile-wsl-paths'
@@ -132,9 +131,7 @@ export class ClaudeProfileRouter {
 
   /** A launch's project replaces the Accounts selection when it pins its own account. */
   selectedProfile(project?: LaunchProject): ClaudeProfileDescriptor | null {
-    const id = ClaudeProfilePointers.accountIdFor(project, this.args.getProjectAccount, () =>
-      getSelectedClaudeAccountIdForTarget(this.args.getSettings(), { runtime: 'host' })
-    )
+    const id = ClaudeProfilePointers.accountIdFor(project, this.args)
     return id ? this.describe(id) : null
   }
 

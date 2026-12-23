@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:f
 import { dirname, join } from 'node:path'
 import type { ClaudeLaunchProject } from '../../../../shared/agent-accounts/claude/claude-project-account'
 import { writeFileAtomically } from '../../../filesystem/atomic-file-publication'
+import { getSelectedClaudeAccountIdForTarget } from '../../selection/runtime-selection'
 
 export type LaunchProject = ClaudeLaunchProject
 
@@ -34,14 +35,18 @@ export class ClaudeProfilePointers {
     this.projectDir = join(dataRoot, 'claude-profiles', 'projects')
   }
 
-  /** A project's pinned account replaces the Accounts selection; a null pin is System default. */
+  /** A project's pinned account replaces the host's Accounts selection; a null pin is System default. */
   static accountIdFor(
     project: ClaudeLaunchProject | undefined,
-    getProjectAccount: ((repoId: string) => { accountId: string | null } | null) | undefined,
-    accountsSelection: () => string | null
+    args: {
+      getSettings: () => Parameters<typeof getSelectedClaudeAccountIdForTarget>[0]
+      getProjectAccount?: (repoId: string) => { accountId: string | null } | null
+    }
   ): string | null {
-    const pinned = project && getProjectAccount?.(project.repoId)
-    return pinned ? pinned.accountId : accountsSelection()
+    const pinned = project && args.getProjectAccount?.(project.repoId)
+    return pinned
+      ? pinned.accountId
+      : getSelectedClaudeAccountIdForTarget(args.getSettings(), { runtime: 'host' })
   }
 
   /** Hex keeps any repo id a safe, case-insensitive-filesystem-proof name that maps back to it. */

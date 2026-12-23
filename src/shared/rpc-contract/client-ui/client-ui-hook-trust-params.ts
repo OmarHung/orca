@@ -9,8 +9,18 @@ const SafeRepoId = lazyZodSchema(() =>
   })
 )
 
+// Fork: runConfigurations is the orca.yaml run configuration trust.
 const HookTrustKind = lazyZodSchema(() =>
-  z.enum(['setup', 'initialize', 'refresh', 'commands', 'archive', 'issueCommand', 'vmRecipe'])
+  z.enum([
+    'setup',
+    'initialize',
+    'refresh',
+    'commands',
+    'archive',
+    'issueCommand',
+    'vmRecipe',
+    'runConfigurations'
+  ])
 )
 
 export const UiMutateOrcaHookTrust = lazyZodSchema(() =>

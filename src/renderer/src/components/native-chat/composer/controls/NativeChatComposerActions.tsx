@@ -28,6 +28,7 @@ import { NativeChatContextUsageRing } from '../../usage/NativeChatContextUsageRi
 import type { NativeChatContextUsageSummary } from '../../../../../../shared/native-chat/native-chat-context-usage-summary'
 import type { NativeChatOptionPickerRequest } from '../../session/options/controls/native-chat-option-picker-request'
 import type { NativeChatSteerChordPreview } from '../../../../../../shared/native-chat/input/composer/use-native-chat-steer-chord-preview'
+import { useNativeChatShortcutOnlyAlternateSend } from '../submit/use-native-chat-shortcut-only-alternate-send'
 
 export type NativeChatComposerActionsProps = {
   editSession?: { cancel: () => void; saveBlockedReason?: string }
@@ -89,7 +90,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   draftNotSaved,
   isWorking,
   hasDraft = false,
-  alternateSend,
+  alternateSend: chordAlternateSend,
   isStopping = false,
   isDictating,
   isDictationHoldMode,
@@ -114,6 +115,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
 }: NativeChatComposerActionsProps): React.JSX.Element {
   const t = useTranslate()
   useUiLanguageRevision()
+  const alternateSend = useNativeChatShortcutOnlyAlternateSend(chordAlternateSend)
   const saveReason =
     editSession && sendDisabled && saveReasonId ? editSession.saveBlockedReason : undefined
   const room = useContext(NativeChatRoomContext)

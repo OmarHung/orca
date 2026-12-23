@@ -288,6 +288,6 @@ async function pasteResolvedDropPaths(
         }
       }
     }
-    recordTerminalImageDrops(args, writeResult.pathsWritten)
+    recordTerminalImageDrops(args, writeResult.writtenIndices)
   }
 }

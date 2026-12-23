@@ -15,6 +15,7 @@ import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
 import { useOptionalShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { cn } from '@/lib/class-names'
+import { useFileExplorerLocateActiveFile } from '../navigation/use-file-explorer-locate-active-file'
 
 type FileExplorerToolbarProps = {
   repoName: string
@@ -31,8 +32,6 @@ type FileExplorerToolbarProps = {
     showRefreshSpinner: boolean
     handleRefresh: () => void
   }
-  canLocateActiveFile: boolean
-  onLocateActiveFile: () => void
   canCollapseAll: boolean
   onCollapseAll: () => void
   showGitIgnoredFilesToggle: boolean
@@ -68,8 +67,6 @@ export function FileExplorerToolbar({
   ownerUnresolved,
   workspaceId,
   refresh,
-  canLocateActiveFile,
-  onLocateActiveFile,
   canCollapseAll,
   onCollapseAll,
   showGitIgnoredFilesToggle,
@@ -86,6 +83,7 @@ export function FileExplorerToolbar({
   onToggleSearch
 }: FileExplorerToolbarProps): React.JSX.Element {
   const t = useTranslate()
+  const locateActiveFile = useFileExplorerLocateActiveFile(worktreePath, workspaceId)
   const toggleDotfilesShortcut = useOptionalShortcutLabel('fileExplorer.toggleDotfiles')
   const panelSearchShortcut = useOptionalShortcutLabel('page.search')
   const globalSearchShortcut = useOptionalShortcutLabel('sidebar.search.toggle')
@@ -135,22 +133,22 @@ export function FileExplorerToolbar({
             size="icon-xs"
             className={cn(
               'text-muted-foreground hover:text-foreground',
-              !canLocateActiveFile && 'cursor-not-allowed'
+              !locateActiveFile.canLocate && 'cursor-not-allowed'
             )}
             aria-label={translate(
               'auto.components.right.sidebar.FileExplorerToolbar.locateActiveFile',
               'Locate Active File'
             )}
-            aria-disabled={!canLocateActiveFile}
+            aria-disabled={!locateActiveFile.canLocate}
             onClick={(event) => {
-              if (!canLocateActiveFile) {
+              if (!locateActiveFile.canLocate) {
                 event.preventDefault()
                 return
               }
-              onLocateActiveFile()
+              locateActiveFile.locate()
             }}
           >
-            <LocateFixed className={cn('size-3', !canLocateActiveFile && 'opacity-50')} />
+            <LocateFixed className={cn('size-3', !locateActiveFile.canLocate && 'opacity-50')} />
           </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom" sideOffset={4}>

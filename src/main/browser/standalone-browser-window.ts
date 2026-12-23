@@ -5,7 +5,7 @@ import {
 } from '../../shared/browser/navigation/browser-url'
 import { showWindowWithoutStealingFocus } from '../window/activation/foreground-activation-policy'
 import { SAFE_POPUP_WINDOW_OPTIONS } from './guest-lifecycle/popups/presentation/browser-popup-window-policy'
-import { isNewBrowserTabPopupIntent } from './guest-lifecycle/popups/browser-popup-new-tab-intent'
+import { shouldAnswerPopupAsBrowserTab } from './guest-lifecycle/popups/browser-popup-new-tab-intent'
 import { openPopupWithOriginBar } from './guest-lifecycle/popups/presentation/popup-origin-bar-window'
 import type {
   PopupChildWindowOptions,
@@ -107,7 +107,8 @@ function routeWindowOpen(
     return { action: 'deny' }
   }
   // Why: this surface has no tabs, so a new-tab open (target=_blank, Cmd-click) gets a full window.
-  if (externalUrl && isNewBrowserTabPopupIntent(details)) {
+  // No gesture and no child yet: this asks only whether the request reads as a new tab.
+  if (externalUrl && shouldAnswerPopupAsBrowserTab(details, null, undefined)) {
     openWindow(fullWindowOptions(partition), externalUrl, partition)
     return { action: 'deny' }
   }

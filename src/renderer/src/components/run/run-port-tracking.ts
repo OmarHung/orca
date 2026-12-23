@@ -2,10 +2,10 @@ import { useAppStore } from '@/store'
 import { getExecutionHostIdForWorktree } from '@/lib/workspace/ownership/worktree-runtime-owner'
 import { isWindowVisible } from '@/lib/window-activity/window-visibility-interval'
 import {
-  publishWorkspacePortScanForHost,
-  scanWorkspacePortsForTarget,
+  startWorkspacePortScan,
   workspacePortScanKeyForTarget
-} from '@/lib/workspace-ports/workspace-port-actions'
+} from '@/lib/workspace-ports/workspace-port-scan-requests'
+import { publishWorkspacePortScanForHost } from '@/lib/workspace-ports/workspace-port-scan-refresh'
 import { ipcOrRuntimeTargetForHostId } from '@/runtime/rpc/targets/runtime-client-target'
 import type { RuntimeClientTarget } from '../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import type { WorkspacePort } from '../../../../shared/workspace/ports/workspace-ports'
@@ -118,13 +118,18 @@ async function fastScan(scanKey: string, target: RuntimeClientTarget): Promise<v
   fastScansInFlight.add(scanKey)
   lastFastScanAtByKey.set(scanKey, Date.now())
   try {
-    const scan = await scanWorkspacePortsForTarget(target)
-    if (!scan.unavailableReason) {
+    // Why fresh: a just-started program's listener must not wait behind a cached or queued scan.
+    const request = startWorkspacePortScan(target, { fresh: true })
+    if (!request) {
+      return
+    }
+    const scan = await request.result
+    if (!scan.unavailableReason && !scan.skipped) {
       const state = useAppStore.getState()
       publishWorkspacePortScanForHost({
         replaceWorkspacePortScans: state.replaceWorkspacePortScans,
         getWorkspacePortScansByKey: () => useAppStore.getState().workspacePortScansByKey,
-        scanKey,
+        request,
         scan
       })
     }

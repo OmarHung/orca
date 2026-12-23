@@ -149,7 +149,7 @@ export async function handleInternalTerminalFileDrop({
     }
     recordTerminalImageDrops(
       { tabId, pane, paths, connectionId: runtimeEnvironmentId ? null : connectionId },
-      writeResult.pathsWritten
+      writeResult.writtenIndices
     )
   }
   if (writeResult.skippedControlPaths && pathCount === 0 && !writeResult.failureReason) {

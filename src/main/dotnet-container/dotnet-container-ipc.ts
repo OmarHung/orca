@@ -11,14 +11,14 @@ import {
 import { dotnetCommandNeedsLauncher } from './dotnet-command-route'
 import { dotnetContainerPaths, installDotnetContainerLauncher } from './dotnet-container-install'
 import { configureDotnetContainerPorts } from './dotnet-container-ports'
+import { configureDotnetContainerLauncherEnv } from '../ipc/pty/host-env/dotnet-container-env'
 
 export function registerDotnetContainerHandlers(getSettings: () => GlobalSettings | null): void {
   const userDataPath = app.getPath('userData')
   const { containerName, launcherPath } = dotnetContainerPaths(userDataPath)
-  configureDotnetContainerPorts({
-    containerName,
-    isEnabled: () => getSettings()?.dotnetContainerToolchain === true
-  })
+  const isEnabled = (): boolean => getSettings()?.dotnetContainerToolchain === true
+  configureDotnetContainerPorts({ containerName, isEnabled })
+  configureDotnetContainerLauncherEnv(isEnabled)
   if (getSettings()?.dotnetContainerToolchain === true) {
     // Why: terminals put the launcher on PATH only once its file exists, and an update may change it.
     void installDotnetContainerLauncher(userDataPath).catch((error: unknown) =>

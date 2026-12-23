@@ -69,7 +69,7 @@ describe('terminal image paste history', () => {
         pane: { leafId: LEAF_ID },
         paths: ['/a.png', '/notes.md', '/b.jpg', '/c.png']
       },
-      3
+      [0, 1, 2]
     )
     expect(listTerminalImagePastes(PANE_KEY).map((entry) => entry.path)).toEqual([
       '/a.png',

@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/context-menu'
 import { useConfirmationDialog } from '@/components/dismiss/confirmation/confirmation-dialog-context'
 import { translate } from '@/i18n/i18n'
-import { useAppStore } from '@/store'
+import { useAppStoreEntry, useAppStoreKey } from '@/store/use-app-store-keys'
 import type {
   DetectedRunConfiguration,
   RunConfigurationKind
@@ -88,11 +88,8 @@ export function ProjectRunContextMenuItems({
   name: string
   isDirectory: boolean
 }): React.JSX.Element | null {
-  const worktreeId = useAppStore((s) => s.activeWorktreeId)
-  const groupId = useAppStore((s) =>
-    worktreeId ? (s.activeGroupIdByWorktree[worktreeId] ?? null) : null
-  )
-  const confirm = useConfirmationDialog()
+  const worktreeId = useAppStoreKey('activeWorktreeId')
+  const groupId = useAppStoreEntry('activeGroupIdByWorktree', worktreeId) ?? null
   const [configurations, setConfigurations] = useState<DetectedRunConfiguration[]>([])
   const probe = worktreeId !== null && mayContainRunConfigurations(name, isDirectory)
 
@@ -114,6 +111,26 @@ export function ProjectRunContextMenuItems({
   if (!worktreeId || configurations.length === 0) {
     return null
   }
+  return (
+    <ProjectRunMenuEntries
+      configurations={configurations}
+      worktreeId={worktreeId}
+      groupId={groupId}
+    />
+  )
+}
+
+// Why: only a menu with entries asks for confirmation, so rows without a project need no dialog host.
+function ProjectRunMenuEntries({
+  configurations,
+  worktreeId,
+  groupId
+}: {
+  configurations: DetectedRunConfiguration[]
+  worktreeId: string
+  groupId: string | null
+}): React.JSX.Element {
+  const confirm = useConfirmationDialog()
   const run = async (configuration: DetectedRunConfiguration): Promise<void> => {
     await runDetectedConfiguration(configuration, worktreeId, groupId, confirm)
   }

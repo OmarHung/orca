@@ -9,7 +9,7 @@ export function revealDebugLocation(worktreeId: string, filePath: string, line: 
   const state = useAppStore.getState()
   const worktree = findWorktreeById(state.worktreesByRepo, worktreeId)
   const relativePath = getRelativePathInsideRoot(filePath, worktree?.path ?? null) ?? filePath
-  const fileId = state.openFile(
+  const opened = state.openFile(
     {
       filePath,
       relativePath,
@@ -19,5 +19,12 @@ export function revealDebugLocation(worktreeId: string, filePath: string, line: 
     },
     { targetGroupId: state.activeGroupIdByWorktree?.[worktreeId] }
   )
-  scheduleEditorLineReveal(useAppStore.getState, filePath, line, 1, fileId)
+  const reveal = (fileId: string | undefined): void =>
+    scheduleEditorLineReveal(useAppStore.getState, filePath, line, 1, fileId)
+  // Why: openFile resolves later when the file's identity needs a check first.
+  if (typeof opened === 'string') {
+    reveal(opened)
+  } else {
+    void opened.then(reveal)
+  }
 }

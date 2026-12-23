@@ -27,6 +27,7 @@ import {
 } from './name-match-results'
 import type { NameMatchRowActions } from './use-name-match-row-actions'
 import type { OpenExplorerSearchOptions } from '../selection/file-explorer-search-shortcut'
+import { CodeOutlineSection } from '../../code-outline/CodeOutlineSection'
 
 export type FileExplorerSearchControl = {
   clear: () => void
@@ -284,6 +285,7 @@ export const FileExplorerSearchPane = React.memo(function FileExplorerSearchPane
           </div>
         ) : null}
       </div>
+      <CodeOutlineSection />
     </>
   )
 })

@@ -1,5 +1,10 @@
 import type { Repo } from '../../../shared/repository/repo-types'
 
+/** Fork fields a project update may carry; a null `claudeAccountId` clears the pin. */
+export type ForkRepoUpdateFields = Partial<Pick<Repo, 'initialTab'>> & {
+  claudeAccountId?: string | null
+}
+
 /** Optional repo fields whose `null` update clears them. */
 type NullClearedRepoField = 'browserProfileId' | 'claudeAccountId'
 
