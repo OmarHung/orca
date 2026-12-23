@@ -11,7 +11,7 @@ import {
   mondayStatusOptionsSchema,
   type MondayResult
 } from '../../shared/monday/monday-types'
-import { browserSessionRegistry } from '../browser/sessions/profiles/browser-session-registry'
+import { loadBrowserHub } from '../browser/hub/browser-hub-loader'
 import { openStandaloneBrowserWindow } from '../browser/standalone-browser-window'
 import { isFullTrustUIRenderer } from '../ipc/ui'
 import { MondayApiError } from './monday-graphql-client'
@@ -78,12 +78,17 @@ export function registerMondayHandlers(): void {
     const parsed = mondaySetStatusSchema.safeParse(input)
     return parsed.success ? respond(() => service.setStatus(parsed.data)) : INVALID_REQUEST
   })
-  ipcMain.handle('monday:openBrowserWindow', (event, input: unknown): boolean => {
+  ipcMain.handle('monday:openBrowserWindow', async (event, input: unknown): Promise<boolean> => {
     const parsed = mondayOpenBrowserWindowSchema.safeParse(input)
     if (!parsed.success || !isFullTrustUIRenderer(event.sender)) {
       return false
     }
-    const partition = browserSessionRegistry.resolveKnownPartition(parsed.data.profileId)
+    // Why: the browser hub loads on demand; a static import would pull it into desktop boot.
+    const hub = await loadBrowserHub().catch((error: unknown) => {
+      console.warn('[monday] Could not load the browser hub', error)
+      return null
+    })
+    const partition = hub?.browserSessionRegistry.resolveKnownPartition(parsed.data.profileId)
     return partition ? openStandaloneBrowserWindow(parsed.data.url, partition) : false
   })
 }
